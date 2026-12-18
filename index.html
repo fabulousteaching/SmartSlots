@@ -20,6 +20,7 @@
   --primary:#132340; --primary-2:#22396a; --primary-ink:#ffffff;
   --accent:#fe6b3d; --accent-soft:#fff0ea; --accent-line:#ffcdb8;
   --yes:#15803d; --yes-bg:#dcfce7; --maybe:#a16207; --maybe-bg:#fef3c7; --hard:#b9381a; --hard-bg:#ffe9e1;
+  --staff:#0e7490; --staff-bg:#e0f2fe; --staff-line:#a5d8f3;
   --warn:#b91c1c; --warn-bg:#fef2f2; --warn-line:#fecaca; --good:#047857; --good-bg:#ecfdf5; --good-line:#a7f3d0;
   --shadow:0 1px 2px rgba(19,35,64,.05), 0 6px 24px rgba(19,35,64,.07);
   --shadow-sm:0 1px 2px rgba(19,35,64,.09);
@@ -34,6 +35,7 @@
     --primary:#fe6b3d; --primary-2:#ff8259; --primary-ink:#132340;
     --accent:#ff7a4f; --accent-soft:#3a3450; --accent-line:#7b4b50;
     --yes:#4ade80; --yes-bg:#16392f; --maybe:#fbbf24; --maybe-bg:#3d3420; --hard:#ff9a7a; --hard-bg:#4a3036;
+    --staff:#67e8f9; --staff-bg:#133a4b; --staff-line:#28607a;
     --warn:#fb8a8a; --warn-bg:#3a2236; --warn-line:#6b2f3f; --good:#34d399; --good-bg:#153a37; --good-line:#22604f;
     --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 28px rgba(0,0,0,.22); --shadow-sm:0 1px 2px rgba(0,0,0,.35);
   }
@@ -45,6 +47,7 @@
   --primary:#fe6b3d; --primary-2:#ff8259; --primary-ink:#132340;
   --accent:#ff7a4f; --accent-soft:#3a3450; --accent-line:#7b4b50;
   --yes:#4ade80; --yes-bg:#16392f; --maybe:#fbbf24; --maybe-bg:#3d3420; --hard:#ff9a7a; --hard-bg:#4a3036;
+  --staff:#67e8f9; --staff-bg:#133a4b; --staff-line:#28607a;
   --warn:#fb8a8a; --warn-bg:#3a2236; --warn-line:#6b2f3f; --good:#34d399; --good-bg:#153a37; --good-line:#22604f;
   --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 28px rgba(0,0,0,.22); --shadow-sm:0 1px 2px rgba(0,0,0,.35);
 }
@@ -230,6 +233,52 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .ghin .btn{min-height:28px;padding:.15em .7em;font-size:.8rem}
 .grid tr.ing .who{border-left:3px solid var(--accent);padding-left:5px}
 .hdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--hard)}
+/* Fachpersonen am Gespräch */
+.tag.stf{background:var(--staff-bg);color:var(--staff)}
+.shelp{margin:0 0 12px;color:var(--ink-2);font-size:.88rem}
+.scards{display:grid;gap:10px;margin:0 0 12px}
+.scards:empty{display:none}
+.scard{border:1px solid var(--staff-line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.shd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.sav{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--staff-bg);color:var(--staff);font-weight:700;font-size:.78rem}
+.shd input[type=text]{border-color:transparent;background:transparent;padding:3px 6px;min-height:32px;min-width:0}
+.shd input[type=text]:hover{border-color:var(--line)}
+.shd input[type=text]:focus{border-color:var(--accent)}
+.shd .sni{font-weight:650;width:10.5em}
+.shd .sri{width:8.5em;font-size:.86rem;font-weight:600;color:var(--staff)}
+.sst{font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink-3)}
+.sst.ok{background:var(--good-bg);color:var(--good)}
+.sst.wait{background:var(--maybe-bg);color:var(--maybe)}
+.shd .sdel{margin-left:auto;font-size:.84rem}
+.scard .plink{margin:8px 0 0}
+.scard .plink input{flex-basis:220px}
+.scard .hint{margin:6px 0 0}
+.swith{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.swl{font-size:.82rem;font-weight:600;color:var(--ink-2);margin-right:2px}
+.schip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.84rem;cursor:pointer;color:var(--ink-2);min-height:30px}
+.schip:hover{border-color:var(--staff);color:var(--ink)}
+.schip[aria-pressed="true"]{background:var(--staff);border-color:var(--staff);color:var(--surface);font-weight:600}
+.schip[aria-pressed="true"]::before{content:'✓ '}
+.sdates{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:.86rem;color:var(--ink-2)}
+.sdates b{color:var(--ink)}
+.sdates ul{margin:4px 0 8px;padding-left:1.1em}
+.sdates li{margin:.15em 0}
+.sdates .no{color:var(--warn)}
+.sdates .btn{min-height:30px;font-size:.8rem}
+.sadd{display:flex;flex-wrap:wrap;gap:8px}
+.sadd input{flex:1 1 170px;min-width:0;min-height:38px;padding:.35em .7em}
+.sknown{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:.86rem;color:var(--ink-2)}
+.sknown .schip::before{content:'+ ';font-weight:700;color:var(--staff)}
+.sconv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:.86rem;color:var(--ink-2)}
+.sconv select{min-height:36px;padding:.25em .5em;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
+.hmsg.err{color:var(--warn)}
+.grid tr.gsec th{background:var(--surface-2);padding:5px 10px;font-weight:650;font-size:.8rem;color:var(--ink-2)}
+.grid tr.gsec .gs{font-weight:400;color:var(--ink-3)}
+.grid tr.srow .who{box-shadow:inset 3px 0 0 var(--staff)}
+.grid .srl{font-size:.72rem;font-weight:600;color:var(--staff);background:var(--staff-bg);border-radius:999px;padding:1px 7px}
+.grid .sb{font-size:.68rem;font-weight:700;color:var(--staff);background:var(--staff-bg);border-radius:6px;padding:1px 5px;cursor:default}
+/* Familie kann, die Fachperson nicht: schraffiert (doppelte Klasse, damit es auch auf den farbigen Feldern gilt) */
+.grid .c.c.sx{background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgb(100 116 139 / .32) 4px 6px)}
 
 /* ---------- Schritt 3: Antworten ---------- */
 .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:12px}
@@ -454,7 +503,7 @@ input[type=date],input[type=time]{font:inherit}
   .card{border:0;box-shadow:none;padding:0;margin:8px 0;background:none}
   .kpi,.missing,.dayc{background:none !important;border:1px solid #bbb}
   .dayc header{background:#f2f2f2}
-  .tag.maybe{border:1px solid #999;background:none;color:#000}
+  .tag.maybe,.tag.stf{border:1px solid #999;background:none;color:#000}
   .rows .row,.dayc{break-inside:avoid}
 }
 </style>
@@ -587,6 +636,7 @@ input[type=date],input[type=time]{font:inherit}
         <a class="btn small" id="pvMail" href="#">Per E-Mail</a>
         <a class="btn small" id="pvOpen" href="#" target="_blank" rel="noopener">Ansehen</a></div>
       <p class="hint">Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.</p>
+      <p class="hint" id="pvStaffHint">Sind Fachpersonen (SHP, Logopädie, DaZ …) bei einzelnen Gesprächen dabei? Jede bekommt einen eigenen Link: <button type="button" class="linkbtn" id="pvStaffBtn">Fachpersonen erfassen</button></p>
       <div class="pbtns"><button type="button" class="btn small" id="pvEdit">Umfrage bearbeiten</button><button type="button" class="btn small" id="pvToggle">Umfrage schliessen</button><button type="button" class="btn small quiet" id="pvRefresh">Aktualisieren</button></div>
       <details class="hardbox pcomments" id="pvComments" hidden><summary>Bemerkungen der Eltern <span class="hcount" id="pvCcount"></span></summary><ul id="pvClist"></ul></details>
     </div>
@@ -634,6 +684,20 @@ input[type=date],input[type=time]{font:inherit}
     </ul>
     <div class="hchips" id="hardChips"></div>
     <p class="hmsg" id="hardMsg" role="status" aria-live="polite" hidden></p>
+  </details>
+  <details class="hardbox staffbox" id="staffBox">
+    <summary><span>Fachpersonen am Gespräch (SHP, Logopädie, DaZ …)</span> <span class="hcount" id="staffCount">optional</span></summary>
+    <p class="shelp">Ist eine Fachperson bei einzelnen Gesprächen dabei, plant SmartSlots diese Gespräche nur zu Zeiten, an denen die Familie, du und die Fachperson können, und legt sie für die Fachperson möglichst an einen Tag und direkt nacheinander.</p>
+    <div class="scards" id="staffList"></div>
+    <form class="sadd" id="staffAdd" novalidate>
+      <label class="sr" for="sName">Name der Fachperson</label><input type="text" id="sName" maxlength="60" autocomplete="off" placeholder="Name, z. B. Frau Keller">
+      <label class="sr" for="sRole">Funktion</label><input type="text" id="sRole" maxlength="40" autocomplete="off" list="sRoles" placeholder="Funktion, z. B. SHP">
+      <datalist id="sRoles"><option value="SHP"></option><option value="Logopädie"></option><option value="DaZ"></option><option value="Psychomotorik"></option><option value="Schulsozialarbeit"></option><option value="Schulleitung"></option><option value="Heilpädagogik"></option></datalist>
+      <button class="btn small primary" type="submit">+ Fachperson</button>
+    </form>
+    <div class="sknown" id="staffKnown" hidden></div>
+    <div class="sconv" id="staffConv" hidden><label for="sConv">Hat eine Fachperson schon bei der Umfrage mitgemacht?</label><select id="sConv"></select><button type="button" class="btn small" id="sConvBtn">Als Fachperson übernehmen</button></div>
+    <p class="hmsg" id="staffMsg" role="status" aria-live="polite" hidden></p>
   </details>
   <div class="plan" id="plan"></div>
   <p class="hint">Mit der Stecknadel hältst du eine Familie an ihrem Termin fest. So bleibt der Termin auch dann, wenn später neue Antworten dazukommen.</p>
@@ -987,6 +1051,8 @@ function setData(d, info){
   normalizeDays(s.slots);
   /* Bei einer eigenen Umfrage (keep) bleibt immer alles, was von Hand gemacht wurde */
   if (old && (info.keep || samePoll(old, s))){ carryOver(old, s); normalizeDays(s.slots); tidyGroups(s); }
+  if (info.staffFrom) keepStaff(info.staffFrom, s);
+  if (d.staffAns) staffOverlay(s, d);
   if (info.pollId){ s.pollId = info.pollId; s.sig = info.sig; }
   state = s;
   changed();
@@ -1023,16 +1089,50 @@ function carryOver(old, s){
       if (op.name !== src && np.from === src) np.name = op.name;
       if (op.group) np.group = op.group;
       if (op.hard) np.hard = true;
+      if (op.with) np.with = op.with.slice();
+      if (op.staff){ np.staff = true; if (op.role) np.role = op.role; }
       old.slots.forEach(function(x, j){ if (x.manual && map[j] >= 0) np.ans[map[j]] = op.ans[j]; });
       /* von Hand geänderte Antworten bleiben, auch wenn die Familie später neu antwortet */
       if (op.fix){ np.fix = op.fix; Object.keys(op.fix).forEach(function(k){ if (at[k] != null) np.ans[at[k]] = op.fix[k]; }); }
     } else if (op.manual){
-      np = { id: s.nextId++, name: op.name, orig: op.orig, on: op.on, manual: true, group: op.group, hard: op.hard, ans: s.slots.map(function(){ return N; }) };
+      /* von Hand ergänzt (Familie oder Fachperson): alles übernehmen, die Antworten auf die neuen Termine verteilen */
+      np = JSON.parse(JSON.stringify(op));
+      np.id = s.nextId++; np.ans = s.slots.map(function(){ return op.staff ? Y : N; });
       old.slots.forEach(function(x, j){ if (map[j] >= 0) np.ans[map[j]] = op.ans[j]; });
       s.people.push(np);
     }
     var pj = old.pins[op.id] != null ? old.slots.map(function(x){ return x.id; }).indexOf(old.pins[op.id]) : -1;
     if (np && pj >= 0 && map[pj] >= 0) s.pins[np.id] = s.slots[map[pj]].id;
+  });
+}
+/* Fachpersonen (SHP, Logopädie, DaZ …) sind Einträge mit «staff»: Sie bekommen keinen eigenen Termin, aber ihre Antworten
+   gelten für jedes Gespräch, bei dem sie dabei sind. Eine Familie nennt in «with» die Fachpersonen (deren pkey), die dabei sind.
+   Von Hand erfasste Fachpersonen haben einen Schlüssel («key») für ihren eigenen Link zur Umfrage. */
+function staffName(p){ return p.name + (p.role ? ' (' + p.role + ')' : ''); }
+function staffBy(s){ var o = {}; s.people.forEach(function(p, i){ if (p.staff) o[pkey(p)] = i; }); return o; }
+/* Antworten der Fachpersonen aus der Umfrage einsetzen; von Hand geänderte Felder bleiben */
+function staffOverlay(s, d){
+  var at = {};
+  s.slots.forEach(function(x, j){ at[okey(x)] = j; });
+  s.people.forEach(function(p){
+    if (!p.staff || !p.key) return;
+    var a = d.staffAns[p.key];
+    if (!a){ delete p.got; delete p.sresp; return; }
+    for (var j = 0; j < d.slots.length && j < p.ans.length; j++) p.ans[j] = a.ans[j];
+    if (p.fix) Object.keys(p.fix).forEach(function(k){ if (at[k] != null) p.ans[at[k]] = p.fix[k]; });
+    p.got = a.at; p.sresp = a.id;
+  });
+}
+/* beim Zurücksetzen: die erfassten Fachpersonen bleiben (ihre Links sind schon verschickt), nur ohne Zuteilungen */
+function keepStaff(old, s){
+  var at = {};
+  s.slots.forEach(function(x, j){ at[okey(x)] = j; });
+  old.people.forEach(function(op){
+    if (!op.staff || !op.manual) return;
+    var np = JSON.parse(JSON.stringify(op));
+    np.id = s.nextId++; np.ans = s.slots.map(function(){ return Y; }); delete np.fix;
+    old.slots.forEach(function(x, j){ if (at[okey(x)] != null) np.ans[at[okey(x)]] = op.ans[j]; });
+    s.people.push(np);
   });
 }
 /* Ohne Konto wird nichts aufbewahrt: wer die Seite neu öffnet, beginnt mit einer leeren Seite.
@@ -1048,36 +1148,51 @@ function forget(){ try { localStorage.removeItem(KEY); sessionStorage.clear(); }
       werden Tage einzeln weggelassen, solange alle Platz haben).
    3. Danach: anspruchsvolle Gespräche nicht direkt nacheinander, keine Lücken, wenig «wenn nötig». Das erledigt eine
       Suche, die Einheiten verschiebt und tauscht (simuliertes Abkühlen, fester Startwert: gleiche Antworten, gleicher Plan).
-   Gewichte: ein Tag 1 000 000, zwei anspruchsvolle direkt nacheinander 50, eine Lücke 30, ein «wenn nötig» 25. */
-var COST = { day: 1e6, adj: 50, gap: 30, rank: 0.01 };
+   Gewichte: ein Tag 1 000 000, zwei anspruchsvolle direkt nacheinander 50, eine Lücke 30, ein «wenn nötig» 25.
+   Fachpersonen: Ein Gespräch mit ihnen passt nur, wenn es auch für sie passt. Jeder Tag, an dem eine Fachperson kommen muss,
+   kostet 60, jeder Termin, auf den sie zwischen ihren Gesprächen warten muss, 8. */
+var COST = { day: 1e6, adj: 50, gap: 30, rank: 0.01, sday: 60, swait: 8 };
 var solveMemo = { key: '', res: null };
 function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function solve(s){
-  var key = JSON.stringify([s.useMaybe, s.pins, s.slots.map(function(x){ return [x.id, x.on, dayKey(x), x.time]; }), s.people.map(function(p){ return [p.id, p.on, p.ans, p.group || 0, p.hard ? 1 : 0]; })]);
+  var key = JSON.stringify([s.useMaybe, s.pins, s.slots.map(function(x){ return [x.id, x.on, dayKey(x), x.time]; }), s.people.map(function(p){ return [p.id, p.on, p.ans, p.group || 0, p.hard ? 1 : 0, p.staff ? pkey(p) : 0, p.with || 0]; })]);
   if (solveMemo.key === key) return solveMemo.res;
   var res = solveNow(s);
   solveMemo = { key: key, res: res };
   return res;
 }
-/* Einheiten bilden: Gruppen zusammen, sonst jede eingeplante Familie für sich */
+/* Einheiten bilden: Gruppen zusammen, sonst jede eingeplante Familie für sich. Fachpersonen sind keine Einheiten;
+   ihre Antworten schränken die Gespräche ein, bei denen sie dabei sind. */
+function staffList(s){
+  var F = [], at = {};
+  s.people.forEach(function(p, i){ if (p.staff && p.on){ at[pkey(p)] = F.length; F.push(i); } });
+  return { F: F, at: at };
+}
 function makeUnits(s){
-  var units = [], byGroup = {};
+  var units = [], byGroup = {}, SL = staffList(s);
   s.people.forEach(function(p, i){
-    if (!p.on) return;
+    if (!p.on || p.staff) return;
     if (p.group){
       if (byGroup[p.group] == null){ byGroup[p.group] = units.length; units.push({ members: [], group: p.group }); }
       units[byGroup[p.group]].members.push(i);
     } else units.push({ members: [i], group: null });
   });
   units.forEach(function(u){
-    u.ans = s.slots.map(function(x, j){ return Math.min.apply(null, u.members.map(function(i){ return s.people[i].ans[j]; })); });
+    var st = {};
+    u.members.forEach(function(i){ (s.people[i].with || []).forEach(function(k){ if (k in SL.at) st[SL.at[k]] = true; }); });
+    u.staff = Object.keys(st).map(Number).sort(function(a, b){ return a - b; });
+    u.self = s.slots.map(function(x, j){ return Math.min.apply(null, u.members.map(function(i){ return s.people[i].ans[j]; })); });
+    /* was die Fachpersonen zusammen können (null: keine Fachperson dabei) */
+    u.sAns = u.staff.length ? s.slots.map(function(x, j){ return Math.min.apply(null, u.staff.map(function(f){ return s.people[SL.F[f]].ans[j]; })); }) : null;
+    u.ans = u.sAns ? u.self.map(function(v, j){ return Math.min(v, u.sAns[j]); }) : u.self.slice();
     u.hard = u.members.some(function(i){ return !!s.people[i].hard; });
   });
   return units;
 }
 function solveNow(s){
   var T = s.slots.length, cap = 1, wM = 25;
-  var units = makeUnits(s), P = units.length;
+  var units = makeUnits(s), P = units.length, SL = staffList(s), F = SL.F.length, uOfS = SL.F.map(function(){ return []; });
+  units.forEach(function(u, x){ u.staff.forEach(function(f){ uOfS[f].push(x); }); });
   var slotOf = [], pinned = [], load = [], hl = [], idx = {}, i, j, k;
   for (i = 0; i < P; i++){ slotOf.push(-1); pinned.push(false); }
   for (j = 0; j < T; j++){ load.push(0); hl.push(0); idx[s.slots[j].id] = j; }
@@ -1098,7 +1213,8 @@ function solveNow(s){
     if (!(d in dayIdx)){ dayIdx[d] = days.length; days.push([]); }
     dayOf[j] = dayIdx[d]; days[dayOf[j]].push(j);
   });
-  var D = days.length, free = [], acc = [];
+  var D = days.length, free = [], acc = [], posIn = [];
+  days.forEach(function(q){ q.forEach(function(j, k){ posIn[j] = k; }); });
   for (i = 0; i < P; i++){
     acc.push(order.filter(function(j){ return usable(i, j); }));
     if (!pinned[i]) free.push(i);
@@ -1217,8 +1333,28 @@ function solveNow(s){
     function sc(i, j){ return (units[i].ans[j] === M ? wM : 0) + COST.rank * rank[j]; }
     function move(i, a, b){ var h = units[i].hard ? 1 : 0; ld[a]--; hd[a] -= h; occ[a].splice(occ[a].indexOf(i), 1); ld[b]++; hd[b] += h; occ[b].push(i); own[i] = b; }
     function daysCost(list){ var seen = {}, t = 0; list.forEach(function(d){ if (!seen[d]){ seen[d] = true; t += dayCost(d); } }); return t; }
-    var cost = 0, d;
+    /* Fachperson f: an wie vielen Tagen sie kommen muss und wie lange sie zwischen ihren Gesprächen wartet */
+    function sCost(f){
+      var n = {}, lo = {}, hi = {}, t = 0, L = uOfS[f], q, j, dd, k;
+      for (q = 0; q < L.length; q++){
+        j = own[L[q]];
+        if (j < 0 || dayOf[j] < 0) continue;
+        dd = dayOf[j]; k = posIn[j];
+        if (n[dd] === undefined){ n[dd] = 1; lo[dd] = hi[dd] = k; } else { n[dd]++; if (k < lo[dd]) lo[dd] = k; if (k > hi[dd]) hi[dd] = k; }
+      }
+      for (dd in n) t += COST.sday + COST.swait * (hi[dd] - lo[dd] + 1 - n[dd]);
+      return t;
+    }
+    function sAff(a, b, c){
+      if (!F) return [];
+      var o = [], seen = {};
+      [a, b, c].forEach(function(x){ if (x != null && x >= 0) units[x].staff.forEach(function(f){ if (!seen[f]){ seen[f] = true; o.push(f); } }); });
+      return o;
+    }
+    function sSum(list){ var t = 0; for (var q = 0; q < list.length; q++) t += sCost(list[q]); return t; }
+    var cost = 0, d, af;
     for (d = 0; d < D; d++) cost += dayCost(d);
+    for (d = 0; d < F; d++) cost += sCost(d);
     mv.forEach(function(i){ cost += sc(i, own[i]); });
     var best = { own: own.slice(), cost: cost }, rnd = rng(seed), N = Math.min(30000, 3000 + 500 * mv.length), T0 = 80, T1 = 0.05, delta, before;
     if (mv.length) for (var it = 0; it < N; it++){
@@ -1227,9 +1363,10 @@ function solveNow(s){
         var y = outs[(rnd() * outs.length) | 0], yb = opts[y][(rnd() * opts[y].length) | 0], vx;
         if (ld[yb] < cap || !occ[yb].length) continue;
         vx = occ[yb][(rnd() * occ[yb].length) | 0];
-        before = daysCost([dayOf[yb]]);
+        af = sAff(y, vx);
+        before = daysCost([dayOf[yb]]) + sSum(af);
         swapOut(y, vx, yb);
-        delta = daysCost([dayOf[yb]]) - before + sc(y, yb) - sc(vx, yb);
+        delta = daysCost([dayOf[yb]]) + sSum(af) - before + sc(y, yb) - sc(vx, yb);
         if (delta <= 1e-9 || rnd() < Math.exp(-delta / temp)){
           cost += delta;
           if (cost < best.cost - 1e-9) best = { own: own.slice(), cost: cost };
@@ -1241,34 +1378,38 @@ function solveNow(s){
       var b = o[(rnd() * o.length) | 0], undo, g, cc;
       if (b === a) continue;
       if (ld[b] < cap){   // verschieben
-        before = daysCost([dayOf[a], dayOf[b]]);
+        af = sAff(x);
+        before = daysCost([dayOf[a], dayOf[b]]) + sSum(af);
         move(x, a, b);
-        delta = daysCost([dayOf[a], dayOf[b]]) - before + sc(x, b) - sc(x, a);
+        delta = daysCost([dayOf[a], dayOf[b]]) + sSum(af) - before + sc(x, b) - sc(x, a);
         undo = (function(x, a, b){ return function(){ move(x, b, a); }; })(x, a, b);
       } else {
         if (!occ[b].length) continue;
         g = occ[b][(rnd() * occ[b].length) | 0];
         if (ok[g][a]){   // tauschen
-          before = daysCost([dayOf[a], dayOf[b]]);
+          af = sAff(x, g);
+          before = daysCost([dayOf[a], dayOf[b]]) + sSum(af);
           move(x, a, b); move(g, b, a);
-          delta = daysCost([dayOf[a], dayOf[b]]) - before + sc(x, b) + sc(g, a) - sc(x, a) - sc(g, b);
+          delta = daysCost([dayOf[a], dayOf[b]]) + sSum(af) - before + sc(x, b) + sc(g, a) - sc(x, a) - sc(g, b);
           undo = (function(x, g, a, b){ return function(){ move(x, b, a); move(g, a, b); }; })(x, g, a, b);
         } else {   // weiterschieben: x nimmt den Platz von g, g geht an einen freien Termin
           cc = -1;
           for (var t = 0; t < 4 && cc < 0; t++){ var y = opts[g][(rnd() * opts[g].length) | 0]; if (y !== b && ld[y] < cap) cc = y; }
           if (cc >= 0){
-            before = daysCost([dayOf[a], dayOf[b], dayOf[cc]]);
+            af = sAff(x, g);
+            before = daysCost([dayOf[a], dayOf[b], dayOf[cc]]) + sSum(af);
             move(g, b, cc); move(x, a, b);
-            delta = daysCost([dayOf[a], dayOf[b], dayOf[cc]]) - before + sc(x, b) - sc(x, a) + sc(g, cc) - sc(g, b);
+            delta = daysCost([dayOf[a], dayOf[b], dayOf[cc]]) + sSum(af) - before + sc(x, b) - sc(x, a) + sc(g, cc) - sc(g, b);
             undo = (function(x, g, a, b, cc){ return function(){ move(x, b, a); move(g, cc, b); }; })(x, g, a, b, cc);
           } else {   // Ringtausch zu dritt: x an den Platz von g, g an den von h, h an den von x
             cc = opts[g][(rnd() * opts[g].length) | 0];
             if (cc === a || cc === b || !occ[cc].length) continue;
             var h3 = occ[cc][(rnd() * occ[cc].length) | 0];
             if (h3 === x || !ok[h3][a]) continue;
-            before = daysCost([dayOf[a], dayOf[b], dayOf[cc]]);
+            af = sAff(x, g, h3);
+            before = daysCost([dayOf[a], dayOf[b], dayOf[cc]]) + sSum(af);
             move(x, a, b); move(g, b, cc); move(h3, cc, a);
-            delta = daysCost([dayOf[a], dayOf[b], dayOf[cc]]) - before + sc(x, b) - sc(x, a) + sc(g, cc) - sc(g, b) + sc(h3, a) - sc(h3, cc);
+            delta = daysCost([dayOf[a], dayOf[b], dayOf[cc]]) + sSum(af) - before + sc(x, b) - sc(x, a) + sc(g, cc) - sc(g, b) + sc(h3, a) - sc(h3, cc);
             undo = (function(x, g, h3, a, b, cc){ return function(){ move(h3, a, cc); move(g, cc, b); move(x, b, a); }; })(x, g, h3, a, b, cc);
           }
         }
@@ -1293,11 +1434,12 @@ function solveNow(s){
   s.slots.forEach(function(x){ if (x.on) nOpen += cap; });
   units.forEach(function(u, x){
     if (uSlot[x] >= 0) return;
-    var any = u.ans.some(function(v){ return v > N; });
+    var any = u.ans.some(function(v){ return v > N; }), self = u.self.some(function(v){ return v > N; });
     var each = u.members.length > 1 && u.members.every(function(i){ return s.people[i].ans.some(function(v){ return v > N; }); });
     var on = s.slots.map(function(sl, j){ return j; }).filter(function(j){ return s.slots[j].on && u.ans[j] > N; });
     var okj = on.filter(function(j){ return usable(x, j); });
-    missing.push({ u: x, i: u.members[0], why: !any ? (each ? 'nocommon' : 'none') : !on.length ? 'off' : !okj.length ? 'maybe' : 'full', opts: okj });
+    /* «staff»: allein hätte die Familie Termine, aber keinen zusammen mit ihren Fachpersonen */
+    missing.push({ u: x, i: u.members[0], why: !any ? (self && u.staff.length ? 'staff' : each ? 'nocommon' : 'none') : !on.length ? 'off' : !okj.length ? 'maybe' : 'full', opts: okj });
   });
   /* Übersicht je Tag: von wann bis wann, wie viele Gespräche, Lücken, anspruchsvolle direkt nacheinander */
   var nDays = 0, nGaps = 0, nAdj = 0, dayInfo = days.map(function(q){
@@ -1307,7 +1449,13 @@ function solveNow(s){
     if (first >= 0){ nDays++; nGaps += gaps; nAdj += adj; }
     return { day: s.slots[q[0]].day, slots: q, first: first, last: last, used: first >= 0, gaps: gaps, adj: adj, talks: talks };
   });
-  return { slotOf: pSlot, pinned: pPinned, unitOf: unitOf, units: units, uSlot: uSlot, uPinned: pinned, holders: holders, holdersU: holdersU,
+  /* je Fachperson: ihre Gespräche (Einheiten) und an wie vielen Tagen sie kommen muss */
+  var staff = SL.F.map(function(i, f){
+    var ds = {};
+    uOfS[f].forEach(function(x){ if (uSlot[x] >= 0 && dayOf[uSlot[x]] >= 0) ds[dayOf[uSlot[x]]] = true; });
+    return { i: i, units: uOfS[f], nDays: Object.keys(ds).length };
+  });
+  return { slotOf: pSlot, pinned: pPinned, unitOf: unitOf, units: units, uSlot: uSlot, uPinned: pinned, holders: holders, holdersU: holdersU, staff: staff, staffAt: SL.at,
     missing: missing, nOn: P, nMaybe: nMaybe, nOpen: nOpen, cap: cap, days: dayInfo, nDays: nDays, nGaps: nGaps, nAdj: nAdj,
     anyHard: units.some(function(u){ return u.hard; }), nDaysOffered: D, proven: proven };
 }
@@ -1427,6 +1575,9 @@ function renderSummary(r){
   $('#planSub').textContent = r.nOn ? got + ' von ' + plural(r.nOn, W1(), WN()) + ' an ' + plural(r.nDays, 'Tag', 'Tagen') + (r.nDays ? (r.nGaps ? ', ' + plural(r.nGaps, 'Lücke', 'Lücken') : ', ohne Lücken') : '') + '.' : 'Noch keine ' + WN() + ' eingetragen.';
 }
 function unitName(r, x){ return r.units[x].members.map(function(i){ return state.people[i].name; }).join(' + '); }
+function andList(a){ return a.length > 1 ? a.slice(0, -1).join(', ') + ' und ' + a[a.length - 1] : a.join(''); }
+/* die Fachpersonen eines Gesprächs, z. B. «Frau Keller (SHP) und Herr Roth (Logopädie)» */
+function unitStaff(r, x){ return andList(r.units[x].staff.map(function(f){ return staffName(state.people[r.staff[f].i]); })); }
 function renderMissing(r){
   var el = $('#missing'), s = state;
   if (!r.missing.length){ el.hidden = true; el.innerHTML = ''; return; }
@@ -1436,6 +1587,7 @@ function renderMissing(r){
     var why, group = r.units[m.u].members.length > 1;
     if (m.why === 'none') why = group ? 'haben keinen Termin angekreuzt.' : 'hat keinen Termin angekreuzt.';
     else if (m.why === 'nocommon') why = 'haben keinen gemeinsamen Termin angekreuzt.';
+    else if (m.why === 'staff') why = (group ? 'haben' : 'hat') + ' keinen gemeinsamen Termin mit ' + esc(unitStaff(r, m.u)) + '.';
     else if (m.why === 'off') why = (group ? 'haben' : 'hat') + ' nur Termine angekreuzt, die ausgeschaltet sind.';
     else if (m.why === 'maybe') why = (group ? 'haben' : 'hat') + ' nur «wenn nötig» angekreuzt, und das ist ausgeschaltet.';
     else why = 'alle passenden Termine sind besetzt, und jede andere Verteilung liesse ' + (isWk() ? 'eine andere Lektion ohne Platz' : 'eine andere Familie ohne Termin') + ': ' + m.opts.map(function(j){
@@ -1450,7 +1602,7 @@ function renderMissing(r){
 }
 function tagFor(r, x, j){
   var u = r.units[x];
-  return (u.members.length > 1 ? ' <span class="tag grp">gemeinsam</span>' : '') + (u.hard ? ' <span class="tag hard">anspruchsvoll</span>' : '') + (u.ans[j] === M ? ' <span class="tag maybe">wenn nötig</span>' : '');
+  return (u.members.length > 1 ? ' <span class="tag grp">gemeinsam</span>' : '') + (u.staff.length ? ' <span class="tag stf">mit ' + esc(unitStaff(r, x)) + '</span>' : '') + (u.hard ? ' <span class="tag hard">anspruchsvoll</span>' : '') + (u.ans[j] === M ? ' <span class="tag maybe">wenn nötig</span>' : '');
 }
 function pinFor(r, x){
   var on = r.uPinned[x], n = esc(unitName(r, x));
@@ -1480,6 +1632,7 @@ function renderPlan(r){
   }
   $('#plan').innerHTML = h || '<p class="empty">Noch keine Termine verteilt.</p>';
   renderHard(r);
+  renderStaff(r);
 }
 /* Schwierigkeitsgrad: je Gespräch antippen */
 function renderHard(r){
@@ -1501,12 +1654,14 @@ function renderMeta(){
   var s = state, bits = [];
   if (s.title) bits.push('<b>' + esc(s.title) + '</b>');
   if (s.source) bits.push(esc(s.source));
-  bits.push(plural(s.people.length, W1(), WN()));
+  var nS = s.people.filter(function(p){ return p.staff; }).length;
+  bits.push(plural(s.people.length - nS, W1(), WN()));
+  if (nS) bits.push(plural(nS, 'Fachperson', 'Fachpersonen'));
   bits.push(plural(s.slots.length, 'Termin', 'Termine'));
   if (s.loaded) bits.push((s.pollId ? 'aktualisiert ' : 'eingelesen ') + fmt(new Date(s.loaded), { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }));
   $('#meta').innerHTML = bits.map(function(b){ return '<span class="chip">' + b + '</span>'; }).join('');
   var seen = {}, d = [];
-  s.people.forEach(function(p){ var k = pkey({ name: p.name }); seen[k] = (seen[k] || 0) + 1; if (seen[k] === 2) d.push(p.name); });
+  s.people.forEach(function(p){ if (p.staff) return; var k = pkey({ name: p.name }); seen[k] = (seen[k] || 0) + 1; if (seen[k] === 2) d.push(p.name); });
   var w = $('#dupes');
   w.hidden = !d.length;
   w.textContent = d.length ? '⚠️ Doppelt eingetragen: ' + d.join(', ') + '. Ist es dieselbe Familie, die beiden Namen aufeinanderziehen, dann bekommen sie einen gemeinsamen Termin.' : '';
@@ -1515,8 +1670,15 @@ var LINK = '<svg class="i lk2" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 var GRIP = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></svg>';
 /* Zeilen der Tabelle: Mitglieder einer Gruppe direkt untereinander, mit einer Kopfzeile */
 function gridRows(s){
-  var out = [], done = {};
+  var out = [], done = {}, st = [];
+  s.people.forEach(function(p, i){ if (p.staff) st.push(i); });
+  if (st.length){
+    out.push({ sec: 'Fachpersonen', sub: 'wann sie können' });
+    st.forEach(function(i){ out.push({ i: i, staff: true }); });
+    out.push({ sec: WN() });
+  }
   s.people.forEach(function(p, i){
+    if (p.staff) return;
     if (!p.group){ out.push({ i: i }); return; }
     if (done[p.group]) return;
     done[p.group] = true;
@@ -1531,7 +1693,7 @@ function renderGrid(r){
   groups.forEach(function(g, k){ if (k) first[g.idx[0]] = true; });
   var counts = s.slots.map(function(x, j){
     var y = 0, m = 0;
-    s.people.forEach(function(p){ if (p.on){ if (p.ans[j] === Y) y++; else if (p.ans[j] === M) m++; } });
+    s.people.forEach(function(p){ if (p.on && !p.staff){ if (p.ans[j] === Y) y++; else if (p.ans[j] === M) m++; } });
     return y + (m ? ' (+' + m + ')' : '');
   });
   function fc(j, cls){ cls = (cls || '') + (first[j] ? ' first' : ''); return cls.trim() ? ' class="' + cls.trim() + '"' : ''; }
@@ -1547,6 +1709,10 @@ function renderGrid(r){
       (x.manual ? '<button type="button" class="del" data-act="dels" data-s="' + j + '" aria-label="Termin ' + esc(slotLabel(x)) + ' entfernen" title="Termin entfernen">×</button>' : '') + '</th>';
   }).join('') + '</tr></thead><tbody>';
   gridRows(s).forEach(function(row){
+    if (row.sec){
+      h += '<tr class="gsec"><th class="who" scope="rowgroup" colspan="' + (order.length + 1) + '"><div class="ghin"><span class="gt">' + esc(row.sec) + '</span>' + (row.sub ? '<span class="gs">' + esc(row.sub) + '</span>' : '') + '</div></th></tr>';
+      return;
+    }
     if (row.head){
       var x = r.unitOf[row.members[0]], miss = x >= 0 && r.uSlot[x] < 0;
       h += '<tr class="ghead' + (miss ? ' miss' : '') + '"><th class="who" scope="row" colspan="' + (order.length + 1) + '"><div class="ghin"><span class="gt">Gemeinsamer Termin</span>' +
@@ -1554,19 +1720,25 @@ function renderGrid(r){
         '<button type="button" class="btn small" data-act="ungroup" data-gid="' + esc(row.head) + '">Gruppe lösen</button></div></th></tr>';
       return;
     }
-    var i = row.i, p = s.people[i], miss = p.on && r.slotOf[i] < 0;
-    h += '<tr class="' + (p.on ? '' : 'off') + (miss ? ' miss' : '') + (row.inGroup ? ' ing' : '') + '" data-row="' + i + '"><th class="who" scope="row"><div class="whoin">' +
+    var i = row.i, p = s.people[i], miss = p.on && !p.staff && r.slotOf[i] < 0, ux = r.unitOf[i], u = ux >= 0 ? r.units[ux] : null;
+    /* Fachpersonen der Familie als kleine Marken, z. B. «SHP» */
+    var badges = u && u.staff.length ? u.staff.map(function(f){ var q = s.people[r.staff[f].i]; return '<span class="sb" title="mit ' + esc(staffName(q)) + '">' + esc(q.role || q.name.split(' ').map(function(w){ return w.charAt(0); }).join('').toUpperCase()) + '</span>'; }).join('') : '';
+    var del = p.staff ? (p.manual ? '<button type="button" class="del" data-act="sdel" data-i="' + i + '" aria-label="Fachperson ' + esc(p.name) + ' entfernen" title="Fachperson entfernen">🗑</button>' : '')
+      : p.manual || p.resp ? '<button type="button" class="del" data-act="delp" data-p="' + i + '" aria-label="' + esc(p.name) + ' entfernen" title="' + (p.resp ? 'Antwort löschen' : 'Familie entfernen') + '">🗑</button>' : '';
+    h += '<tr class="' + (p.on ? '' : 'off') + (miss ? ' miss' : '') + (row.inGroup ? ' ing' : '') + (p.staff ? ' srow' : '') + '" data-row="' + i + '"><th class="who" scope="row"><div class="whoin">' +
       '<input class="nm" type="text" data-act="name" data-p="' + i + '" value="' + esc(p.name) + '" aria-label="Name">' +
-      (p.hard ? '<span class="hdot" title="anspruchsvoll" aria-label="anspruchsvoll"></span>' : '') +
-      (p.manual || p.resp ? '<button type="button" class="del" data-act="delp" data-p="' + i + '" aria-label="' + esc(p.name) + ' entfernen" title="' + (p.resp ? 'Antwort löschen' : 'Familie entfernen') + '">🗑</button>' : '') +
+      (p.staff && p.role ? '<span class="srl">' + esc(p.role) + '</span>' : '') + badges +
+      (p.hard ? '<span class="hdot" title="anspruchsvoll" aria-label="anspruchsvoll"></span>' : '') + del +
       '</div></th>' + order.map(function(j){
         var v = p.ans[j], cls = (v === Y ? 'y' : v === M ? 'm' : 'n') + (p.fix && okey(s.slots[j]) in p.fix ? ' fx' : ''), pick = r.slotOf[i] === j;
+        /* die Familie könnte, aber eine Fachperson nicht */
+        var sx = u && u.sAns && v > N && u.sAns[j] === N;
         var word = v === Y ? 'Ja' : v === M ? 'Wenn nötig' : 'Nein';
-        return '<td' + fc(j, s.slots[j].on ? '' : 'off') + '><button type="button" class="c ' + cls + (pick ? ' pick' : '') + '" data-act="cell" data-p="' + i + '" data-s="' + j + '" aria-label="' +
-          esc(p.name + ', ' + slotLabel(s.slots[j]) + ': ' + word + (pick ? ', zugeteilt' : '')) + '">' + (v === Y ? '✓' : v === M ? '(✓)' : '·') + '</button></td>';
+        return '<td' + fc(j, s.slots[j].on ? '' : 'off') + '><button type="button" class="c ' + cls + (pick ? ' pick' : '') + (sx ? ' sx' : '') + '" data-act="cell" data-p="' + i + '" data-s="' + j + '"' + (sx ? ' title="Die Fachperson kann hier nicht"' : '') + ' aria-label="' +
+          esc(p.name + ', ' + slotLabel(s.slots[j]) + ': ' + word + (pick ? ', zugeteilt' : '') + (sx ? ', die Fachperson kann nicht' : '')) + '">' + (v === Y ? '✓' : v === M ? '(✓)' : '·') + '</button></td>';
       }).join('') + '</tr>';
   });
-  if (!s.people.length) h += '<tr><th class="who" scope="row" style="padding:10px;color:var(--ink-3)">Noch keine ' + WN() + '</th>' + order.map(function(j){ return '<td' + fc(j) + '></td>'; }).join('') + '</tr>';
+  if (!s.people.some(function(p){ return !p.staff; })) h += '<tr><th class="who" scope="row" style="padding:10px;color:var(--ink-3)">Noch keine ' + WN() + '</th>' + order.map(function(j){ return '<td' + fc(j) + '></td>'; }).join('') + '</tr>';
   h += '</tbody><tfoot><tr><th class="who" scope="row">Zusagen</th>' + order.map(function(j){ return '<td' + fc(j) + '>' + counts[j] + '</td>'; }).join('') + '</tr></tfoot>';
   var g = $('#grid');
   g.innerHTML = h;
@@ -1585,7 +1757,7 @@ function changed(focusSel, keepGrid){
 }
 
 /* ---------- Text, CSV, Drucken ---------- */
-function unitNote(r, x, j){ var u = r.units[x]; return (u.hard ? ' (anspruchsvoll)' : '') + (u.ans[j] === M ? ' (wenn nötig)' : ''); }
+function unitNote(r, x, j){ var u = r.units[x]; return (u.staff.length ? ' (mit ' + unitStaff(r, x) + ')' : '') + (u.hard ? ' (anspruchsvoll)' : '') + (u.ans[j] === M ? ' (wenn nötig)' : ''); }
 function planText(){
   var s = state, r = last, out = [acct.slot ? acct.slot.name : 'Elterngespräche' + (s.title ? ' – ' + s.title : '')];
   {
@@ -1604,7 +1776,7 @@ function planText(){
 }
 function csvCell(v){ v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function planCSV(){
-  var s = state, r = last, rows = [['Tag', 'Zeit', W1(), 'Hinweis']];
+  var s = state, r = last, withS = r.staff.length > 0, rows = [['Tag', 'Zeit', W1(), 'Hinweis'].concat(withS ? ['Fachpersonen'] : [])];
   r.days.forEach(function(d){
     if (d.used) dayRows(d).forEach(function(x){
       var sl = s.slots[x.j];
@@ -1613,12 +1785,12 @@ function planCSV(){
         if (r.units[u].members.length > 1) notes.push('gemeinsam');
         if (r.units[u].hard) notes.push('anspruchsvoll');
         if (r.units[u].ans[x.j] === M) notes.push('wenn nötig');
-        rows.push([sl.day, sl.time, unitName(r, u), notes.join(', ')]);
+        rows.push([sl.day, sl.time, unitName(r, u), notes.join(', ')].concat(withS ? [unitStaff(r, u)] : []));
       });
-      else rows.push([sl.day, sl.time, '', x.gap ? 'Lücke' : 'frei']);
+      else rows.push([sl.day, sl.time, '', x.gap ? 'Lücke' : 'frei'].concat(withS ? [''] : []));
     });
   });
-  r.missing.forEach(function(m){ rows.push(['', '', unitName(r, m.u), 'kein Termin']); });
+  r.missing.forEach(function(m){ rows.push(['', '', unitName(r, m.u), 'kein Termin'].concat(withS ? [unitStaff(r, m.u)] : [])); });
   return '﻿' + rows.map(function(row){ return row.map(csvCell).join(';'); }).join('\r\n') + '\r\n';
 }
 function copyText(t){
@@ -1636,10 +1808,10 @@ function flash(btn, text){ var el = btn.querySelector('span') || btn, t = el.tex
    Sobald alle einen Termin haben: für jede Familie eine Nachricht mit Datum, Zeit und Ort, per Sie oder Du,
    an eine oder mehrere Personen. Die Vorlage lässt sich anpassen; Platzhalter stehen in geschweiften Klammern. */
 var MSG_DEF = {
-  sie1: 'Guten Tag {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, Sie am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\n\nMit freundlichen Grüssen\n{Absender}',
-  sien: 'Liebe Familie {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, Sie am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\n\nMit freundlichen Grüssen\n{Absender}',
-  du1: 'Hallo {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, dich am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\n\nLiebe Grüsse\n{Absender}',
-  dun: 'Liebe Familie {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, euch am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\n\nLiebe Grüsse\n{Absender}',
+  sie1: 'Guten Tag {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, Sie am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\nMit dabei: {Fachpersonen}\n\nMit freundlichen Grüssen\n{Absender}',
+  sien: 'Liebe Familie {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, Sie am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\nMit dabei: {Fachpersonen}\n\nMit freundlichen Grüssen\n{Absender}',
+  du1: 'Hallo {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, dich am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\nMit dabei: {Fachpersonen}\n\nLiebe Grüsse\n{Absender}',
+  dun: 'Liebe Familie {Name}\n\nVielen Dank fürs Ausfüllen. Ich freue mich, euch am {Datum} um {Zeit} begrüssen zu dürfen.\nOrt: {Ort}\nMit dabei: {Fachpersonen}\n\nLiebe Grüsse\n{Absender}',
   /* Wochenplan: eine Nachricht je Klasse mit allen Lektionen */
   weeksie: 'Guten Tag {Name}\n\nVielen Dank fürs Ausfüllen. Die Lektionen sind so eingeplant:\n{Termine}\nOrt: {Ort}\n\nMit freundlichen Grüssen\n{Absender}',
   weekdu: 'Hallo {Name}\n\nVielen Dank fürs Ausfüllen. Die Lektionen sind so eingeplant:\n{Termine}\nOrt: {Ort}\n\nLiebe Grüsse\n{Absender}'
@@ -1675,14 +1847,14 @@ function msgItems(){
       return { i: g.i, name: g.name, j: g.list[0].j, date: first.day || '', time: timeFrom(first.time) + ' Uhr', lessons: lines, sum: plural(lines.length, 'Lektion', 'Lektionen') + ': ' + lines.map(function(l){ return l.slice(2); }).join('; ') };
     }).sort(function(a, b){ return rank[a.j] - rank[b.j] || a.i - b.i; });
   }
-  s.people.forEach(function(p, i){ var j = r.slotOf[i]; if (p.on && j >= 0){ var it = { i: i, name: p.name, j: j, date: longDay(s.slots[j]), time: timeFrom(s.slots[j].time) + (/^\d\d:\d\d$/.test(timeFrom(s.slots[j].time)) ? ' Uhr' : '') }; it.sum = it.date + ', ' + it.time; it.lessons = ['– ' + it.sum]; out.push(it); } });
+  s.people.forEach(function(p, i){ var j = r.slotOf[i]; if (p.on && j >= 0){ var it = { i: i, name: p.name, j: j, date: longDay(s.slots[j]), time: timeFrom(s.slots[j].time) + (/^\d\d:\d\d$/.test(timeFrom(s.slots[j].time)) ? ' Uhr' : ''), staff: r.unitOf[i] >= 0 ? unitStaff(r, r.unitOf[i]) : '' }; it.sum = it.date + ', ' + it.time; it.lessons = ['– ' + it.sum]; out.push(it); } });
   return out.sort(function(a, b){ return rank[a.j] - rank[b.j] || a.i - b.i; });
 }
 function msgText(it, m){
-  var place = msgPlace(m), sender = clean(m.sender), vals = { name: it.name, datum: it.date, zeit: it.time, termine: it.lessons.join('\n'), ort: place, absender: sender };
-  /* Zeilen mit leerem Ort oder Absender weglassen */
-  var lines = msgTpl(m).split('\n').filter(function(l){ return !(/\{ort\}/i.test(l) && !place) && !(/\{absender\}/i.test(l) && !sender); });
-  return lines.join('\n').replace(/\{(name|datum|zeit|termine|ort|absender)\}/gi, function(x, k){ return vals[k.toLowerCase()]; }).replace(/\n{3,}/g, '\n\n').trim();
+  var place = msgPlace(m), sender = clean(m.sender), vals = { name: it.name, datum: it.date, zeit: it.time, termine: it.lessons.join('\n'), ort: place, absender: sender, fachpersonen: it.staff || '' };
+  /* Zeilen mit leerem Ort, Absender oder ohne Fachperson weglassen */
+  var lines = msgTpl(m).split('\n').filter(function(l){ return !(/\{ort\}/i.test(l) && !place) && !(/\{absender\}/i.test(l) && !sender) && !(/\{fachpersonen\}/i.test(l) && !vals.fachpersonen); });
+  return lines.join('\n').replace(/\{(name|datum|zeit|termine|ort|absender|fachpersonen)\}/gi, function(x, k){ return vals[k.toLowerCase()]; }).replace(/\n{3,}/g, '\n\n').trim();
 }
 function renderMsgBtn(){
   var b = $('#msgBtn'), ok = msgReady();
@@ -1701,7 +1873,7 @@ function msgFill(){
   $('#mText').value = msgTpl(m);
   $('#mMany').closest('.mopt').hidden = isWk();
   $('#hMsg').textContent = isWk() ? 'Nachrichten an die Lehrpersonen' : 'Nachrichten an die Familien';
-  $('#mPh').textContent = 'Platzhalter: {Name}, ' + (isWk() ? '{Termine}' : '{Datum}, {Zeit}') + ', {Ort}, {Absender}. Sie werden für jede ' + (isWk() ? 'Klasse' : 'Person') + ' ersetzt.';
+  $('#mPh').textContent = 'Platzhalter: {Name}, ' + (isWk() ? '{Termine}' : '{Datum}, {Zeit}') + ', {Ort}, ' + (last && last.staff.length ? '{Fachpersonen}, ' : '') + '{Absender}. Sie werden für jede ' + (isWk() ? 'Klasse' : 'Person') + ' ersetzt.';
 }
 function renderMsgs(){
   var m = msgOpts(), items = msgItems();
@@ -2162,6 +2334,8 @@ function pack(st){
   var meta = st ? { families: r.nOn, missing: r.missing.length, days: r.nDays, file: st.source || '', poll: poll.row ? { open: poll.row.open, n: poll.resp.length } : null } : null;
   if (dr) meta = Object.assign(meta || {}, { draft: true });
   if (st && st.kind) meta.kind = st.kind;
+  var sp = st ? st.people.filter(function(p){ return p.staff; }) : [];
+  if (sp.length) meta.staff = sp.map(function(p){ return { n: p.name, r: p.role || '' }; });
   return { v: 1, meta: meta, state: st, draft: dr };
 }
 function save(){
@@ -2340,17 +2514,17 @@ function initAccount(){
    Solange der SmartSlot offen ist, holt SmartSlots die Antworten alle 20 Sekunden und beim Zurückkehren ins Fenster.
    Neue Antworten werden mit dem bisherigen Stand zusammengeführt wie eine neu eingelesene Datei derselben Umfrage:
    Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage und von Hand geänderte Antworten bleiben. */
-var poll = { row: null, resp: [], src: '', timer: 0, busy: false, applying: false, at: 0, err: '', news: [], ed: null, editing: false, loading: false };
+var poll = { row: null, resp: [], src: '', timer: 0, busy: false, applying: false, at: 0, err: '', news: [], ed: null, editing: false, loading: false, sync: null, serr: '' };
 var POLL_EVERY = 20000;
 /* Spalte «location» gibt es erst mit dem neuen SQL; bis dahin geht alles andere weiter */
-function pcols(){ return 'id,token,title,intro,' + (acct.nocol.location ? '' : 'location,') + (acct.nocol.layout ? '' : 'layout,') + 'slots,allow_maybe,open,updated_at'; }
+function pcols(){ return 'id,token,title,intro,' + (acct.nocol.location ? '' : 'location,') + (acct.nocol.layout ? '' : 'layout,') + (acct.nocol.staff ? '' : 'staff,') + 'slots,allow_maybe,open,updated_at'; }
 var RESP_COLS = 'id,name,answers,comment,created_at,updated_at';
-function rcols(){ return RESP_COLS + (acct.nocol.need ? '' : ',need') + (acct.nocol.kids ? '' : ',kids'); }
+function rcols(){ return RESP_COLS + (acct.nocol.need ? '' : ',need') + (acct.nocol.kids ? '' : ',kids') + (acct.nocol.staff ? '' : ',staff'); }
 /* welche der später dazugekommenen Spalten fehlt? (SQL noch nicht nachgeführt) */
 function colMissing(e){
   var m = e && e.message || '';
   if (!/does not exist|could not find/i.test(m)) return '';
-  return ['location', 'layout', 'need', 'kids'].filter(function(c){ return new RegExp('\\b' + c + '\\b').test(m) && !acct.nocol[c]; })[0] || '';
+  return ['location', 'layout', 'need', 'kids', 'staff'].filter(function(c){ return new RegExp('\\b' + c + '\\b').test(m) && !acct.nocol[c]; })[0] || '';
 }
 async function retryCols(q){ var r = await q(), c; while (r.error && (c = colMissing(r.error))){ acct.nocol[c] = true; r = await q(); } return r; }
 function pdb(t){ return acct.client.from(t); }
@@ -2747,11 +2921,12 @@ $('#pollForm').addEventListener('submit', async function(e){
 function renderPollView(){
   var P = poll.row;
   if (!P) return;
-  var n = poll.resp.length, lastR = poll.resp.reduce(function(a, r){ return !a || r.updated_at > a.updated_at ? r : a; }, null);
+  var nS = poll.resp.filter(function(r){ return r.staff; }).length, n = poll.resp.length - nS, lastR = poll.resp.reduce(function(a, r){ return !a || r.updated_at > a.updated_at ? r : a; }, null);
   var bits = ['<span class="pdot" aria-hidden="true"></span><b>' + (P.open ? 'Offen' : 'Geschlossen') + '</b>', plural(n, 'Antwort', 'Antworten')];
+  if (nS) bits.push(nS === 1 ? '1 Fachperson hat geantwortet' : nS + ' Fachpersonen haben geantwortet');
   if (pollWeek()) bits.push('Wochenplan');
   if (P.location) bits.push('Ort: ' + esc(P.location));
-  if (lastR) bits.push('zuletzt: ' + esc(lastR.name) + ', ' + esc(when(lastR.updated_at)));
+  if (lastR) bits.push('zuletzt: ' + esc(respName(lastR)) + ', ' + esc(when(lastR.updated_at)));
   if (poll.news.length) bits.push('<span class="pnew">' + (poll.news.length === 1 ? 'neu: ' + esc(poll.news[0]) : poll.news.length + ' neue Antworten') + '</span>');
   if (poll.err) bits.push('<span class="perr">Aktualisieren ging nicht: ' + esc(poll.err) + '</span>');
   var st = $('#pvState');
@@ -2765,12 +2940,20 @@ function renderPollView(){
   var cm = poll.resp.filter(function(r){ return clean(r.comment); });
   $('#pvComments').hidden = !cm.length;
   $('#pvCcount').textContent = cm.length;
-  $('#pvClist').innerHTML = cm.map(function(r){ return '<li><b>' + esc(r.name) + ':</b> ' + esc(r.comment) + '</li>'; }).join('');
+  $('#pvComments summary').firstChild.textContent = cm.some(function(r){ return r.staff; }) ? 'Bemerkungen ' : 'Bemerkungen der Eltern ';
+  $('#pvClist').innerHTML = cm.map(function(r){ return '<li><b>' + esc(respName(r)) + (r.staff ? ' (Fachperson)' : '') + ':</b> ' + esc(r.comment) + '</li>'; }).join('');
+  $('#pvStaffHint').hidden = pollWeek();
+}
+/* Name einer Antwort; bei einer Fachperson der Name, wie er im SmartSlot steht */
+function respName(r){
+  var p = r.staff && state ? state.people.filter(function(q){ return q.staff && q.key === r.staff; })[0] : null;
+  return p ? p.name : r.name;
 }
 $('#pvCopy').addEventListener('click', function(){ var b = this; copyText($('#pvLink').value).then(function(){ flash(b, '✓ Kopiert'); }, function(){ $('#pvLink').select(); flash(b, 'Bitte von Hand kopieren'); }); });
 $('#pvLink').addEventListener('focus', function(){ this.select(); });
 $('#pvEdit').addEventListener('click', function(){ poll.editing = true; poll.ed = null; renderSource(); $('#pTitle').focus(); });
 $('#pvRefresh').addEventListener('click', function(){ refreshPoll(true); });
+$('#pvStaffBtn').addEventListener('click', function(){ var b = $('#staffBox'); b.open = true; b.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function(){ $('#sName').focus({ preventScroll: true }); }, 350); });
 $('#pvToggle').addEventListener('click', async function(){
   var P = poll.row, b = this;
   if (P.open && !confirm('Umfrage schliessen? Danach können die Eltern nicht mehr antworten. Du kannst sie später wieder öffnen.')) return;
@@ -2785,10 +2968,12 @@ $('#pvToggle').addEventListener('click', async function(){
 /* ---------- Antworten holen und einarbeiten ---------- */
 function pollWeek(){ var L = poll.row && poll.row.layout; return !!(L && L.kind === 'week'); }
 function pollData(){
-  var P = poll.row, week = pollWeek(), people = [];
+  var P = poll.row, week = pollWeek(), people = [], staffAns = {};
   function toAns(a){ return P.slots.map(function(x){ var v = a && a[x.id]; return v === 2 ? Y : v === 1 && P.allow_maybe ? M : N; }); }
   poll.resp.forEach(function(r){
     var base = clean(r.name) || 'Ohne Namen', ans = toAns(r.answers);
+    /* Antwort einer Fachperson über ihren eigenen Link: gilt für die Fachperson mit diesem Schlüssel */
+    if (r.staff){ staffAns[r.staff] = { ans: ans, at: r.updated_at, id: r.id }; return; }
     if (!week) return people.push({ name: base, key: 'r:' + r.id, resp: r.id, ans: ans });
     /* Wochenplan: je Kind ein Eintrag, z. B. «Lea (3a, Muster)», mit seinem eigenen oder dem gemeinsamen Stundenplan */
     if (Array.isArray(r.kids) && r.kids.length) return r.kids.slice(0, 20).forEach(function(kd, i){
@@ -2799,15 +2984,16 @@ function pollData(){
     var n = Math.max(1, Math.min(20, Math.round(+r.need || 1)));
     for (var k = 1; k <= n; k++) people.push({ name: n > 1 ? base + ' (' + k + ')' : base, key: 'r:' + r.id + ':' + k, resp: r.id, part: k, ans: ans.slice() });
   });
-  return { title: P.title, kind: week ? 'week' : '', slots: P.slots.map(function(x){ return { day: x.day, time: x.time }; }), people: people };
+  return { title: P.title, kind: week ? 'week' : '', slots: P.slots.map(function(x){ return { day: x.day, time: x.time }; }), people: people, staffAns: staffAns };
 }
 function pollSig(){ return poll.row.id + '|' + poll.row.updated_at + '|' + poll.resp.map(function(r){ return r.id + '@' + r.updated_at; }).join(','); }
-function applyPoll(){
+function applyPoll(staffFrom){
   var sig = pollSig();
   if (state && state.sig === sig) return false;
   poll.applying = true;
-  try { setData(pollData(), { source: 'Umfrage', keep: true, pollId: poll.row.id, sig: sig }); }
+  try { setData(pollData(), { source: 'Umfrage', keep: true, pollId: poll.row.id, sig: sig, staffFrom: staffFrom }); }
   finally { poll.applying = false; }
+  staffSync();
   return true;
 }
 /* nicht mitten in eine Eingabe oder ein Ziehen hinein neu zeichnen */
@@ -2823,7 +3009,7 @@ async function refreshPoll(manual){
   if (r.error){ poll.err = dbText(r.error); renderPollView(); return; }
   var old = {};
   poll.resp.forEach(function(x){ old[x.id] = true; });
-  if (poll.at) poll.news = poll.news.concat(r.data.filter(function(x){ return !old[x.id]; }).map(function(x){ return x.name; }));
+  if (poll.at) poll.news = poll.news.concat(r.data.filter(function(x){ return !old[x.id]; }).map(respName));
   poll.resp = r.data; poll.at = Date.now(); poll.err = '';
   if (applyPoll() && poll.news.length) setTimeout(function(){ poll.news = []; renderPollView(); }, 15000);
   renderPollView();
@@ -2848,9 +3034,13 @@ async function pollLoad(sl){
     if (poll.row) note($('#pMsg'), txt('', 'Deine Änderungen von vorhin sind noch nicht gespeichert: «Änderungen speichern» übernimmt sie, «Abbrechen» verwirft sie.'));
   }
   renderSource();
-  if (poll.row){ await refreshPoll(true); pollTick(); }
+  if (!poll.row) return;
+  await refreshPoll(true);
+  /* Fachpersonen: jetzt mit Links und Status; eine Liste, die beim letzten Mal nicht gespeichert wurde, nachführen */
+  if (acct.slot === sl && state && last){ renderStaff(last); staffSync(); }
+  pollTick();
 }
-function pollReset(){ clearTimeout(poll.timer); poll.row = null; poll.resp = []; poll.src = ''; poll.at = 0; poll.err = ''; poll.news = []; poll.ed = null; poll.editing = false; poll.loading = false; }
+function pollReset(){ clearTimeout(poll.timer); poll.row = null; poll.resp = []; poll.src = ''; poll.at = 0; poll.err = ''; poll.news = []; poll.ed = null; poll.editing = false; poll.loading = false; poll.sync = null; poll.serr = ''; }
 /* Name in der Tabelle geändert: auch in der Umfrage ändern, damit die Familie ihn beim Ändern ihrer Antwort sieht */
 async function pollRename(p, name){
   var sl = acct.slot, r = await pdb('poll_responses').update({ name: name.slice(0, 120) }).eq('id', p.resp).select('id,updated_at');
@@ -2872,6 +3062,230 @@ async function pollDelete(p){
   applyPoll(); renderPollView();
 }
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && poll.row) refreshPoll(false); });
+
+/* ---------- Fachpersonen am Gespräch ----------
+   Die Lehrperson erfasst Fachpersonen (SHP, Logopädie, DaZ …) mit Name und Funktion und wählt die Gespräche, bei denen sie
+   dabei sind. Mit einer eigenen Umfrage bekommt jede Fachperson einen eigenen Link (umfrage.html?t=…&f=Schlüssel); dafür steht
+   die Liste der Fachpersonen auch in der Umfrage (Spalte «staff»). Ohne Umfrage trägt die Lehrperson die Zeiten in der Tabelle
+   ein, oder sie übernimmt eine Zeile aus der Datei, wenn die Fachperson dort schon geantwortet hat. */
+var KNOWN_KEY = 'smartslots-fachpersonen';
+function newKey(){ var a = new Uint8Array(12), o = ''; crypto.getRandomValues(a); for (var k = 0; k < a.length; k++) o += (a[k] % 36).toString(36); return o; }
+function staffMsg(text, err){ var m = $('#staffMsg'); m.textContent = text || ''; m.hidden = !text; m.className = 'hmsg' + (err ? ' err' : ''); }
+function staffUrl(p){ return new URL('umfrage.html?t=' + encodeURIComponent(poll.row.token) + '&f=' + encodeURIComponent(p.key), location.href).href; }
+function staffLinked(p){ return !!(pollMode() && p.key && !acct.nocol.staff && (poll.row.staff || []).some(function(x){ return x && x.id === p.key; })); }
+/* schon einmal erfasste Fachpersonen: aus den anderen SmartSlots des Kontos und von diesem Gerät */
+function knownStaff(){
+  var out = [], seen = {};
+  function add(n, r){ n = clean(n).slice(0, 60); r = clean(r).slice(0, 40); var k = n.toLowerCase(); if (n && !seen[k]){ seen[k] = true; out.push({ name: n, role: r }); } }
+  if (!acct.user) return out;
+  try { var L = JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]'); (Array.isArray(L) ? L : []).forEach(function(x){ if (x) add(x.name, x.role); }); } catch (e){}
+  (acct.list || []).forEach(function(x){
+    if (acct.slot && x.id === acct.slot.id) return;
+    var m = x.meta || {};
+    (Array.isArray(m.staff) ? m.staff : []).forEach(function(y){ if (y) add(y.n, y.r); });
+  });
+  return out;
+}
+/* old: bisheriger Name nach dem Umbenennen, damit er nicht als eigene Person in der Auswahl bleibt */
+function rememberStaff(name, role, old){
+  if (!acct.user) return;   // ohne Konto wird nichts aufbewahrt
+  try {
+    var L = JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]'), drop = [name.toLowerCase(), clean(old).toLowerCase()];
+    L = (Array.isArray(L) ? L : []).filter(function(x){ return x && drop.indexOf(clean(x.name).toLowerCase()) < 0; });
+    L.unshift({ name: name, role: role || '' });
+    localStorage.setItem(KNOWN_KEY, JSON.stringify(L.slice(0, 20)));
+  } catch (e){}
+}
+function initials(n){ return n.split(/\s+/).filter(Boolean).map(function(w){ return w.charAt(0); }).join('').slice(0, 2).toUpperCase() || '?'; }
+function renderStaff(r){
+  var box = $('#staffBox'), s = state;
+  box.hidden = isWk();
+  if (isWk() || !r) return;
+  var order = r.units.map(function(u, x){ return x; }).sort(function(a, b){ return unitName(r, a).localeCompare(unitName(r, b), 'de'); });
+  var rank = {};
+  slotOrder(s).forEach(function(j, k){ rank[j] = k; });
+  $('#staffList').innerHTML = s.people.map(function(p, i){
+    if (!p.staff) return '';
+    var f = r.staffAt[pkey(p)], info = f != null ? r.staff[f] : { units: [], nDays: 0 }, st, link = '';
+    if (p.key && pollMode() && !acct.nocol.staff) st = p.got ? '<span class="sst ok">✓ hat geantwortet</span>' : '<span class="sst wait">noch keine Antwort</span>';
+    else if (p.manual) st = '<span class="sst">Zeiten in der Tabelle</span>';
+    else st = '<span class="sst">' + (p.resp ? 'Zeiten aus ihrer Antwort' : 'Zeiten aus der Datei') + '</span>';
+    var head = '<div class="shd"><span class="sav" aria-hidden="true">' + esc(initials(p.name)) + '</span>' +
+      '<input type="text" class="sni" data-act="sname" data-i="' + i + '" value="' + esc(p.name) + '" maxlength="60" aria-label="Name der Fachperson">' +
+      '<input type="text" class="sri" data-act="srole" data-i="' + i + '" value="' + esc(p.role || '') + '" maxlength="40" list="sRoles" placeholder="Funktion" aria-label="Funktion von ' + esc(p.name) + '">' + st +
+      '<button type="button" class="linkbtn sdel" data-act="sdel" data-i="' + i + '">' + (p.manual ? 'entfernen' : 'wieder als ' + W1()) + '</button></div>';
+    if (pollMode() && p.key){
+      if (acct.nocol.staff) link = '<p class="hint">Für einen eigenen Link braucht es eine Ergänzung in Supabase: Bitte das SQL aus supabase/smartslot.sql nochmals ganz ausführen und die Seite neu laden. Bis dahin trägst du die Zeiten unten in der Tabelle ein.</p>';
+      else if (staffLinked(p)){
+        var url = staffUrl(p), mail = 'mailto:?subject=' + encodeURIComponent((poll.row.title || 'Gespräche') + ': Termine') + '&body=' + encodeURIComponent('Hallo\n\nBitte hier eintragen, welche Termine für «' + (poll.row.title || 'die Gespräche') + '» passen:\n' + url + '\n\nDanke!');
+        link = '<div class="plink"><label class="sr" for="slink' + i + '">Link für ' + esc(p.name) + '</label><input type="text" id="slink' + i + '" readonly value="' + esc(url) + '">' +
+          '<button type="button" class="btn small primary" data-act="scopy" data-i="' + i + '"><span>Link kopieren</span></button><a class="btn small" href="' + esc(mail) + '">Per E-Mail</a></div>' +
+          (p.got ? '' : '<p class="hint">Eigener Link für ' + esc(p.name) + '. Bis zur Antwort gilt: kann zu allen Terminen. Die Zeiten lassen sich auch unten in der Tabelle eintragen.</p>');
+      } else link = '<p class="hint">' + (poll.serr ? 'Der Link konnte nicht gespeichert werden. ' + esc(poll.serr) + ' <button type="button" class="linkbtn" data-act="sretry" data-i="' + i + '">Nochmals versuchen</button>' : '<span class="spin" aria-hidden="true"></span> Link wird erstellt …') + '</p>';
+    } else if (p.manual) link = '<p class="hint">Wann ' + esc(p.name) + ' kann, trägst du unten in der Tabelle ein (zuerst steht überall Ja).' + (acct.user && !pollMode() ? ' Mit einer eigenen Umfrage bekäme jede Fachperson einen eigenen Link.' : '') + '</p>';
+    var chips = order.length ? order.map(function(x){
+      var on = f != null && r.units[x].staff.indexOf(f) >= 0;
+      return '<button type="button" class="schip" data-act="swith" data-i="' + i + '" data-u="' + x + '" aria-pressed="' + on + '">' + esc(unitName(r, x)) + '</button>';
+    }).join('') : '<span class="hint">Noch keine ' + WN() + '.</span>';
+    var mine = info.units.slice().sort(function(a, b){ var ja = r.uSlot[a], jb = r.uSlot[b]; return (ja < 0) - (jb < 0) || (ja >= 0 && jb >= 0 ? rank[ja] - rank[jb] : 0); });
+    var placed = mine.filter(function(x){ return r.uSlot[x] >= 0; }).length, dates = '';
+    if (mine.length) dates = '<div class="sdates"><b>' + plural(mine.length, 'Gespräch', 'Gespräche') + '</b>' + (placed ? ' an ' + plural(info.nDays, 'Tag', 'Tagen') : '') + '<ul>' + mine.map(function(x){
+      var j = r.uSlot[x];
+      return j >= 0 ? '<li>' + esc(slotLabel(s.slots[j])) + ': ' + esc(unitName(r, x)) + '</li>' : '<li class="no">' + esc(unitName(r, x)) + ': noch kein Termin</li>';
+    }).join('') + '</ul>' + (placed ? '<button type="button" class="btn small" data-act="sdcopy" data-i="' + i + '"><span>Termine kopieren</span></button>' : '') + '</div>';
+    return '<div class="scard" data-i="' + i + '">' + head + link + '<div class="swith" role="group" aria-label="Gespräche mit ' + esc(p.name) + '"><span class="swl">Dabei bei:</span>' + chips + '</div>' + dates + '</div>';
+  }).join('');
+  var nS = s.people.filter(function(p){ return p.staff; }).length, nT = r.units.filter(function(u){ return u.staff.length; }).length;
+  var waiting = pollMode() && !acct.nocol.staff ? s.people.filter(function(p){ return p.staff && p.key && !p.got; }).length : 0;
+  $('#staffCount').textContent = nS ? plural(nS, 'Fachperson', 'Fachpersonen') + (nT ? ' · ' + plural(nT, 'Gespräch', 'Gespräche') : '') + (waiting ? ' · ' + (waiting === 1 ? '1 Antwort fehlt' : waiting + ' Antworten fehlen') : '') : 'optional';
+  var have = {};
+  s.people.forEach(function(p){ if (p.staff) have[clean(p.name).toLowerCase()] = true; });
+  var kn = knownStaff().filter(function(x){ return !have[x.name.toLowerCase()]; }).slice(0, 8);
+  $('#staffKnown').hidden = !kn.length;
+  $('#staffKnown').innerHTML = kn.length ? '<span>Schon einmal erfasst:</span>' + kn.map(function(x){ return '<button type="button" class="schip" data-n="' + esc(x.name) + '" data-r="' + esc(x.role) + '">' + esc(x.name + (x.role ? ' · ' + x.role : '')) + '</button>'; }).join('') : '';
+  var fam = s.people.filter(function(p){ return !p.staff; }).sort(function(a, b){ return a.name.localeCompare(b.name, 'de'); });
+  $('#staffConv').hidden = !fam.length;
+  $('#sConv').innerHTML = '<option value="">Antwort wählen …</option>' + fam.map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+}
+/* Liste der Fachpersonen in der Umfrage nachführen, damit ihre Links gelten (eine Änderung nach der anderen) */
+function staffDefs(){ return state ? state.people.filter(function(p){ return p.staff && p.key; }).map(function(p){ return { id: p.key, name: clean(p.name).slice(0, 60) || 'Fachperson', role: clean(p.role).slice(0, 40) }; }) : []; }
+function defsSig(L){ return (Array.isArray(L) ? L : []).map(function(x){ return [x.id, x.name, x.role || ''].join('\u0001'); }).join('\u0002'); }
+function staffSync(){ poll.sync = (poll.sync || Promise.resolve()).then(staffSyncNow, staffSyncNow); return poll.sync; }
+async function staffSyncNow(){
+  if (!pollMode() || acct.nocol.staff || !state || pollWeek()) return;
+  var sl = acct.slot, P = poll.row, want = staffDefs();
+  if (defsSig(want) === defsSig(P.staff)) return;
+  var r = await pdb('polls').update({ staff: want }).eq('id', P.id).select(pcols());
+  if (acct.slot !== sl || !poll.row || poll.row.id !== P.id) return;
+  if (r.error || !r.data || !r.data.length){
+    if (r.error && colMissing(r.error) === 'staff') acct.nocol.staff = true;
+    else poll.serr = r.error ? dbText(r.error) : 'Die Umfrage gibt es nicht mehr.';
+  } else {
+    poll.row = r.data[0]; poll.serr = '';
+    if (state && state.pollId === P.id) state.sig = pollSig();
+    renderPollView();
+  }
+  if (state && last) renderStaff(last);
+}
+function staffAdd(name, role){
+  var key = newKey(), p = { id: state.nextId++, name: name, from: name, orig: 'f:' + key, on: true, manual: true, staff: true, key: key, ans: state.slots.map(function(){ return Y; }) };
+  if (role) p.role = role;
+  state.people.push(p);
+  rememberStaff(name, role);
+  changed();
+  staffMsg('✓ Erfasst: ' + staffName(p) + '. Jetzt bei «Dabei bei» die Gespräche antippen' + (pollMode() && !acct.nocol.staff ? ' und den Link schicken.' : ' und unten in der Tabelle eintragen, wann die Fachperson kann.'));
+  staffSync();
+}
+async function staffRemove(i){
+  var p = state.people[i];
+  if (!p || !p.staff) return;
+  var key = pkey(p);
+  function unlink(){ state.people.forEach(function(q){ if (q.with){ q.with = q.with.filter(function(k){ return k !== key; }); if (!q.with.length) delete q.with; } }); }
+  if (!p.manual){
+    delete p.staff; delete p.role; unlink();
+    changed();
+    staffMsg('«' + p.name + '» ist wieder eine ' + W1() + ' und bekommt einen eigenen Termin.');
+    return;
+  }
+  if (!confirm('«' + staffName(p) + '» entfernen? Die Zuteilungen zu den Gesprächen gehen verloren' + (staffLinked(p) ? ', und der Link gilt nicht mehr.' : '.'))) return;
+  var sresp = p.sresp;
+  state.people.splice(i, 1); unlink(); delete state.pins[p.id];
+  changed();
+  staffMsg('«' + p.name + '» ist entfernt.');
+  if (!pollMode()) return;
+  await staffSync();
+  if (sresp && acct.slot){
+    var r = await pdb('poll_responses').delete().eq('id', sresp);
+    if (!r.error){ poll.resp = poll.resp.filter(function(x){ return x.id !== sresp; }); renderPollView(); }
+  }
+}
+/* die Termine einer Fachperson als Text, zum Weiterschicken */
+function staffDatesText(i){
+  var r = last, s = state, p = s.people[i], f = r.staffAt[pkey(p)], rank = {};
+  slotOrder(s).forEach(function(j, k){ rank[j] = k; });
+  var L = (f != null ? r.staff[f].units : []).filter(function(x){ return r.uSlot[x] >= 0; }).sort(function(a, b){ return rank[r.uSlot[a]] - rank[r.uSlot[b]]; });
+  var out = [staffName(p) + ': ' + plural(L.length, 'Gespräch', 'Gespräche') + (acct.slot ? ' (' + acct.slot.name + ')' : '')];
+  L.forEach(function(x){
+    var sl = s.slots[r.uSlot[x]], d = longDay(sl), t = timeFrom(sl.time);
+    out.push('– ' + (d ? d + ', ' : '') + t + (/^\d\d:\d\d$/.test(t) ? ' Uhr' : '') + ': ' + unitName(r, x));
+  });
+  var place = msgPlace(s.msg || {});
+  if (place) out.push('Ort: ' + place);
+  return out.join('\n');
+}
+/* nach einer Eingabe neu zeichnen, ohne dass der Fokus verloren geht */
+function keepFocus(fn){
+  setTimeout(function(){
+    var a = document.activeElement, sel = null;
+    if (a && a.id) sel = '#' + a.id;
+    else if (a && a.dataset && a.dataset.act) sel = '[data-act="' + a.dataset.act + '"]' + (a.dataset.i != null ? '[data-i="' + a.dataset.i + '"]' : '') + (a.dataset.p != null ? '[data-p="' + a.dataset.p + '"]' : '') + (a.dataset.s != null ? '[data-s="' + a.dataset.s + '"]' : '') + (a.dataset.u != null ? '[data-u="' + a.dataset.u + '"]' : '');
+    fn(sel);
+  }, 0);
+}
+$('#staffAdd').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = clean($('#sName').value).slice(0, 60), role = clean($('#sRole').value).slice(0, 40);
+  if (!name){ staffMsg('Bitte den Namen der Fachperson eingeben, z. B. Frau Keller.', true); $('#sName').focus(); return; }
+  if (state.people.some(function(p){ return p.staff && clean(p.name).toLowerCase() === name.toLowerCase(); })){ staffMsg('«' + name + '» ist schon erfasst.', true); $('#sName').focus(); return; }
+  $('#sName').value = ''; $('#sRole').value = '';
+  staffAdd(name, role);
+  $('#sName').focus({ preventScroll: true });
+});
+$('#staffKnown').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-n]');
+  if (!b || !state) return;
+  if (state.people.some(function(p){ return p.staff && clean(p.name).toLowerCase() === b.dataset.n.toLowerCase(); })) return;
+  staffAdd(b.dataset.n, b.dataset.r);
+});
+$('#sConvBtn').addEventListener('click', function(){
+  var id = +$('#sConv').value, p = id ? state.people.filter(function(q){ return q.id === id && !q.staff; })[0] : null;
+  if (!p){ staffMsg('Bitte zuerst die Antwort der Fachperson wählen.', true); $('#sConv').focus(); return; }
+  var role = clean($('#sRole').value).slice(0, 40);
+  p.staff = true;
+  if (role) p.role = role; else delete p.role;
+  delete p.group; delete p.hard; delete p.with; delete state.pins[p.id];
+  tidyGroups();
+  $('#sRole').value = '';
+  rememberStaff(p.name, p.role);
+  changed();
+  staffMsg('✓ ' + staffName(p) + ' gilt jetzt als Fachperson, mit den Zeiten aus der Antwort. Jetzt bei «Dabei bei» die Gespräche antippen.');
+});
+$('#staffList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]');
+  if (!b || b.tagName === 'INPUT') return;
+  var act = b.dataset.act, i = +b.dataset.i, p = state.people[i];
+  if (!p || !p.staff) return;
+  if (act === 'swith'){
+    /* antippen: die Fachperson ist bei diesem Gespräch dabei (bei einer Gruppe für alle) oder nicht mehr */
+    var x = +b.dataset.u, u = last.units[x], key = pkey(p), on = b.getAttribute('aria-pressed') === 'true';
+    if (!u) return;
+    u.members.forEach(function(m){
+      var q = state.people[m], w = (q.with || []).filter(function(k){ return k !== key; });
+      if (!on) w.push(key);
+      if (w.length) q.with = w; else delete q.with;
+    });
+    staffMsg('');
+    changed('#staffList .schip[data-i="' + i + '"][data-u="' + x + '"]');
+  } else if (act === 'sdel') staffRemove(i);
+  else if (act === 'scopy'){
+    var inp = b.parentNode.querySelector('input');
+    copyText(inp.value).then(function(){ flash(b, '✓ Kopiert'); }, function(){ inp.select(); flash(b, 'Bitte von Hand kopieren'); });
+  } else if (act === 'sdcopy') copyText(staffDatesText(i)).then(function(){ flash(b, '✓ Kopiert'); }, function(){ flash(b, 'Ging nicht'); });
+  else if (act === 'sretry'){ poll.serr = ''; renderStaff(last); staffSync(); }
+});
+$('#staffList').addEventListener('focusin', function(e){ if (e.target.matches('input[readonly]')) e.target.select(); });
+$('#staffList').addEventListener('change', function(e){
+  var t = e.target, act = t.dataset.act, p = state.people[+t.dataset.i];
+  if ((act !== 'sname' && act !== 'srole') || !p) return;
+  var v = clean(t.value).slice(0, act === 'sname' ? 60 : 40), was = p.name;
+  if (act === 'sname'){
+    if (!v || state.people.some(function(q){ return q !== p && q.staff && clean(q.name).toLowerCase() === v.toLowerCase(); })){ t.value = p.name; return; }
+    p.name = v;
+  } else if (v) p.role = v; else delete p.role;
+  rememberStaff(p.name, p.role, was);
+  keepFocus(function(sel){ changed(sel); if (p.key) staffSync(); });
+});
+$('#staffList').addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.matches('.shd input')) e.target.blur(); });
 
 /* ---------- Bedienung ---------- */
 $('#fileBtn').addEventListener('click', function(){ $('#file').click(); });
@@ -2921,7 +3335,7 @@ $('#grid').addEventListener('click', function(e){
   } else if (act === 'ungroup'){
     state.people.forEach(function(p){ if (p.group === b.dataset.gid) delete p.group; });
     changed();
-  }
+  } else if (act === 'sdel') staffRemove(+b.dataset.i);
 });
 /* ---------- Zusammenfassen: ein Gespräch auf ein anderes ziehen ----------
    Im Bereich «Gespräche einteilen»: ein Gespräch mit Maus oder Finger anfassen und über einem anderen loslassen.
@@ -3024,7 +3438,7 @@ $('#grid').addEventListener('change', function(e){
   if (act === 'name'){
     var v = clean(t.value), p = state.people[+t.dataset.p];
     /* beim Wochenplan heisst nur der Eintrag anders (z. B. «Kind A»), die Klasse in der Umfrage bleibt */
-    if (v){ p.name = v; changed(null, true); if (p.resp && !p.part && pollMode()) pollRename(p, v); } else t.value = p.name;
+    if (v){ p.name = v; changed(null, true); if (p.resp && !p.part && pollMode()) pollRename(p, v); if (p.staff && p.key) staffSync(); } else t.value = p.name;
   }
 });
 $('#grid').addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.dataset.act === 'name') e.target.blur(); });
@@ -3076,9 +3490,10 @@ $('#csvBtn').addEventListener('click', function(){
 $('#printBtn').addEventListener('click', function(){ window.print(); });
 $('#resetBtn').addEventListener('click', function(){
   if (pollMode()){
-    if (!confirm('Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage und Änderungen von Hand zurücksetzen? Die Antworten der Eltern bleiben.')) return;
+    if (!confirm('Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage, Zuteilungen der Fachpersonen und Änderungen von Hand zurücksetzen? Die Antworten der Eltern und die erfassten Fachpersonen bleiben.')) return;
+    var old = state;
     state = null; last = null;
-    applyPoll();
+    applyPoll(old);
     return;
   }
   if (acct.slot){

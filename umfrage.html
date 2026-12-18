@@ -130,6 +130,11 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
 .msg.err{background:var(--warn-bg);border-color:var(--warn-line)}
 .msg.ok{background:var(--good-bg);border-color:var(--good-line)}
 .privacy{margin:14px 0 0;text-align:center;font-size:.84rem;color:var(--ink-3)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 0;padding:11px 13px;border-radius:12px;background:#e0f2fe;color:#0e4f63;font-size:.95rem}
+.who .wl{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.who b{font-weight:650}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .who{background:#133a4b;color:#a5ecfa} }
+:root[data-theme="dark"] .who{background:#133a4b;color:#a5ecfa}
 .sum{margin:14px 0 0;padding-left:1.2em}
 .sum li{margin:.3em 0}
 .sum .m{color:var(--maybe);font-weight:600}
@@ -161,8 +166,9 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   <h1 id="title"></h1>
   <p class="place" id="place" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Ort:</b> <span id="placeTxt"></span></span></p>
   <p class="intro" id="intro" hidden></p>
+  <p class="who" id="who" hidden><span class="wl">Fachperson</span><span><b id="whoName"></b><span id="whoRole"></span></span></p>
   <div class="msg" id="again" hidden>Sie haben schon geantwortet. Hier können Sie Ihre Antwort ändern.</div>
-  <label class="fld"><span id="nameLab">Nachname</span><input type="text" id="name" maxlength="120" autocomplete="family-name" placeholder="z. B. Meier"></label>
+  <label class="fld" id="nameRow"><span id="nameLab">Nachname</span><input type="text" id="name" maxlength="120" autocomplete="family-name" placeholder="z. B. Meier"></label>
   <div id="kidsBox" hidden>
     <label class="fld"><span>Für wie viele Kinder der Klasse wird eine Lektion gesucht?</span><select id="need"><option value="">bitte wählen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
     <fieldset class="fld kmode" id="modeRow" hidden><legend>Wie sollen die Stundenpläne ausgefüllt werden?</legend>
@@ -195,7 +201,9 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
 var SB_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js';
 var SB_SRI = 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok';
 var $ = function(s){ return document.querySelector(s); };
-var token = new URLSearchParams(location.search).get('t') || '', client = null, poll = null, mine = null, KEY = 'smartslots-antwort:' + token;
+var params = new URLSearchParams(location.search), token = params.get('t') || '', client = null, poll = null, mine = null, KEY = 'smartslots-antwort:' + token;
+/* Link einer Fachperson (SHP, Logopädie, DaZ …): …&f=Schlüssel. Sie gibt nur an, wann sie kann; Name und Funktion kommen aus der Umfrage. */
+var fkey = (params.get('f') || '').toLowerCase(), staff = null;
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
 function clean(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -210,6 +218,7 @@ function errText(e){
   if (/bad_name/.test(m)) return 'Bitte geben Sie Ihren Namen ein.';
   if (/bad_need/.test(m)) return 'Bitte wählen Sie, für wie viele Kinder eine Lektion gesucht wird.';
   if (/bad_kids/.test(m)) return 'Bitte geben Sie die Namen aller Kinder an (höchstens 60 Zeichen).';
+  if (/bad_staff/.test(m)) return 'Dieser Link gilt nicht mehr. Bitte fragen Sie beim Administrator nach.';
   if (/too_many/.test(m)) return 'Es sind bereits sehr viele Antworten eingegangen. Bitte melden Sie sich direkt beim Administrator.';
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return 'Keine Verbindung. Bitte prüfen Sie die Internetverbindung und versuchen Sie es nochmals.';
   return 'Das hat leider nicht geklappt. Bitte versuchen Sie es nochmals. (' + m + ')';
@@ -304,7 +313,10 @@ function render(){
   $('#placeTxt').textContent = poll.location || '';
   $('#place').hidden = !poll.location;
   $('#intro').textContent = poll.intro || '';
-  $('#intro').hidden = !poll.intro;
+  $('#intro').hidden = !poll.intro || !!staff;   // die Nachricht an die Eltern passt nicht für Fachpersonen
+  $('#who').hidden = !staff;
+  $('#nameRow').hidden = !!staff;
+  if (staff){ $('#whoName').textContent = staff.name || 'Fachperson'; $('#whoRole').textContent = staff.role ? ' · ' + staff.role : ''; }
   var week = isWeek();
   $('#nameLab').textContent = week ? 'Klasse und Lehrperson' : 'Nachname';
   $('#name').placeholder = week ? 'z. B. 3a, Muster' : 'z. B. Meier';
@@ -312,6 +324,7 @@ function render(){
   $('#kidsBox').hidden = !week;
   $('#how').textContent = week
     ? 'Tippen Sie auf jede Lektion, bis die Farbe stimmt: grün = passt' + (poll.allow_maybe ? ', orange = wenn\'s sein muss' : '') + ', rot = passt nicht. Grau ist nicht verfügbar.'
+    : staff ? 'Sie sind bei einzelnen dieser Gespräche dabei. Bitte geben Sie bei jedem Termin an, ob Sie Zeit haben. Gespräche mit Ihnen werden nur zu Zeiten geplant, die für Sie passen.' + (poll.allow_maybe ? ' «Wenn nötig» heisst: Termin ist machbar, aber nicht erste Wahl.' : '')
     : poll.allow_maybe ? 'Bitte geben Sie bei jedem Termin an, ob er für Sie passt. «Wenn nötig» heisst: Termin ist machbar, aber nicht erste Wahl.' : 'Bitte geben Sie bei jedem Termin an, ob er für Sie passt.';
   if (mine){ $('#name').value = mine.name || ''; $('#comment').value = mine.comment || ''; }
   $('#again').hidden = !mine;
@@ -353,7 +366,9 @@ function summary(a){
   }
   poll.slots.forEach(function(s){ var t = (s.day ? s.day + ', ' : '') + s.time; if (a[s.id] === 2) yes.push(t); else if (a[s.id] === 1) maybe.push(t); });
   $('#sum').innerHTML = yes.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + maybe.map(function(t){ return '<li>' + esc(t) + ' <span class="m">(wenn nötig)</span></li>'; }).join('');
-  $('#doneText').textContent = yes.length || maybe.length ? 'Ihre Antwort ist gespeichert. Der Administrator teilt Ihnen einen dieser Termine zu:' : 'Ihre Antwort ist gespeichert. Sie haben keinen Termin als passend markiert; der Administrator meldet sich bei Ihnen.';
+  $('#doneText').textContent = staff
+    ? (yes.length || maybe.length ? 'Ihre Antwort ist gespeichert. Gespräche mit Ihnen werden nur zu diesen Zeiten geplant:' : 'Ihre Antwort ist gespeichert. Sie haben keinen Termin als passend markiert.')
+    : yes.length || maybe.length ? 'Ihre Antwort ist gespeichert. Der Administrator teilt Ihnen einen dieser Termine zu:' : 'Ihre Antwort ist gespeichert. Sie haben keinen Termin als passend markiert; der Administrator meldet sich bei Ihnen.';
 }
 
 $('#days').addEventListener('click', function(e){
@@ -361,8 +376,11 @@ $('#days').addEventListener('click', function(e){
   if (!b) return;
   [].forEach.call(document.querySelectorAll('.slot[data-g="' + b.dataset.g + '"] input[value="' + (b.classList.contains('allyes') ? 2 : 0) + '"]'), function(i){ i.checked = true; });
   [].forEach.call(document.querySelectorAll('.slot[data-g="' + b.dataset.g + '"]'), function(x){ x.classList.remove('missing'); });
+  allSet();
 });
-$('#days').addEventListener('change', function(e){ var sl = e.target.closest('.slot'); if (sl) sl.classList.remove('missing'); });
+$('#days').addEventListener('change', function(e){ var sl = e.target.closest('.slot'); if (sl){ sl.classList.remove('missing'); allSet(); } });
+/* Hinweis «fehlt noch die Antwort» verschwindet, sobald alles beantwortet ist */
+function allSet(){ var m = $('#msg'); if (m.dataset.k === 'open' && !document.querySelector('.slot.missing, .wc.missing')){ m.hidden = true; m.dataset.k = ''; } }
 /* Wochenplan: Feld antippen wechselt passt → wenn's sein muss → passt nicht → passt */
 $('#days').addEventListener('click', function(e){
   var b = e.target.closest('.wc'), f = e.target.closest('button[data-fill]');
@@ -374,6 +392,7 @@ $('#days').addEventListener('click', function(e){
   } else if (f) [].forEach.call(document.querySelectorAll('.wc[data-t="' + f.dataset.t + '"]'), function(x){
     if (x.dataset.v === ''){ cellSet(x, +f.dataset.fill); wk.tables[+x.dataset.t][x.dataset.id] = +f.dataset.fill; x.classList.remove('missing'); }
   });
+  if (b || f) allSet();
 });
 $('#need').addEventListener('change', function(){
   wk.n = +this.value || 0;
@@ -396,10 +415,10 @@ $('#kidNames').addEventListener('input', function(e){
 });
 $('#form').addEventListener('submit', async function(e){
   e.preventDefault();
-  var name = clean($('#name').value), a = answers(), msg = $('#msg');
+  var name = staff ? staff.name || 'Fachperson' : clean($('#name').value), a = answers(), msg = $('#msg');
   msg.hidden = true;
   var week = isWeek(), need = wk.n, T = wkCount();
-  function stop(text, el){ msg.textContent = text; msg.hidden = false; if (el){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); } }
+  function stop(text, el){ msg.textContent = text; msg.hidden = false; msg.dataset.k = ''; if (el){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); } }
   if (!name) return stop(week ? 'Bitte geben Sie Klasse und Lehrperson an.' : 'Bitte geben Sie Ihren Nachnamen ein.', $('#name'));
   if (week){
     if (!(need >= 1)) return stop('Bitte wählen Sie, für wie viele Kinder eine Lektion gesucht wird.', $('#need'));
@@ -409,7 +428,7 @@ $('#form').addEventListener('submit', async function(e){
     if (noName.length) return stop(need > 1 ? 'Bitte geben Sie die Namen aller Kinder an.' : 'Bitte geben Sie den Namen des Kindes an.', noName[0]);
     var openN = 0;
     [].forEach.call(document.querySelectorAll('.wc'), function(b){ var bad = b.dataset.v === ''; b.classList.toggle('missing', bad); if (bad) openN++; });
-    if (openN) return stop((openN === 1 ? 'Eine Lektion ist' : openN + ' Lektionen sind') + ' noch offen (rot umrandet). Bitte antippen, oder «Alle offenen Felder» nutzen.', document.querySelector('.wc.missing'));
+    if (openN){ stop((openN === 1 ? 'Eine Lektion ist' : openN + ' Lektionen sind') + ' noch offen (rot umrandet). Bitte antippen, oder «Alle offenen Felder» nutzen.', document.querySelector('.wc.missing')); msg.dataset.k = 'open'; return; }
     a = {};
     for (var t = 0; t < T; t++) Object.keys(wk.tables[t]).forEach(function(k){ a[k] = Math.max(a[k] || 0, wk.tables[t][k]); });
   }
@@ -418,7 +437,7 @@ $('#form').addEventListener('submit', async function(e){
   if (!week) [].forEach.call(document.querySelectorAll('.slot'), function(x, k){ x.classList.toggle('missing', a[poll.slots[k].id] === null); });
   if (open.length){
     msg.textContent = (open.length === 1 ? 'Bei einem Termin fehlt' : 'Bei ' + open.length + ' Terminen fehlt') + ' noch die Antwort (Ja' + (poll.allow_maybe ? ', Wenn nötig' : '') + ' oder Nein). ' + (open.length === 1 ? 'Der Termin ist' : 'Die Termine sind') + ' rot umrandet.';
-    msg.hidden = false;
+    msg.hidden = false; msg.dataset.k = 'open';
     document.querySelector('.slot.missing').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
@@ -426,6 +445,8 @@ $('#form').addEventListener('submit', async function(e){
   var me = stored(), btn = $('#send');
   btn.disabled = true;
   var args = { p_token: token, p_name: name, p_answers: a, p_comment: $('#comment').value.slice(0, 1000), p_id: mine && me ? me.id : null, p_edit: mine && me ? me.edit : null };
+  /* Fachperson: ihre Antwort hängt am Schlüssel aus dem Link, nicht an diesem Gerät */
+  if (staff){ delete args.p_id; delete args.p_edit; args.p_staff = fkey; }
   /* nur beim Wochenplan, damit Termin-Umfragen auch mit älterem SQL gehen */
   if (week){
     var kids = kidNames().map(function(x, i){ var k = { name: clean(wk.names[i]).slice(0, 60) }; if (T > 1) k.answers = wk.tables[i]; return k; });
@@ -435,7 +456,7 @@ $('#form').addEventListener('submit', async function(e){
   var r = await client.rpc('poll_answer', args);
   btn.disabled = false;
   if (r.error){ msg.textContent = errText(r.error); msg.hidden = false; return; }
-  store({ id: r.data.id, edit: r.data.edit });
+  if (!staff) store({ id: r.data.id, edit: r.data.edit });
   mine = { name: name, answers: week ? args.p_answers : a, comment: $('#comment').value, need: week ? need : null, kids: week ? args.p_kids : null };
   summary(a);
   show('#done');
@@ -444,18 +465,25 @@ $('#change').addEventListener('click', function(){ render(); show('#form'); });
 
 async function start(){
   var cfg = window.SMARTSLOT_CONFIG || {};
-  if (!/^[0-9a-f]{32}$/.test(token)) return fail('Umfrage nicht gefunden', 'Der Link ist unvollständig. Bitte öffnen Sie ihn nochmals so, wie Sie ihn bekommen haben.');
+  if (!/^[0-9a-f]{32}$/.test(token) || (params.has('f') && !/^[0-9a-z]{8,40}$/.test(fkey))) return fail('Umfrage nicht gefunden', 'Der Link ist unvollständig. Bitte öffnen Sie ihn nochmals so, wie Sie ihn bekommen haben.');
   if (!cfg.supabaseUrl || !cfg.supabaseKey) return fail('Umfrage nicht verfügbar', 'Diese Umfrage ist zurzeit nicht verfügbar.');
   try {
     var sb = await loadScript(SB_URL, SB_SRI);
     client = sb.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
   } catch (e){ return fail('Keine Verbindung', errText(e)); }
-  var r = await client.rpc('poll_get', { p_token: token });
+  var r = await client.rpc('poll_get', fkey ? { p_token: token, p_staff: fkey } : { p_token: token });
+  /* älteres SQL kennt den Link für Fachpersonen noch nicht */
+  if (r.error && fkey && /p_staff|PGRST202|could not find the function/i.test((r.error.message || '') + ' ' + (r.error.code || ''))) return fail('Link noch nicht bereit', 'Dieser Link funktioniert noch nicht. Bitte melden Sie das dem Administrator.');
   if (r.error) return fail('Keine Verbindung', errText(r.error));
   if (!r.data) return fail('Umfrage nicht gefunden', 'Diese Umfrage gibt es nicht (mehr). Bitte fragen Sie beim Administrator nach.');
   poll = r.data;
   poll.slots = Array.isArray(poll.slots) ? poll.slots : [];
-  var me = stored();
+  if (fkey){
+    if (!poll.staff || isWeek()) return fail('Link ungültig', 'Dieser Link gilt nicht (mehr). Bitte fragen Sie beim Administrator nach.');
+    staff = poll.staff;
+    if (staff.answers) mine = { name: staff.name, answers: staff.answers, comment: staff.comment || '' };
+  }
+  var me = fkey ? null : stored();
   if (me){
     var m = await client.rpc('poll_mine', { p_token: token, p_id: me.id, p_edit: me.edit });
     if (!m.error && m.data) mine = m.data;

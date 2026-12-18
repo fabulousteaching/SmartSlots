@@ -7,9 +7,10 @@
 - wer keinen Termin bekommen kann, steht mit Grund in einer Liste
 - Familien lassen sich zu einem gemeinsamen Termin zusammenfassen
 - anspruchsvolle Gespräche folgen nach Möglichkeit nicht direkt aufeinander
+- Fachpersonen (z. B. SHP, Logopädie, DaZ) lassen sich einzelnen Gesprächen zuteilen: Diese Gespräche liegen dann nur dort, wo Familie, Lehrperson und Fachperson können, und für die Fachperson möglichst an einem Tag und direkt nacheinander
 - sind alle eingeteilt, gibt es für jede Familie eine fertige Nachricht mit Datum, Zeit und Ort (per Sie oder Du), zum Herunterladen oder Kopieren
 
-Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an.
+Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an. Jede erfasste Fachperson bekommt dort einen eigenen Link, über den sie angibt, wann sie Zeit hat.
 
 **Wochenplan (Stundenplan):** Für wiederkehrende Lektionen, z. B. Logopädie oder andere Förderlektionen. Die Planende legt Wochentage und Lektionen fest und sperrt, was ihr nicht passt. Die Lehrpersonen geben über den Link an, welche Lektionen passen (passt / wenn's sein muss / passt nicht) und wie viele ihre Klasse braucht. SmartSlots erstellt daraus den Plan; Lektionen verschiedener Klassen lassen sich per Drag & Drop zusammenlegen.
 
@@ -22,7 +23,7 @@ Mit Konto (Supabase) werden die SmartSlots gespeichert, sodass man jederzeit wei
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | die ganze Anwendung (läuft im Browser, ohne eigenen Server) |
-| `umfrage.html` | die Seite, auf der die Eltern antworten (über den Link aus einer eigenen Umfrage) |
+| `umfrage.html` | die Seite, auf der die Eltern antworten (über den Link aus einer eigenen Umfrage); mit `&f=…` im Link die Seite für eine Fachperson |
 | `smartslot-config.js` | Adresse und öffentlicher Schlüssel des Supabase-Projekts |
 | `supabase/smartslot.sql` | Tabelle und Zugriffsregeln für Supabase |
 | `supabase/ANLEITUNG.md` | Einrichtung Schritt für Schritt |
