@@ -20,7 +20,7 @@ Die Menünamen in Supabase ändern sich ab und zu leicht. Die Wege unten stimmen
 Das SQL legt die Tabellen an (`smartslots` sowie `polls` und `poll_responses` für eigene Umfragen) und sorgt dafür, dass jede Person nur ihre eigenen SmartSlots sieht. Eltern können über den Link antworten, sehen aber nur die Umfrage und ihre eigene Antwort.
 
 **Nach einem Update von SmartSlots:** Das SQL einfach nochmals ganz ausführen. Bestehende SmartSlots bleiben dabei erhalten.
-Für die eigenen Links der Fachpersonen (SHP, Logopädie, DaZ …) braucht es das SQL vom Dezember 2026 oder neuer. Solange es fehlt, meldet SmartSlots das bei den Fachpersonen; die Zeiten lassen sich bis dahin von Hand in der Tabelle eintragen.
+Wer das SQL mit den eigenen Links für Fachpersonen (kurz im Dezember 2026) schon ausgeführt hat, kann es nochmals ausführen: Es räumt diese Ergänzung wieder weg. Nötig ist das nicht.
 
 ## 3. Adresse der Seite eintragen
 
@@ -98,7 +98,9 @@ Vorschau-Adressen wie raw.githack.com nur zum Ausprobieren verwenden: Dort teile
 - **Pause bei Gratis-Projekten:** Supabase pausiert Gratis-Projekte nach etwa 7 Tagen ohne Nutzung. Die Daten bleiben erhalten. Beim Projekt in Supabase **Restore** klicken, dann geht es nach ein paar Minuten weiter. Während der Pause meldet SmartSlots «Keine Verbindung zum Server». Am besten vor den Elterngesprächen kurz prüfen. Bezahlte Projekte werden nicht pausiert.
 - **Datenschutz:** In den SmartSlots stehen Namen von Familien und ihre Antworten. Viele Schulen haben Regeln, wo solche Daten liegen dürfen. Im Zweifel bei der Schulleitung nachfragen.
 - **Eigene Umfragen** gibt es nur mit Konto. Die Eltern brauchen kein Konto: Sie öffnen den Link (`umfrage.html?t=…`), tragen ihren Namen ein und wählen bei jedem Termin Ja, Wenn nötig oder Nein. Wer den Link hat, kann antworten. Darum den Link nur den Eltern schicken und die Umfrage schliessen, wenn alle geantwortet haben.
-- **Fachpersonen am Gespräch:** Unter «Fachpersonen am Gespräch» die SHP, Logopädin usw. erfassen. In einer eigenen Umfrage bekommt jede einen eigenen Link (`umfrage.html?t=…&f=…`): Sie sieht ihren Namen, braucht keinen einzutragen und kann ihre Antwort über denselben Link jederzeit ändern. Dann bei «Dabei bei» die Gespräche antippen. Wird eine Fachperson entfernt, gilt ihr Link nicht mehr. Ohne eigene Umfrage trägt man die Zeiten der Fachperson in der Tabelle ein.
+- **Fachpersonen am Gespräch:** Die SHP, Logopädin usw. füllt dieselbe Umfrage aus wie die Eltern. Danach unter «Fachpersonen am Gespräch» ihre Antwort auswählen, die Funktion eintragen und bei «Dabei bei» die Gespräche antippen. Wer nicht bei der Umfrage mitmacht, lässt sich auch von Hand erfassen; die Zeiten trägt man dann in der Tabelle ein.
+- **Namen:** Die Teilnehmenden geben Vor- und Nachnamen an; in SmartSlots steht dann «Meier, Anna». In den Nachrichten gibt es dafür {Vorname} und {Nachname} (z. B. «Liebe Familie {Nachname}»).
+- **Name und Titel:** Der Name des SmartSlots ist auch der Titel der Umfrage. Umbenennen ändert beides, auch auf der Seite der Teilnehmenden.
 - **Wochenplan (Stundenplan):** Beim Erstellen der Umfrage «Wochenplan» wählen. Die Teilnehmenden (z. B. Lehrpersonen) geben pro Lektion «passt», «wenn's sein muss» oder «passt nicht» an und wie viele Lektionen sie brauchen.
 - **Ohne Konto ausprobieren** bleibt möglich, mit einer CSV- oder Excel-Datei. Dann wird nichts gespeichert.
 - **Abmelden** meldet nur diesen Browser ab.

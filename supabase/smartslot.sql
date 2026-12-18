@@ -91,11 +91,9 @@ alter table public.polls add column if not exists layout jsonb check (layout is 
 alter table public.poll_responses add column if not exists need int check (need is null or need between 1 and 20);
 -- Wochenplan: die Kinder einer Klasse, je mit Namen und (bei eigenen Stundenplänen) eigenen Antworten
 alter table public.poll_responses add column if not exists kids jsonb check (kids is null or jsonb_typeof(kids) = 'array');
--- Fachpersonen (SHP, Logopädie, DaZ …): Die Lehrperson erfasst sie in der Umfrage (Name, Funktion, eigener Schlüssel),
--- jede bekommt einen eigenen Link und gibt an, wann sie kann. Ihre Antwort trägt ihren Schlüssel.
-alter table public.polls add column if not exists staff jsonb not null default '[]'::jsonb check (jsonb_typeof(staff) = 'array' and jsonb_array_length(staff) <= 30);
-alter table public.poll_responses add column if not exists staff text check (staff is null or staff ~ '^[0-9a-z]{8,40}$');
-create unique index if not exists poll_responses_staff on public.poll_responses (poll_id, staff) where staff is not null;
+-- Aufräumen: eigene Links für Fachpersonen gab es nur kurz (Dezember 2026); Fachpersonen antworten über den normalen Link
+alter table public.poll_responses drop column if exists staff;
+alter table public.polls drop column if exists staff;
 
 alter table public.polls enable row level security;
 alter table public.poll_responses enable row level security;
@@ -103,7 +101,7 @@ revoke all on public.polls from anon, authenticated;
 revoke all on public.poll_responses from anon, authenticated;
 grant select, insert, update, delete on public.polls to authenticated;
 -- Die Lehrperson liest die Antworten (ohne den Schlüssel, mit dem Eltern ihre Antwort ändern) und kann sie löschen
-grant select (id, poll_id, name, answers, comment, need, kids, staff, created_at, updated_at) on public.poll_responses to authenticated;
+grant select (id, poll_id, name, answers, comment, need, kids, created_at, updated_at) on public.poll_responses to authenticated;
 grant delete on public.poll_responses to authenticated;
 -- Den Namen darf die Lehrperson anpassen (die Eltern sehen dann den neuen Namen), sonst nichts
 grant update (name) on public.poll_responses to authenticated;
@@ -160,19 +158,11 @@ drop trigger if exists polls_touch on public.polls;
 create trigger polls_touch before update on public.polls
   for each row execute function public.polls_touch();
 
--- Für die Eltern: Umfrage lesen (nur mit dem Link).
--- Mit p_staff (Link einer Fachperson): dazu Name und Funktion dieser Fachperson und ihre bisherige Antwort;
--- «staff» ist null, wenn es den Schlüssel in dieser Umfrage nicht (mehr) gibt.
-drop function if exists public.poll_get(text);
-create or replace function public.poll_get(p_token text, p_staff text default null) returns jsonb
+-- Für die Eltern: Umfrage lesen (nur mit dem Link)
+drop function if exists public.poll_get(text, text);
+create or replace function public.poll_get(p_token text) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('title', p.title, 'intro', p.intro, 'location', p.location, 'layout', p.layout, 'slots', p.slots, 'allow_maybe', p.allow_maybe, 'open', p.open)
-    || case when p_staff is null then '{}'::jsonb else jsonb_build_object('staff', (
-      select jsonb_build_object('name', f ->> 'name', 'role', coalesce(f ->> 'role', ''), 'answers', r.answers, 'comment', r.comment)
-      from jsonb_array_elements(p.staff) f
-      left join public.poll_responses r on r.poll_id = p.id and r.staff = p_staff
-      where f ->> 'id' = p_staff
-      limit 1)) end
   from public.polls p where p.token = p_token;
 $$;
 
@@ -203,13 +193,11 @@ revoke all on function public.poll_clean(jsonb, jsonb, boolean) from public;
 
 -- Für die Eltern: antworten, oder mit p_id und p_edit die eigene Antwort ändern.
 -- Beim Wochenplan nennt p_kids die Kinder (Name, bei eigenen Stundenplänen auch Antworten); p_need gilt nur für ältere Seiten.
--- Fachpersonen antworten mit p_staff (Schlüssel aus ihrem Link): je Fachperson gibt es höchstens eine Antwort, sie wird überschrieben.
 drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid);
 drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid, int);
-drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb);
+drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb, text);
 create or replace function public.poll_answer(p_token text, p_name text, p_answers jsonb,
-  p_comment text default '', p_id uuid default null, p_edit uuid default null, p_need int default null, p_kids jsonb default null,
-  p_staff text default null) returns jsonb
+  p_comment text default '', p_id uuid default null, p_edit uuid default null, p_need int default null, p_kids jsonb default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   v_poll public.polls;
@@ -224,19 +212,6 @@ begin
   select * into v_poll from public.polls where token = p_token;
   if not found then raise exception 'poll_not_found'; end if;
   if not v_poll.open then raise exception 'poll_closed'; end if;
-  if p_staff is not null then
-    if v_poll.layout ->> 'kind' = 'week' then raise exception 'bad_staff'; end if;
-    select left(coalesce(nullif(btrim(f ->> 'name'), ''), 'Fachperson'), 120) into v_name
-      from jsonb_array_elements(v_poll.staff) f where f ->> 'id' = p_staff limit 1;
-    if not found then raise exception 'bad_staff'; end if;
-    v_ans := public.poll_clean(v_poll.slots, p_answers, v_poll.allow_maybe);
-    insert into public.poll_responses (poll_id, name, answers, comment, staff)
-      values (v_poll.id, v_name, v_ans, left(coalesce(p_comment, ''), 1000), p_staff)
-      on conflict (poll_id, staff) where staff is not null
-      do update set name = excluded.name, answers = excluded.answers, comment = excluded.comment, updated_at = now()
-      returning * into v_row;
-    return jsonb_build_object('id', v_row.id);
-  end if;
   if char_length(v_name) < 1 or char_length(v_name) > 120 then raise exception 'bad_name'; end if;
   v_ans := public.poll_clean(v_poll.slots, p_answers, v_poll.allow_maybe);
   if v_poll.layout ->> 'kind' = 'week' then
@@ -283,11 +258,11 @@ language sql stable security definer set search_path = '' as $$
   where p.token = p_token and r.id = p_id and r.edit_token = p_edit;
 $$;
 
-revoke all on function public.poll_get(text, text) from public;
-revoke all on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb, text) from public;
+revoke all on function public.poll_get(text) from public;
+revoke all on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb) from public;
 revoke all on function public.poll_mine(text, uuid, uuid) from public;
-grant execute on function public.poll_get(text, text) to anon, authenticated;
-grant execute on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb, text) to anon, authenticated;
+grant execute on function public.poll_get(text) to anon, authenticated;
+grant execute on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb) to anon, authenticated;
 grant execute on function public.poll_mine(text, uuid, uuid) to anon, authenticated;
 
 -- Supabase sofort über die neuen Tabellen und Funktionen informieren
