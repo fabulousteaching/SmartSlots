@@ -66,6 +66,10 @@ h1{margin:0;font-size:1.4rem;line-height:1.25;letter-spacing:-.01em;font-weight:
 .place svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fld{display:flex;flex-direction:column;gap:6px;margin:20px 0 0;font-size:.92rem;font-weight:600;color:var(--ink-2)}
 .fld i{font-style:normal;font-weight:400;color:var(--ink-3)}
+.whohead{margin:24px 0 0}
+.whohead b{display:block;font-size:1.02rem;font-weight:650;color:var(--ink)}
+.whohead span{display:block;margin-top:2px;font-size:.88rem;color:var(--ink-3)}
+.whohead + .names .fld{margin-top:10px}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .names.one{grid-template-columns:1fr}
 .names .fld{min-width:0}
@@ -165,7 +169,8 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   <p class="place" id="place" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Ort:</b> <span id="placeTxt"></span></span></p>
   <p class="intro" id="intro" hidden></p>
   <div class="msg" id="again" hidden>Sie haben schon geantwortet. Hier können Sie Ihre Antwort ändern.</div>
-  <div class="names" id="names">
+  <div class="whohead" id="whoHead"><b id="whoTitle">Angaben Erziehungsberechtigte</b><span id="whoHint">Bitte Ihren eigenen Namen eintragen, nicht den Namen des Kindes.</span></div>
+  <div class="names" id="names" role="group" aria-labelledby="whoTitle" aria-describedby="whoHint">
     <label class="fld" id="firstRow"><span>Vorname</span><input type="text" id="first" maxlength="50" autocomplete="given-name" placeholder="z. B. Anna"></label>
     <label class="fld"><span id="nameLab">Nachname</span><input type="text" id="name" maxlength="60" autocomplete="family-name" placeholder="z. B. Meier"></label>
   </div>
@@ -318,6 +323,8 @@ function render(){
   var week = isWeek();
   $('#nameLab').textContent = week ? 'Klasse und Lehrperson' : 'Nachname';
   $('#firstRow').hidden = week;
+  $('#whoHead').hidden = week;
+  ['role', 'aria-labelledby', 'aria-describedby'].forEach(function(a, k){ if (week) $('#names').removeAttribute(a); else $('#names').setAttribute(a, ['group', 'whoTitle', 'whoHint'][k]); });
   $('#names').classList.toggle('one', week);
   $('#name').maxLength = week ? 120 : 60;
   $('#name').placeholder = week ? 'z. B. 3a, Muster' : 'z. B. Meier';

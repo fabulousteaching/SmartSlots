@@ -12,7 +12,7 @@
 - die Verteilung gibt es als Liste oder als Wochenansicht (Tage nebeneinander, Viertelstunden untereinander) und als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender
 - die Termine einer eigenen Umfrage lassen sich als Liste erfassen (mit Pfeilen im 5-Minuten-Takt, Termin dazwischen einfügen, Tag duplizieren) oder in einer Wochenansicht mit der Maus aufziehen
 
-Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an. Fachpersonen füllen dieselbe Umfrage aus; danach wählt man ihre Antwort aus und teilt sie den Gesprächen zu. Die Teilnehmenden geben Vor- und Nachnamen an.
+Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an. Fachpersonen füllen dieselbe Umfrage aus; danach wählt man ihre Antwort aus und teilt sie den Gesprächen zu. Die Eltern geben unter «Angaben Erziehungsberechtigte» ihren eigenen Vor- und Nachnamen an.
 
 **Wochenplan (Stundenplan):** Für wiederkehrende Lektionen, z. B. Logopädie oder andere Förderlektionen. Die Planende legt Wochentage und Lektionen fest und sperrt, was ihr nicht passt. Die Lehrpersonen geben über den Link an, welche Lektionen passen (passt / wenn's sein muss / passt nicht) und wie viele ihre Klasse braucht. SmartSlots erstellt daraus den Plan; Lektionen verschiedener Klassen lassen sich per Drag & Drop zusammenlegen.
 
