@@ -9,6 +9,8 @@
 - anspruchsvolle Gespräche folgen nach Möglichkeit nicht direkt aufeinander
 - Fachpersonen (z. B. SHP, Logopädie, DaZ) lassen sich einzelnen Gesprächen zuteilen: Diese Gespräche liegen dann nur dort, wo Familie, Lehrperson und Fachperson können, und für die Fachperson möglichst an einem Tag und direkt nacheinander
 - sind alle eingeteilt, gibt es für jede Familie eine fertige Nachricht mit Datum, Zeit und Ort (per Sie oder Du), zum Herunterladen oder Kopieren
+- die Verteilung gibt es als Liste oder als Wochenansicht (Tage nebeneinander, Viertelstunden untereinander) und als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender
+- die Termine einer eigenen Umfrage lassen sich als Liste erfassen (mit Pfeilen im 5-Minuten-Takt, Termin dazwischen einfügen, Tag duplizieren) oder in einer Wochenansicht mit der Maus aufziehen
 
 Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an. Fachpersonen füllen dieselbe Umfrage aus; danach wählt man ihre Antwort aus und teilt sie den Gesprächen zu. Die Teilnehmenden geben Vor- und Nachnamen an.
 

@@ -143,6 +143,84 @@ input[type=checkbox]{accent-color:var(--primary)}
 .spacer{flex:1}
 .mode-hint{margin:-4px 0 12px;font-size:.86rem;color:var(--ink-3)}
 .plan{display:grid;gap:12px}
+/* Wochenansicht (Verteilung und Erfassen): eine Viertelstunde = 28px */
+.wk{display:grid;gap:8px;min-width:0}
+.wkh{font-size:.98rem;font-weight:650;margin:4px 0 0}
+.wkh span{font-size:.82rem;font-weight:500;color:var(--ink-3);margin-left:6px}
+.wkscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.wkscroll.tall{max-height:min(72vh,620px);overflow:auto;overscroll-behavior:contain}
+.wkg{display:grid;grid-template-columns:3.4em repeat(var(--n),minmax(8.2em,1fr));min-width:calc(3.4em + var(--n) * 8.2em)}
+.wkc0,.wkhd{background:var(--surface-2);border-bottom:1px solid var(--line)}
+.wkc0{position:sticky;left:0;z-index:4;border-right:1px solid var(--line)}
+.wkhd{padding:7px 8px;border-left:1px solid var(--line);font-size:.82rem;line-height:1.3;min-width:0}
+.wkhd b{display:block;font-weight:650;color:var(--ink);font-size:.86rem}
+.wkhd span{display:block;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wkhd small{display:block;color:var(--ink-3);font-size:.74rem}
+.wkhd.off b,.wkhd.off span,.wkhd.past b,.wkhd.past span{color:var(--ink-3)}
+.wkscroll.tall .wkc0,.wkscroll.tall .wkhd{position:sticky;top:0;z-index:3}
+.wkscroll.tall .wkc0{z-index:5}
+.wkad{display:grid;gap:3px;margin-top:5px}
+.wktm{position:sticky;left:0;z-index:2;height:calc(var(--rows) * 28px);background:var(--surface);border-right:1px solid var(--line)}
+.wktm span{position:absolute;right:6px;margin-top:2px;font-size:.66rem;line-height:1.2;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.wktm span.h{color:var(--ink-2);font-weight:600;font-size:.7rem}
+.wkcol{position:relative;height:calc(var(--rows) * 28px);border-left:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(rgb(120 135 160 / .13) 1px,transparent 1px);background-size:100% 112px,100% 28px}
+.wkc0 + .wkhd,.wktm + .wkcol{border-left:0}
+.wkcol.off{background-color:var(--bg)}
+.wkcol.past{background-color:rgb(120 135 160 / .07)}
+.wb{position:absolute;z-index:1;display:flex;flex-direction:column;overflow:hidden;border-radius:7px;padding:2px 6px;font-size:.76rem;line-height:15px;
+  background:var(--good-bg);border:1px solid var(--good-line);border-left:3px solid var(--good);color:var(--ink)}
+.wb:hover{z-index:2}
+.wb > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb.sm{justify-content:center;padding-top:0;padding-bottom:0}
+.wb.ad{position:relative;padding:2px 6px}
+.wb .wb1{display:block}
+.wb .wbt{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wb .wbn{font-weight:650}
+.wb .wb1 .wbn{font-weight:650}
+.wb .wbs{color:var(--staff);font-weight:600}
+.wb .wbl{color:var(--ink-3)}
+.wb.tk{padding-right:22px}
+.wb.hard{background:var(--hard-bg);border-color:var(--accent-line);border-left-color:var(--hard)}
+.wb.stf{border-left-color:var(--staff)}
+.wb.maybe{border-style:dashed;border-left-style:solid}
+.wb.gap{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--surface-2) 6px 12px);border:1px dashed var(--warn-line);color:var(--warn)}
+.wb.gap .wbn,.wb.gap .wbt{color:var(--warn)}
+.wb.free{background:var(--surface);border:1px dashed var(--line-2);color:var(--ink-3)}
+.wb.free .wbn{font-weight:400;color:var(--ink-3)}
+.wb .pin{position:absolute;top:0;right:0;width:22px;height:22px;border-radius:6px}
+.wb .pin svg{width:13px;height:13px}
+.pvhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:6px}
+.pvhead .seg button{min-height:32px;padding:.3em .9em}
+.wknav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.wknav input{min-height:0;padding:0}
+.wknav .check{font-weight:500;color:var(--ink-2)}
+.wkarr{display:inline-flex;height:40px;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.wkarr button{display:grid;place-items:center;width:38px;padding:0;border:0;background:none;color:var(--ink-2);cursor:pointer}
+.wkarr button + button{border-left:1px solid var(--line-2)}
+.wkarr button:hover{background:var(--surface-2);color:var(--ink)}
+.wkarr svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wkdate{min-width:14.5em}
+.wkinfo{flex:1;font-size:.84rem;font-weight:500;color:var(--ink-3)}
+#pWkMsg{margin:10px 0 0}
+.htouch{display:none}
+@media (hover: none) and (pointer: coarse){ .hmouse{display:none} .htouch{display:inline} }
+@media (max-width: 560px){ .wkdate{flex:1;min-width:0} .wkdate .pdtxt{overflow:hidden;text-overflow:ellipsis} }
+.wked .wkcol{cursor:cell;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+.wb.ed{background:var(--accent-soft);border-color:var(--accent-line);border-left-color:var(--accent);padding-right:22px;cursor:default}
+.wb.new{z-index:3;pointer-events:none;background:var(--accent-soft);border:2px dashed var(--accent);font-weight:600;font-variant-numeric:tabular-nums;opacity:.92}
+.wb.new.bad{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.wbx{position:absolute;top:1px;right:1px;width:22px;height:22px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:none;color:var(--ink-3);font-size:1rem;line-height:1;cursor:pointer}
+.wbx:hover{background:var(--surface);color:var(--warn)}
+.wkhov{position:absolute;left:2px;right:2px;height:28px;border-radius:6px;background:rgb(254 107 61 / .07);border:1px dashed var(--accent-line);font-size:.7rem;line-height:26px;padding-left:6px;color:var(--ink-3);pointer-events:none;font-variant-numeric:tabular-nums}
+.wleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font-size:.82rem;color:var(--ink-2)}
+.wl{display:inline-flex;align-items:center;gap:6px}
+.wl::before{content:'';width:14px;height:12px;border-radius:3px;background:var(--good-bg);border:1px solid var(--good-line);border-left:3px solid var(--good)}
+.wl.hard::before{background:var(--hard-bg);border-color:var(--accent-line);border-left-color:var(--hard)}
+.wl.stf::before{border-left-color:var(--staff)}
+.wl.maybe::before{border-style:dashed;border-left-style:solid}
+.wl.gap::before{background:var(--surface-2);border:1px dashed var(--warn-line)}
+.wl.free::before{background:var(--surface);border:1px dashed var(--line-2)}
 .dayc{border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .dayc header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:11px 16px;background:var(--surface-2);border-bottom:1px solid var(--line)}
 .dayc h3{font-size:.98rem;font-weight:650}
@@ -439,6 +517,22 @@ input[type=date],input[type=time]{font:inherit}
 .prow .pl{flex:1;color:var(--ink-3);font-size:.86rem}
 .prow .pg{color:var(--ink-3);font-size:.8rem}
 .padd .btn{min-height:40px}
+.prows .pins{position:relative;height:0;list-style:none}
+.pinz{position:absolute;z-index:2;left:12em;right:40px;top:-6px;height:12px;display:flex;align-items:center;justify-content:center}
+.pinz::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--accent);opacity:0;transition:opacity .12s}
+.pinsb{position:relative;height:22px;padding:0 10px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent);font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap;opacity:0;transition:opacity .12s}
+.pinz:hover::before,.pinz:focus-within::before{opacity:.6}
+.pinz:hover .pinsb,.pinsb:focus-visible{opacity:1}
+.pinsb:hover{background:var(--accent);color:#fff}
+@media (hover: none){
+  .prows .pins{height:20px}
+  .pinz{left:0;right:auto;top:0;height:20px;justify-content:flex-start}
+  .pinz::before{display:none}
+  .pinsb{opacity:.8;height:20px;width:34px;padding:0;font-size:0}
+  .pinsb::before{content:'+';font-size:1rem;line-height:1}
+}
+.prow.pnew{animation:pnew 1.6s ease-out}
+@keyframes pnew{from{background:var(--accent-soft)}to{background:transparent}}
 .pday{border:1px solid var(--line);border-radius:12px;padding:10px 12px 6px;margin:0 0 10px}
 .pday header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline;margin-bottom:8px}
 .pday h3{font-size:.95rem;font-weight:650}
@@ -497,7 +591,7 @@ input[type=date],input[type=time]{font:inherit}
   .authcard{padding:20px 16px}
   .slotname{font-size:1.12rem}
 }
-@media (prefers-reduced-motion: reduce){ .spin{animation:none} }
+@media (prefers-reduced-motion: reduce){ .spin,.prow.pnew{animation:none} }
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
   .lead,#stepLoad,#stepGrid,.tools,.mode-hint,.hardbox,.foot,.pin,.missing .tip,#stepPlan > .hint,.num,.acct,.slotbar,.guestbar,.savetoast,.msgbox{display:none !important}
@@ -507,6 +601,11 @@ input[type=date],input[type=time]{font:inherit}
   .dayc header{background:#f2f2f2}
   .tag.maybe,.tag.stf{border:1px solid #999;background:none;color:#000}
   .rows .row,.dayc{break-inside:avoid}
+  .wk{break-inside:avoid}
+  .wkscroll{overflow:visible;border:1px solid #bbb;border-radius:6px}
+  .wkg{min-width:0;grid-template-columns:3em repeat(var(--n),minmax(0,1fr))}
+  .wkc0,.wkhd,.wktm{position:static}
+  .wb,.wl::before,.wkhd,.wkc0{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -590,7 +689,8 @@ input[type=date],input[type=time]{font:inherit}
       <label class="fld"><span>Titel</span><input type="text" id="pTitle" maxlength="120" autocomplete="off"></label>
       <label class="fld"><span>Ort</span><input type="text" id="pPlace" maxlength="200" autocomplete="off" placeholder="z. B. Schulzimmer 12, Schulhaus Mattenhof"></label>
       <label class="fld"><span>Nachricht an die Teilnehmenden <i>(freiwillig)</i></span><textarea id="pIntro" rows="3" maxlength="2000" placeholder="z. B. Bitte geben Sie an, welche Zeiten für Sie passen. Ein Gespräch dauert 20 Minuten."></textarea></label>
-      <div class="fld" id="pDates"><span>Termine</span>
+      <div class="fld" id="pDates"><div class="pvhead"><span>Termine</span>
+        <div class="seg" id="pView" role="group" aria-label="Termine zeigen als"><button type="button" data-v="list" aria-pressed="true">Liste</button><button type="button" data-v="week" aria-pressed="false">Woche</button></div></div>
         <div class="ppause"><span id="pPauseLab">Pause zwischen den Gesprächen</span>
           <div class="seg" id="pPause" role="group" aria-labelledby="pPauseLab">
             <button type="button" data-p="0" aria-pressed="true">keine</button><button type="button" data-p="5" aria-pressed="false">5 Min.</button><button type="button" data-p="10" aria-pressed="false">10 Min.</button><button type="button" data-p="15" aria-pressed="false">15 Min.</button><button type="button" data-p="20" aria-pressed="false">20 Min.</button><button type="button" data-p="30" aria-pressed="false">30 Min.</button>
@@ -607,7 +707,18 @@ input[type=date],input[type=time]{font:inherit}
           <span class="pend"><span>Ende</span><b id="pEnd">16:20</b></span>
           <button type="button" class="btn small primary" id="pAdd">+ Hinzufügen</button>
         </div>
-        <p class="hint">Nach «Hinzufügen» steht der nächste Termin schon bereit: Er beginnt nach dem letzten, mit der gewählten Pause.</p>
+        <p class="hint" id="pAddHint">Nach «Hinzufügen» steht der nächste Termin schon bereit: Er beginnt nach dem letzten, mit der gewählten Pause.</p>
+        <div id="pWk" hidden>
+          <div class="wknav">
+            <span class="wkarr"><button type="button" id="pWkPrev" aria-label="Vorherige Woche" title="Vorherige Woche"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button><button type="button" id="pWkNext" aria-label="Nächste Woche" title="Nächste Woche"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></span>
+            <span class="pdate wkdate"><span class="pdtxt" id="pWkLab"></span><svg class="pcal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="pWkDate" aria-label="Woche wählen: ein Tag daraus"></span>
+            <span class="wkinfo" id="pWkInfo"></span>
+            <label class="check"><input type="checkbox" id="pWkEnd"> Sa und So</label>
+          </div>
+          <div class="wkscroll tall" id="pWkScroll"><div id="pWkGrid"></div></div>
+          <div class="amsg" id="pWkMsg" role="status" aria-live="polite" hidden></div>
+          <p class="hint"><span class="hmouse">Mit der Maus über die Viertelstunden ziehen, zum Beispiel von 16:00 bis 16:30: Das gibt einen Termin. Ein Klick allein gibt 15 Minuten.</span><span class="htouch">Antippen gibt einen Termin von 15 Minuten. Längere Termine am Computer mit der Maus aufziehen oder in der Liste erfassen.</span> Mit × entfernst du einen Termin. Verschieben und Duplizieren geht in der Liste.</p>
+        </div>
       </div>
       <div class="fld" id="pWeek" hidden><span id="wDaysLab">Wochentage</span>
         <div class="seg wdays" id="wDays" role="group" aria-labelledby="wDaysLab"><button type="button" data-d="0">Mo</button><button type="button" data-d="1">Di</button><button type="button" data-d="2">Mi</button><button type="button" data-d="3">Do</button><button type="button" data-d="4">Fr</button><button type="button" data-d="5">Sa</button></div>
@@ -652,13 +763,16 @@ input[type=date],input[type=time]{font:inherit}
   <p class="note" id="summaryNote" hidden></p>
   <div class="missing" id="missing" hidden></div>
   <div class="tools">
+    <div class="seg" id="planView" role="group" aria-label="Ansicht der Verteilung"><button type="button" data-v="list" aria-pressed="true">Liste</button><button type="button" data-v="week" aria-pressed="false">Woche</button></div>
     <label class="check"><input type="checkbox" id="showFree"> freie Termine zeigen</label>
     <span class="spacer"></span>
     <button class="btn small" type="button" id="copyBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Liste kopieren</span></button>
     <button class="btn small" type="button" id="csvBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>Für Excel</span></button>
+    <button class="btn small" type="button" id="icsBtn" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><span>Kalender</span></button>
     <button class="btn small" type="button" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg><span>Drucken</span></button>
     <button class="btn small" type="button" id="msgBtn" disabled title="Verfügbar, sobald alle einen Termin haben"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Nachrichten</span></button>
   </div>
+  <div class="amsg" id="planMsg" role="status" aria-live="polite" hidden></div>
   <section class="msgbox" id="msgBox" aria-labelledby="hMsg" hidden>
     <div class="msghead"><h3 id="hMsg">Nachrichten an die Familien</h3><button type="button" class="linkbtn" id="msgClose">schliessen</button></div>
     <div class="msgopts">
@@ -1045,6 +1159,7 @@ function testHook(){
   window.__eg.rows = function(rows, name){ useLocal(function(){ return fromRows(rows); }, name || 'Tabelle'); };
   window.__eg.pollNow = function(){ return refreshPoll(true); };
   window.__eg.state = function(){ return state; };
+  window.__eg.ed = function(){ return poll.ed; };
 }
 
 /* ---------- Zustand ---------- */
@@ -1055,6 +1170,7 @@ function setData(d, info){
   var s = { title: d.title || '', source: info.source || '', loaded: Date.now(),
     cap: old ? old.cap : 1, useMaybe: old ? old.useMaybe : true, showFree: old ? old.showFree : false, mode: old && old.mode || 'kompakt', nextId: 1, slots: [], people: [], pins: {} };
   if (old && old.msg) s.msg = old.msg;
+  if (old && old.planView) s.planView = old.planView;
   d.slots.forEach(function(x){ s.slots.push({ id: s.nextId++, day: x.day || '', time: x.time || '', on: true }); });
   if (d.kind) s.kind = d.kind;
   d.people.forEach(function(x){ var p = { id: s.nextId++, name: x.name, from: x.name, orig: x.key || x.name, on: true, ans: x.ans.slice() }; if (x.resp) p.resp = x.resp; if (x.part) p.part = x.part; if (x.kid) p.kid = x.kid; s.people.push(p); });
@@ -1602,8 +1718,10 @@ function dayRows(d){
   return out;
 }
 function renderPlan(r){
-  var s = state, h = '';
-  {
+  var s = state, h = '', wk = s.planView === 'week';
+  [].forEach.call(document.querySelectorAll('#planView button'), function(b){ b.setAttribute('aria-pressed', String((b.dataset.v === 'week') === wk)); });
+  if (wk) h = renderWeek(r);
+  else {
     r.days.forEach(function(d, k){
       if (!d.used) return;
       var rows = dayRows(d).map(function(x){
@@ -1615,8 +1733,211 @@ function renderPlan(r){
     });
   }
   $('#plan').innerHTML = h || '<p class="empty">Noch keine Termine verteilt.</p>';
+  icsUI(r);
   renderHard(r);
   renderStaff(r);
+}
+
+/* ---------- Wochenansicht: die Tage nebeneinander, die Zeit in Viertelstunden ----------
+   Gleiches Raster für die Verteilung und für das Erfassen der Termine einer Umfrage. */
+var QH = 28;   // Höhe einer Viertelstunde in Pixeln (wie im CSS)
+var WD_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+function monday(iso){ var x = new Date(iso + 'T12:00:00'); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return isoDay(x); }
+function isoWeek(iso){
+  var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
+  var y = new Date(d.getFullYear(), 0, 4, 12);
+  return 1 + Math.round(((d - y) / 864e5 - 3 + (y.getDay() + 6) % 7) / 7);
+}
+function rangeText(a, b){
+  var A = new Date(a + 'T12:00:00'), B = new Date(b + 'T12:00:00'), y = A.getFullYear() === B.getFullYear(), m = y && A.getMonth() === B.getMonth();
+  return (m ? A.getDate() + '.–' : fmt(A, y ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' }) + ' – ') + fmt(B, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+/* Datum eines Termins als JJJJ-MM-TT; fehlt das Jahr: dieses, oder das nächste, wenn der Tag schon länger vorbei ist */
+function realDate(x){
+  var m = /^(\d+)-(\d{2})-(\d{2})$/.exec(dayKey(x));
+  if (!m) return '';
+  var y = +m[1], now = new Date();
+  if (!y){ y = now.getFullYear(); if (new Date(y, +m[2] - 1, +m[3]) < new Date(y, now.getMonth() - 2, 1)) y++; }
+  var t = new Date(y, +m[2] - 1, +m[3], 12);
+  return t.getMonth() === +m[2] - 1 ? isoDay(t) : '';
+}
+function clockMin(t){ var v = minutes(t); if (v < 1e4) return v; var m = /\b(\d{1,2})\s?(?:uhr|h)\b/i.exec(t || ''); return m && +m[1] < 24 ? +m[1] * 60 : -1; }
+/* Beginn und Ende jedes Termins in Minuten (a = -1: ohne Uhrzeit). Ohne Ende: bis zum nächsten Termin am selben Tag,
+   sonst so lange wie die meisten Termine (oder 30 Minuten). */
+function slotSpans(s){
+  var sp = s.slots.map(function(x){
+    var a = clockMin(x.time), all = String(x.time || '').match(/\d{1,2}[:.]\d{2}(?!\.)/g), b = all && all.length > 1 ? minutes(all[all.length - 1].replace('.', ':')) : -1;
+    return { a: a, b: a >= 0 && b > a && b <= 1440 ? b : -1 };
+  });
+  var known = sp.filter(function(o){ return o.a >= 0 && o.b > o.a; }).map(function(o){ return o.b - o.a; }), by = {}, steps = [];
+  s.slots.forEach(function(x, j){ if (sp[j].a >= 0) (by[dayKey(x)] = by[dayKey(x)] || []).push(j); });
+  Object.keys(by).forEach(function(k){
+    by[k].sort(function(p, q){ return sp[p].a - sp[q].a; });
+    by[k].forEach(function(j, n){ var g = n ? sp[j].a - sp[by[k][n - 1]].a : 0; if (g >= 5 && g <= 120) steps.push(g); });
+  });
+  /* übliche Dauer: aus Terminen mit Ende, sonst der übliche Abstand zwischen zwei Terminen */
+  var pool = (known.length ? known : steps).sort(function(p, q){ return p - q; }), typ = pool.length ? pool[pool.length >> 1] : 30;
+  Object.keys(by).forEach(function(k){
+    var js = by[k];
+    js.forEach(function(j, n){
+      if (sp[j].b > 0) return;
+      var nx = n + 1 < js.length ? sp[js[n + 1]].a - sp[j].a : 0;
+      sp[j].b = Math.min(1440, sp[j].a + (nx >= 5 && nx <= 120 ? nx : typ));
+    });
+  });
+  return sp;
+}
+/* Termine, die sich überschneiden, nebeneinander (Spuren) */
+function lanes(items){
+  var cl = [], ends = [], end = -1;
+  function flush(){ cl.forEach(function(it){ it.nl = ends.length; }); cl = []; ends = []; }
+  items.sort(function(p, q){ return p.a - q.a || q.b - p.b; }).forEach(function(it){
+    if (cl.length && it.a >= end) flush();
+    var l = 0; while (l < ends.length && ends[l] > it.a) l++;
+    ends[l] = it.b; it.lane = l; cl.push(it); end = Math.max(end, it.b);
+  });
+  flush();
+}
+/* ein Block: Zeilen der Reihe nach, so viele wie Platz haben; ganz kurze Blöcke in einer Zeile */
+function wkBlock(it, t0){
+  var L = it.lines.filter(Boolean), sp = function(l){ return '<span class="' + l[0] + '">' + esc(l[1]) + '</span>'; }, style = '', n = 9;
+  if (t0 != null){
+    var top = (it.a - t0) / 15 * QH + 1, h = Math.max((it.b - it.a) / 15 * QH - 2, 14), w = 100 / (it.nl || 1);
+    n = Math.max(1, Math.floor((h - 4) / 15));
+    style = ' style="top:' + top + 'px;height:' + h + 'px;left:calc(' + (it.lane || 0) * w + '% + 2px);width:calc(' + w + '% - 4px)"';
+  }
+  /* zu wenig Platz: Zeit und Name in eine Zeile, damit z. B. die Fachperson noch sichtbar bleibt */
+  var body = n < 2 || L.length < 2 ? '<span class="wb1">' + L.map(sp).join(' ') + '</span>'
+    : L.length > n ? '<span class="wb1">' + sp(L[0]) + ' ' + sp(L[1]) + '</span>' + L.slice(2, n + 1).map(sp).join('') : L.map(sp).join('');
+  return '<div class="wb ' + it.cls + (t0 == null ? ' ad' : n < 2 ? ' sm' : '') + '"' + style + (it.title ? ' title="' + esc(it.title) + '"' : '') + '>' + body + (it.extra || '') + '</div>';
+}
+/* Raster: links die Zeit, je Tag eine Spalte; cols: [{ head, off, past, d, items, allday }] */
+function wkGrid(cols, t0, t1, edit){
+  var rows = Math.max(0, (t1 - t0) / 15), h = '<div class="wkg' + (edit ? ' wked' : '') + '" style="--n:' + cols.length + ';--rows:' + rows + '"><div class="wkc0"></div>';
+  cols.forEach(function(c){
+    h += '<div class="wkhd' + (c.off ? ' off' : '') + (c.past ? ' past' : '') + '">' + c.head +
+      (c.allday && c.allday.length ? '<div class="wkad">' + c.allday.map(function(it){ return wkBlock(it); }).join('') + '</div>' : '') + '</div>';
+  });
+  if (rows){
+    h += '<div class="wktm" aria-hidden="true">';
+    for (var k = 0; k < rows; k++){ var m = t0 + k * 15; h += '<span' + (m % 60 ? '' : ' class="h"') + ' style="top:' + k * QH + 'px">' + hhmm(m) + '</span>'; }
+    h += '</div>';
+    cols.forEach(function(c){
+      lanes(c.items);
+      h += '<div class="wkcol' + (c.off ? ' off' : '') + (c.past ? ' past' : '') + '"' + (c.d ? ' data-d="' + c.d + '"' : '') + '>' + c.items.map(function(it){ return wkBlock(it, t0); }).join('') + '</div>';
+    });
+  }
+  return h + '</div>';
+}
+/* Verteilung als Woche: je Kalenderwoche ein Raster (Mo–Fr, Sa/So nur wenn gebraucht);
+   Termine ohne Datum stehen unter ihrem Wochentag oder in eigenen Spalten */
+function renderWeek(r){
+  var s = state, sp = slotSpans(s), weeks = {}, list = [], offered = {}, legend = {};
+  function week(id){ if (!weeks[id]){ weeks[id] = { id: id, cols: {}, n: 0 }; list.push(weeks[id]); } return weeks[id]; }
+  r.days.forEach(function(d){
+    var x0 = s.slots[d.slots[0]], k = dayKey(x0), iso = realDate(x0), items = [], allday = [], talks = 0;
+    offered[iso || k] = true;
+    dayRows(d).forEach(function(row){
+      var x = s.slots[row.j], t = x.time || x.day, o = sp[row.j];
+      function add(it){ it.a = o.a; it.b = o.b; (o.a >= 0 ? items : allday).push(it); }
+      if (row.us.length) row.us.forEach(function(u){
+        var U = r.units[u], nm = unitName(r, u), st = U.staff.length ? 'mit ' + unitStaff(r, u) : '', mb = U.ans[row.j] === M;
+        talks++; legend.tk = 1;
+        if (U.hard) legend.hard = 1;
+        if (st) legend.stf = 1;
+        if (mb) legend.maybe = 1;
+        add({ cls: 'tk' + (U.hard ? ' hard' : '') + (st ? ' stf' : '') + (mb ? ' maybe' : ''), lines: [['wbt', t], ['wbn', nm], st && ['wbs', st]], extra: pinFor(r, u),
+          title: [t, nm, st, U.members.length > 1 ? 'gemeinsam' : '', U.hard ? 'anspruchsvoll' : '', mb ? 'wenn nötig' : ''].filter(Boolean).join(' · ') });
+      });
+      else {
+        legend[row.gap ? 'gap' : 'free'] = 1;
+        add({ cls: row.gap ? 'gap' : 'free', lines: [['wbt', t], ['wbn', row.gap ? 'Lücke' : 'frei']], title: t + ' · ' + (row.gap ? 'Lücke' : 'frei') });
+      }
+    });
+    if (!items.length && !allday.length) return;
+    var w = iso ? week('d' + monday(iso)) : week(/^w\d$/.test(k) ? 'w' : 't'), key = iso || k;
+    var c = w.cols[key] || (w.cols[key] = { key: key, iso: iso, label: d.day, items: [], allday: [], talks: 0, n: w.n++ });
+    c.items = c.items.concat(items); c.allday = c.allday.concat(allday); c.talks += talks;
+  });
+  list.sort(function(a, b){ var A = a.id.charAt(0) === 'd' ? '0' + a.id : a.id === 'w' ? '1' : '2', B = b.id.charAt(0) === 'd' ? '0' + b.id : b.id === 'w' ? '1' : '2'; return A < B ? -1 : A > B ? 1 : 0; });
+  var html = list.map(function(w){
+    var cols = [], i, lo = 1e4, hi = -1, title = '';
+    if (w.id === 't') cols = Object.keys(w.cols).map(function(k){ return w.cols[k]; }).sort(function(a, b){ return a.n - b.n; });
+    else for (i = 0; i < 7; i++){
+      var key = w.id === 'w' ? 'w' + i : shiftDay(w.id.slice(1), i);
+      if (i < 5 || w.cols[key]) cols.push(w.cols[key] || { key: key, iso: w.id === 'w' ? '' : key, items: [], allday: [], talks: 0, empty: true });
+    }
+    cols.forEach(function(c){
+      var name = c.iso ? WD_LONG[(new Date(c.iso + 'T12:00:00').getDay() + 6) % 7] : /^w\d$/.test(c.key) ? WD_LONG[+c.key.charAt(1)] : c.label || 'Termine';
+      var meta = c.empty ? (offered[c.key] ? 'nicht gebraucht' : '') : c.talks ? plural(c.talks, isWk() ? 'Lektion' : 'Gespräch', isWk() ? 'Lektionen' : 'Gespräche') : '';
+      c.head = '<b>' + esc(name) + '</b>' + (c.iso ? '<span>' + c.iso.slice(8) + '.' + c.iso.slice(5, 7) + '.' + c.iso.slice(0, 4) + '</span>' : '') + (meta ? '<small>' + meta + '</small>' : '');
+      c.off = !!c.empty;
+      c.items.forEach(function(it){ lo = Math.min(lo, it.a); hi = Math.max(hi, it.b); });
+    });
+    if (w.id.charAt(0) === 'd') title = esc(rangeText(cols[0].iso, cols[cols.length - 1].iso)) + ' <span>KW ' + isoWeek(cols[0].iso) + '</span>';
+    var t0 = hi < 0 ? 0 : Math.floor(lo / 60) * 60, t1 = hi < 0 ? 0 : Math.min(1440, Math.ceil(hi / 60) * 60);
+    return '<section class="wk">' + (title ? '<h3 class="wkh">' + title + '</h3>' : '') + '<div class="wkscroll">' + wkGrid(cols, t0, t1) + '</div></section>';
+  }).join('');
+  var L = [['tk', isWk() ? 'Lektion' : 'Gespräch'], ['hard', 'anspruchsvoll'], ['stf', 'mit Fachperson'], ['maybe', 'wenn nötig'], ['gap', 'Lücke'], ['free', 'frei']].filter(function(l){ return legend[l[0]]; });
+  return html + (L.length > 1 ? '<p class="wleg">' + L.map(function(l){ return '<span class="wl ' + l[0] + '">' + l[1] + '</span>'; }).join('') + '</p>' : '');
+}
+
+/* ---------- Kalender (.ics) ----------
+   Jedes Gespräch als Termin. Die Zeiten stehen ohne Zeitzone in der Datei, der Kalender nimmt sie so, wie sie
+   dastehen (16:00 bleibt 16:00). Die Kennung (UID) eines Gesprächs bleibt bei jedem Export gleich, damit Kalender,
+   die das können, beim nochmaligen Öffnen die Termine aktualisieren statt sie doppelt einzutragen. */
+function icsEsc(v){ return String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsFold(line){
+  var out = [], cur = '', n = 0, max = 75;
+  Array.from(line).forEach(function(ch){
+    var c = ch.codePointAt(0), b = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4;
+    if (n + b > max){ out.push(cur); cur = ''; n = 0; max = 74; }
+    cur += ch; n += b;
+  });
+  out.push(cur);
+  return out.join('\r\n ');
+}
+function icsHash(t){ var h = 5381; for (var k = 0; k < t.length; k++) h = (h * 33 ^ t.charCodeAt(k)) >>> 0; return h.toString(36); }
+function icsTime(iso, min){ return iso.replace(/-/g, '') + 'T' + hhmm(min).replace(':', '') + '00'; }
+function icsData(){
+  var s = state, r = last, sp = slotSpans(s), place = msgPlace(msgOpts()), title = acct.slot ? acct.slot.name : clean(s.title) || 'Gespräch';
+  var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), seq = Math.floor(Date.now() / 6e4), base = acct.slot ? acct.slot.id : icsHash(title);
+  var ev = [], skip = 0;
+  r.units.forEach(function(u, x){
+    var j = r.uSlot[x];
+    if (j < 0) return;
+    var sl = s.slots[j], iso = realDate(sl), o = sp[j];
+    if (!iso){ skip++; return; }
+    var who = u.members.map(function(i){ return nameParts(s.people[i].name).full; }).join(', ');
+    var keys = u.members.map(function(i){ return pkey(s.people[i]); }).sort().join('|');
+    var L = ['BEGIN:VEVENT', 'UID:smartslots-' + base + '-' + icsHash(keys) + '@smartslots.ch', 'DTSTAMP:' + stamp, 'SEQUENCE:' + seq];
+    if (o.a >= 0) L.push('DTSTART:' + icsTime(iso, o.a), 'DTEND:' + (o.b >= 1440 ? icsTime(shiftDay(iso, 1), 0) : icsTime(iso, o.b)));
+    else L.push('DTSTART;VALUE=DATE:' + iso.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + shiftDay(iso, 1).replace(/-/g, ''));
+    L.push('SUMMARY:' + icsEsc(title + ': ' + who));
+    if (place) L.push('LOCATION:' + icsEsc(place));
+    var desc = [];
+    if (u.staff.length) desc.push('Mit dabei: ' + unitStaff(r, x, true));
+    desc.push('Verteilt mit SmartSlots');
+    L.push('DESCRIPTION:' + icsEsc(desc.join('\n')), 'TRANSP:OPAQUE', 'END:VEVENT');
+    ev.push(L);
+  });
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SmartSlots//smartslots.ch//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(title)];
+  ev.forEach(function(L){ lines = lines.concat(L); });
+  lines.push('END:VCALENDAR');
+  return { n: ev.length, skip: skip, text: lines.map(icsFold).join('\r\n') + '\r\n' };
+}
+function icsUI(r){
+  var b = $('#icsBtn'), n = 0, nd = 0;
+  b.hidden = isWk();
+  r.units.forEach(function(u, x){ var j = r.uSlot[x]; if (j >= 0){ n++; if (realDate(state.slots[j])) nd++; } });
+  b.disabled = !nd;
+  b.title = nd ? 'Alle Gespräche als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender' : n ? 'Die Termine haben kein Datum, darum geht der Kalender nicht.' : 'Noch keine Gespräche verteilt';
+}
+function planMsg(n){
+  var el = $('#planMsg');
+  clearTimeout(planMsg.t);
+  note(el, n);
+  if (n) planMsg.t = setTimeout(function(){ note(el, null); }, 20000);
 }
 /* Schwierigkeitsgrad: je Gespräch antippen */
 function renderHard(r){
@@ -2590,7 +2911,7 @@ function edStart(){
 function edLoad(o){
   var P = poll.row, e = o.entry || {};
   poll.ed = { days: cleanDays(o.days), pause: [0, 5, 10, 15, 20, 30].indexOf(+o.pause) >= 0 ? +o.pause : 0, move: null, touched: !!o.touched,
-    kind: o.kind === 'week' ? 'week' : 'dates', week: cleanWeek(o.week) };
+    kind: o.kind === 'week' ? 'week' : 'dates', week: cleanWeek(o.week), view: edPref() };
   $('#pTitle').value = String(o.title || '').slice(0, 200);
   $('#pPlace').value = String(o.place || '').slice(0, 200);
   $('#pIntro').value = String(o.intro || '').slice(0, 2000);
@@ -2601,7 +2922,7 @@ function edLoad(o){
   fromSet(hm(e.from) >= 0 ? e.from : '16:00');
   $('#pLen').value = String(+e.len >= 5 && +e.len <= 180 && +e.len % 5 === 0 ? +e.len : 20);
   note($('#pMsg'), null);
-  edPause(); edDay(); edEnd(); edRender();
+  edPause(); edDay(); edEnd(); edViewUI();
   var we = o.wentry || {}, ps = weekSorted(), lp = ps[ps.length - 1];
   $('#wPause').value = String([0, 5, 10, 15, 20, 25, 30].indexOf(+we.pause) >= 0 ? +we.pause : 5);
   $('#wLen').value = String(+we.len >= 5 && +we.len <= 180 && +we.len % 5 === 0 ? +we.len : 45);
@@ -2657,7 +2978,9 @@ function edRender(){
       '<button type="button" class="linkbtn" data-act="pdup"' + dd + '>Duplizieren</button>' +
       '<button type="button" class="linkbtn" data-act="pdelday"' + dd + '>Tag entfernen</button></span></header>' + dupRow + '<ul class="prows">' + ts.map(function(t, k){
         var gap = k ? hm(t.from) - hm(ts[k - 1].to) : 0, di = dd + ' data-id="' + esc(t.id) + '"', more = k < ts.length - 1 ? ', spätere Termine rücken mit' : '';
-        return '<li class="prow"><span class="pt">' + esc(t.from + '–' + t.to) + '</span>' +
+        /* zwischen zwei Terminen: «+» zum Einfügen (erscheint beim Darüberfahren) */
+        var ins = k ? '<li class="pins"><span class="pinz"><button type="button" class="pinsb" data-act="pins"' + dd + ' data-id="' + esc(ts[k - 1].id) + '" aria-label="Termin zwischen ' + esc(ts[k - 1].from) + ' und ' + esc(t.from) + ' einfügen" title="Hier einen Termin einfügen">+ Termin einfügen</button></span></li>' : '';
+        return ins + '<li class="prow' + (poll.ed.flash === t.id ? ' pnew' : '') + '"><span class="pt">' + esc(t.from + '–' + t.to) + '</span>' +
           '<span class="pstep pts"><button type="button" data-act="ptup"' + di + ' aria-label="' + esc(t.from) + ': 5 Minuten später' + more + '" title="5 Minuten später' + more + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg></button>' +
           '<button type="button" data-act="ptdown"' + di + ' aria-label="' + esc(t.from) + ': 5 Minuten früher' + more + '" title="5 Minuten früher' + more + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></span>' +
           '<span class="pl">' + (hm(t.to) - hm(t.from)) + ' Min.' +
@@ -2665,6 +2988,7 @@ function edRender(){
           '<button type="button" class="hx" data-act="pdeltime" data-d="' + esc(d) + '" data-id="' + esc(t.id) + '" aria-label="' + esc(t.from) + ' entfernen" title="entfernen">×</button></li>';
       }).join('') + '</ul></div>';
   }).join('');
+  if (poll.ed.view === 'week') wkRender();
 }
 /* Dauer in 5-Minuten-Schritten, Ende wird berechnet */
 (function(){ var h = ''; for (var m = 5; m <= 180; m += 5) h += '<option value="' + m + '"' + (m === 20 ? ' selected' : '') + '>' + m + ' Min.</option>'; $('#pLen').innerHTML = h; })();
@@ -2770,6 +3094,7 @@ $('#pList').addEventListener('click', function(e){
   }
   if (act === 'pdupx'){ poll.ed.dup = null; edRender(); return; }
   if (act === 'ptup' || act === 'ptdown'){ edShift(d, b.dataset.id, act === 'ptup' ? 5 : -5); return; }
+  if (act === 'pins'){ edInsert(d, b.dataset.id); return; }
   if (act === 'pdelday'){ delete days[d]; if (poll.ed.move === d) poll.ed.move = null; if (poll.ed.dup === d) poll.ed.dup = null; }
   else { days[d] = days[d].filter(function(t){ return t.id !== b.dataset.id; }); if (!days[d].length) delete days[d]; }
   edRender(); edDirty();
@@ -2788,6 +3113,30 @@ function edShift(d, id, delta){
   if ($('#pDate').value === d) edNext();
   var b = $('#pList button[data-act="' + (delta > 0 ? 'ptup' : 'ptdown') + '"][data-id="' + CSS.escape(id) + '"]');
   if (b) b.focus();
+}
+/* zwischen zwei Termine einen weiteren einfügen: gleich lang wie der davor, mit der üblichen Pause des Tages.
+   Reicht der Platz nicht, rücken die späteren Termine so weit nach hinten, dass die Pause bleibt. */
+function edInsert(d, id){
+  var ts = (poll.ed.days[d] || []).slice().sort(function(a, b){ return hm(a.from) - hm(b.from); }), k = -1;
+  ts.forEach(function(t, i){ if (t.id === id) k = i; });
+  if (k < 0 || k >= ts.length - 1) return;
+  if (edSlots().length >= 300) return note($('#pMsg'), txt('err', 'Höchstens 300 Termine pro Umfrage.'));
+  var prev = ts[k], next = ts[k + 1], len = hm(prev.to) - hm(prev.from), cnt = {}, p = poll.ed.pause, best = 0;
+  ts.forEach(function(t, i){ if (i){ var g = hm(t.from) - hm(ts[i - 1].to); if (g >= 0 && g <= 30) cnt[g] = (cnt[g] || 0) + 1; } });
+  Object.keys(cnt).forEach(function(g){ if (cnt[g] > best || (cnt[g] === best && +g < p)){ best = cnt[g]; p = +g; } });
+  var a = hm(prev.to) + p, b = a + len, push = Math.max(0, b + p - hm(next.from));
+  if (hm(ts[ts.length - 1].to) + push > 1440 || b > 1440) return note($('#pMsg'), txt('err', 'Hier hat kein Termin mehr Platz: Der letzte Termin muss vor Mitternacht enden.'));
+  for (var i = k + 1; push && i < ts.length; i++){ ts[i].from = hhmm(hm(ts[i].from) + push); ts[i].to = hhmm(hm(ts[i].to) + push); }
+  var nw = { id: rid(), from: hhmm(a), to: hhmm(b) }, later = ts.length - k - 1;
+  poll.ed.days[d].push(nw);
+  poll.ed.flash = nw.id;
+  note($('#pMsg'), txt('ok', 'Neuer Termin am ' + dayText(d) + ', ' + nw.from + '–' + nw.to + '.' +
+    (push ? ' ' + (later === 1 ? 'Der spätere Termin rückt' : 'Die ' + later + ' späteren Termine rücken') + ' ' + push + ' Minuten nach hinten.' : '')));
+  edRender(); edDirty();
+  poll.ed.flash = null;
+  if ($('#pDate').value === d) edNext();
+  var bt = $('#pList button[data-act="ptup"][data-id="' + CSS.escape(nw.id) + '"]');
+  if (bt) bt.focus();
 }
 /* Duplizieren: die Termine kommen auf den gewählten Tag (nur auf einen Tag ohne Termine) */
 function edDup(from, to){
@@ -2814,6 +3163,144 @@ $('#pList').addEventListener('keydown', function(e){
   if (e.key === 'Enter' && e.target.closest('.pmd')){ e.preventDefault(); poll.ed.move = null; edRender(); }
   else if (e.key === 'Enter' && e.target.closest('.pdd')){ e.preventDefault(); edDup(e.target.dataset.d, e.target.value); }
   else if (e.key === 'Escape' && e.target.closest('.pdd')){ poll.ed.dup = null; edRender(); }
+});
+/* ---------- Termine in der Wochenansicht erfassen ----------
+   Mo–Fr (Sa/So auf Wunsch), je Viertelstunde eine Zeile. Mit der Maus über mehrere Viertelstunden ziehen ergibt einen
+   Termin; ein Klick allein (oder auf dem Handy ein Tippen) eine Viertelstunde. Gleiche Daten wie die Liste (poll.ed.days). */
+var EDV_KEY = 'smartslots-termine-ansicht';
+function edPref(){ try { return localStorage.getItem(EDV_KEY) === 'week' ? 'week' : 'list'; } catch (e){ return 'list'; } }
+function edViewUI(){
+  var w = poll.ed.view === 'week';
+  [].forEach.call(document.querySelectorAll('#pView button'), function(b){ b.setAttribute('aria-pressed', String((b.dataset.v === 'week') === w)); });
+  $('#pWk').hidden = !w; $('#pList').hidden = w; $('#pAddHint').hidden = w;
+  document.querySelector('#pDates .padd').hidden = w; document.querySelector('#pDates .ppause').hidden = w;
+  note($('#pWkMsg'), null);
+  edRender();
+}
+$('#pView').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-v]');
+  if (!b || !poll.ed) return;
+  poll.ed.view = b.dataset.v === 'week' ? 'week' : 'list';
+  try { localStorage.setItem(EDV_KEY, poll.ed.view); } catch (x){}
+  poll.ed.wkTop = null;
+  edViewUI();
+});
+/* welche Woche: die des gewählten Datums, sonst die mit dem nächsten Termin, sonst diese (am Wochenende die nächste) */
+function wkMonday(){
+  var e = poll.ed;
+  if (!e.wk){
+    var d = $('#pDate').value, keys = Object.keys(e.days).sort(), today = isoDay(new Date());
+    var base = /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : keys.filter(function(k){ return k >= today; })[0] || keys[keys.length - 1] || today, wd = new Date(base + 'T12:00:00').getDay();
+    if (base === today && wd % 6 === 0) base = shiftDay(today, wd ? 2 : 1);
+    e.wk = monday(base);
+  }
+  return e.wk;
+}
+function wkRender(){
+  var e = poll.ed, mo = wkMonday(), today = isoDay(new Date()), cols = [], lo = 7 * 60, hi = 20 * 60, n = 0, first = 1e4;
+  var forced = !!(e.days[shiftDay(mo, 5)] || e.days[shiftDay(mo, 6)]), end = forced || !!e.wkEnd;
+  for (var i = 0; i < (end ? 7 : 5); i++){
+    var iso = shiftDay(mo, i), ts = (e.days[iso] || []).slice().sort(function(a, b){ return hm(a.from) - hm(b.from); });
+    cols.push({ d: iso, past: iso < today, head: '<b>' + WD_LONG[i] + '</b><span>' + iso.slice(8) + '.' + iso.slice(5, 7) + '.</span>' + (ts.length ? '<small>' + plural(ts.length, 'Termin', 'Termine') + '</small>' : ''),
+      items: ts.map(function(t){
+        var a = hm(t.from), b = hm(t.to);
+        lo = Math.min(lo, a); hi = Math.max(hi, b); first = Math.min(first, a); n++;
+        return { a: a, b: b, cls: 'ed', lines: [['wbt', t.from + '–' + t.to], ['wbl', (b - a) + ' Min.']], title: dateShort(iso) + ', ' + t.from + '–' + t.to,
+          extra: '<button type="button" class="wbx" data-act="wkdel" data-d="' + iso + '" data-id="' + esc(t.id) + '" aria-label="Termin ' + esc(dateShort(iso) + ', ' + t.from) + ' entfernen" title="Termin entfernen">×</button>' };
+      }) });
+  }
+  lo = Math.floor(lo / 60) * 60; hi = Math.min(1440, Math.ceil(hi / 60) * 60);
+  e.wkT0 = lo;
+  $('#pWkGrid').innerHTML = wkGrid(cols, lo, hi, true);
+  $('#pWkLab').textContent = rangeText(mo, shiftDay(mo, end ? 6 : 4));
+  $('#pWkDate').value = mo;
+  $('#pWkInfo').textContent = 'KW ' + isoWeek(mo) + ' · ' + (n ? plural(n, 'Termin', 'Termine') : 'noch keine Termine');
+  var cb = $('#pWkEnd'); cb.checked = end; cb.disabled = forced;
+  cb.parentNode.title = forced ? 'In dieser Woche gibt es Termine am Wochenende' : '';
+  /* beim Öffnen und beim Wechsel der Woche: zum ersten Termin (sonst zur Zeit, die unten als Beginn steht) scrollen */
+  var sc = $('#pWkScroll');
+  if (e.wkTop !== mo && sc.clientHeight){
+    e.wkTop = mo;
+    var at = first < 1e4 ? first : hm(fromGet()) >= 0 ? hm(fromGet()) - 60 : 13 * 60;
+    sc.scrollTop = Math.max(0, (at - lo) / 15 * QH - 6);
+  }
+}
+function wkGo(mo){ poll.ed.wk = mo; note($('#pWkMsg'), null); wkRender(); }
+$('#pWkPrev').addEventListener('click', function(){ wkGo(shiftDay(wkMonday(), -7)); });
+$('#pWkNext').addEventListener('click', function(){ wkGo(shiftDay(wkMonday(), 7)); });
+$('#pWkDate').addEventListener('change', function(e){
+  e.stopPropagation();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(this.value) && +this.value.slice(0, 4) >= 2000 && +this.value.slice(0, 4) <= 2100) wkGo(monday(this.value));
+});
+$('#pWkDate').addEventListener('input', function(e){ e.stopPropagation(); });
+$('#pWkEnd').addEventListener('change', function(e){ e.stopPropagation(); poll.ed.wkEnd = this.checked; wkRender(); });
+/* Ziehen: von der Viertelstunde beim Drücken bis zu der beim Loslassen (in derselben Spalte) */
+var wkDrag = null;
+function wkQ(col, y){ var r = col.getBoundingClientRect(), rows = Math.round(r.height / QH); return Math.max(0, Math.min(rows - 1, Math.floor((y - r.top) / QH))); }
+function wkSpan(){ var a = Math.min(wkDrag.q0, wkDrag.q1), b = Math.max(wkDrag.q0, wkDrag.q1) + 1; return { qa: a, qb: b, a: poll.ed.wkT0 + a * 15, b: Math.min(1440, poll.ed.wkT0 + b * 15) }; }
+function wkHit(d, a, b){ return (poll.ed.days[d] || []).filter(function(t){ return hm(t.from) < b && a < hm(t.to); })[0]; }
+function wkShow(){
+  var g = wkSpan(), hit = wkHit(wkDrag.d, g.a, g.b), el = wkDrag.el;
+  if (!el){ el = wkDrag.el = document.createElement('div'); wkDrag.col.appendChild(el); }
+  el.className = 'wb new' + (hit ? ' bad' : '') + (g.qb - g.qa < 2 ? ' sm' : '');
+  el.style.cssText = 'top:' + (g.qa * QH + 1) + 'px;height:' + ((g.qb - g.qa) * QH - 2) + 'px;left:2px;width:calc(100% - 4px)';
+  el.textContent = hhmm(g.a) + '–' + hhmm(g.b) + (hit ? ' überschneidet sich' : ' · ' + (g.b - g.a) + ' Min.');
+}
+function wkHover(col, y){
+  var hv = $('#pWkGrid .wkhov');
+  if (!col){ if (hv) hv.remove(); return; }
+  if (!hv || hv.parentNode !== col){ if (hv) hv.remove(); hv = document.createElement('div'); hv.className = 'wkhov'; col.appendChild(hv); }
+  var q = wkQ(col, y);
+  hv.style.top = q * QH + 'px';
+  hv.textContent = hhmm(poll.ed.wkT0 + q * 15);
+}
+$('#pWkGrid').addEventListener('pointerdown', function(e){
+  if (e.button > 0 || wkDrag) return;
+  var col = e.target.closest('.wkcol[data-d]');
+  if (!col || e.target.closest('.wb')) return;
+  wkHover(null);
+  var q = wkQ(col, e.clientY);
+  wkDrag = { col: col, d: col.dataset.d, q0: q, q1: q, id: e.pointerId, touch: e.pointerType === 'touch' };
+  /* Maus und Stift ziehen; mit dem Finger scrollt die Seite weiter, ein Tippen gibt eine Viertelstunde */
+  if (!wkDrag.touch){ e.preventDefault(); try { col.setPointerCapture(e.pointerId); } catch (x){} }
+  wkShow();
+});
+$('#pWkGrid').addEventListener('pointermove', function(e){
+  if (!wkDrag){
+    if (e.pointerType === 'mouse') wkHover(!e.target.closest('.wb') && e.target.closest('.wkcol[data-d]'), e.clientY);
+    return;
+  }
+  if (wkDrag.touch || e.pointerId !== wkDrag.id) return;
+  var q = wkQ(wkDrag.col, e.clientY);
+  if (q !== wkDrag.q1){ wkDrag.q1 = q; wkShow(); }
+});
+$('#pWkGrid').addEventListener('pointerleave', function(){ if (!wkDrag) wkHover(null); });
+function wkStop(e, ok){
+  if (!wkDrag || e.pointerId !== wkDrag.id) return;
+  var dr = wkDrag, g = wkSpan();
+  wkDrag = null;
+  if (dr.el) dr.el.remove();
+  if (ok) wkAdd(dr.d, g.a, g.b);
+}
+$('#pWkGrid').addEventListener('pointerup', function(e){ wkStop(e, true); });
+$('#pWkGrid').addEventListener('pointercancel', function(e){ wkStop(e, false); });
+function wkAdd(d, a, b){
+  var hit = wkHit(d, a, b);
+  if (hit) return note($('#pWkMsg'), txt('err', 'Dieser Termin überschneidet sich mit ' + hit.from + '–' + hit.to + '.'));
+  if (edSlots().length >= 300) return note($('#pWkMsg'), txt('err', 'Höchstens 300 Termine pro Umfrage.'));
+  poll.ed.days[d] = (poll.ed.days[d] || []).concat({ id: rid(), from: hhmm(a), to: hhmm(b) });
+  note($('#pWkMsg'), null); note($('#pMsg'), null);
+  $('#pDate').value = d; edNext();
+  edRender(); edDirty();
+}
+$('#pWkGrid').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act="wkdel"]');
+  if (!b) return;
+  var days = poll.ed.days, d = b.dataset.d;
+  days[d] = (days[d] || []).filter(function(t){ return t.id !== b.dataset.id; });
+  if (!days[d].length) delete days[d];
+  note($('#pWkMsg'), null);
+  edRender(); edDirty();
 });
 /* ---------- Wochenplan (Stundenplan) ----------
    Wochentage × Lektionen; gesperrte Lektionen kommen gar nicht in die Umfrage. Eine Lektion heisst «Tag-Kennung»,
@@ -3326,6 +3813,23 @@ $('#file').addEventListener('change', function(){
 });
 $('#useMaybe').addEventListener('change', function(){ state.useMaybe = this.checked; changed(); });
 $('#showFree').addEventListener('change', function(){ state.showFree = this.checked; changed(); });
+$('#planView').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-v]');
+  if (!b || !state) return;
+  var v = b.dataset.v === 'week' ? 'week' : 'list';
+  if ((state.planView || 'list') === v) return;
+  if (v === 'week') state.planView = v; else delete state.planView;
+  changed();
+});
+$('#icsBtn').addEventListener('click', function(){
+  if (!state || !last) return;
+  var d = icsData(), name = fileBase() + '.ics';
+  if (!d.n) return planMsg(txt('err', 'Die Termine haben kein Datum, darum geht der Kalender nicht.'));
+  downloadText(name, d.text, 'text/calendar;charset=utf-8');
+  flash(this, '✓ Heruntergeladen');
+  planMsg({ kind: 'ok', html: '<p>' + esc(plural(d.n, 'Gespräch', 'Gespräche')) + ' in «' + esc(name) + '». Die Datei öffnen, dann trägt der Kalender die Termine ein (Outlook, Apple Kalender). Google Kalender: Einstellungen › Importieren.</p>' +
+    (d.skip ? '<p>' + esc(plural(d.skip, 'Gespräch hat', 'Gespräche haben')) + ' kein Datum und ' + (d.skip === 1 ? 'fehlt' : 'fehlen') + ' in der Datei.</p>' : '') });
+});
 
 $('#grid').addEventListener('click', function(e){
   var b = e.target.closest('button[data-act]');
