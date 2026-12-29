@@ -196,7 +196,7 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   <button class="btn" type="button" id="change">Antwort ändern</button>
 </section>
 </main>
-<footer class="foot"><b>SmartSlots</b> · Termine effizient organisieren</footer>
+<footer class="foot">© <span id="footYear">2026</span> SmartSlots · Termine effizient organisieren</footer>
 </div>
 
 <script src="smartslot-config.js"></script>
@@ -206,6 +206,7 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
 var SB_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js';
 var SB_SRI = 'sha384-Rj26LVGvoeRVR6+mwQmFfcR3QOBEwT+ZmuCWpuiqeTzJpCs0ER4ITAWGb4Hiy3Ok';
 var $ = function(s){ return document.querySelector(s); };
+$('#footYear').textContent = new Date().getFullYear();
 var token = new URLSearchParams(location.search).get('t') || '', client = null, poll = null, mine = null, KEY = 'smartslots-antwort:' + token;
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }

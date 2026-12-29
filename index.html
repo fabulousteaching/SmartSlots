@@ -472,11 +472,9 @@ input[type=date],input[type=time]{font:inherit}
 .savetoast b{color:var(--warn)}
 .savetoast .btn{min-height:32px;font-size:.84rem}
 .signed .top .lead{display:none}
-/* Seiten rund ums Passwort (vergessen, neu setzen, Konto bestätigen): nur das Logo mittig, unten © */
-.fcopy{display:none}
+/* Seiten rund ums Passwort (vergessen, neu setzen, Konto bestätigen): nur das Logo mittig, unten nur © */
 .pwpage .top .tagline,.pwpage .top .lead,.pwpage .foot .fnote{display:none}
 .pwpage .top{padding-bottom:22px}
-.pwpage .foot .fcopy{display:inline}
 /* ---------- Eigene Umfrage ---------- */
 .srcseg{margin:0 0 16px}
 .pollform .fld{margin:0 0 16px}
@@ -853,8 +851,7 @@ input[type=date],input[type=time]{font:inherit}
 </main>
 
 <footer class="foot">
-  <span class="fnote"><b>SmartSlots</b> · <span id="footNote">Alles wird hier im Browser berechnet.</span></span>
-  <span class="fcopy">© <span id="footYear">2026</span> SmartSlots</span>
+  <span><span class="fcopy">© <span id="footYear">2026</span> SmartSlots</span><span class="fnote"> · <span id="footNote">Alles wird hier im Browser berechnet.</span></span></span>
   <button class="linkbtn" type="button" id="resetBtn" hidden>Alles löschen</button>
 </footer>
 </div>
