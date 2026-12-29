@@ -472,6 +472,11 @@ input[type=date],input[type=time]{font:inherit}
 .savetoast b{color:var(--warn)}
 .savetoast .btn{min-height:32px;font-size:.84rem}
 .signed .top .lead{display:none}
+/* Seiten rund ums Passwort (vergessen, neu setzen, Konto bestätigen): nur das Logo mittig, unten © */
+.fcopy{display:none}
+.pwpage .top .tagline,.pwpage .top .lead,.pwpage .foot .fnote{display:none}
+.pwpage .top{padding-bottom:22px}
+.pwpage .foot .fcopy{display:inline}
 /* ---------- Eigene Umfrage ---------- */
 .srcseg{margin:0 0 16px}
 .pollform .fld{margin:0 0 16px}
@@ -848,7 +853,8 @@ input[type=date],input[type=time]{font:inherit}
 </main>
 
 <footer class="foot">
-  <span><b>SmartSlots</b> · <span id="footNote">Alles wird hier im Browser berechnet.</span></span>
+  <span class="fnote"><b>SmartSlots</b> · <span id="footNote">Alles wird hier im Browser berechnet.</span></span>
+  <span class="fcopy">© <span id="footYear">2026</span> SmartSlots</span>
   <button class="linkbtn" type="button" id="resetBtn" hidden>Alles löschen</button>
 </footer>
 </div>
@@ -2292,6 +2298,7 @@ function showView(v, text){
   $('#guestBar').hidden = !(v === 'work' && acct.on && acct.guest && !acct.user);
   $('#acct').hidden = !acct.user || !!acct.recovery;
   document.body.classList.toggle('signed', !!acct.user && !acct.recovery);
+  document.body.classList.toggle('pwpage', v === 'auth' && /^(reset|newpw|confirm)$/.test(acct.mode));
   if (acct.user){ $('#acctMail').textContent = acct.user.email || ''; $('#acctAv').textContent = (acct.user.email || '?').charAt(0); }
   $('#footNote').textContent = acct.user ? 'Deine SmartSlots werden in deinem Konto gespeichert.' : 'Alles wird hier im Browser berechnet.';
   $('#resetBtn').textContent = pollMode() ? 'Einstellungen zurücksetzen' : acct.slot ? 'Antworten in diesem SmartSlot löschen' : 'Alles löschen';
@@ -2873,6 +2880,7 @@ window.addEventListener('beforeunload', function(e){
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden' && acct.dirty) flush(); });
 window.addEventListener('online', function(){ if (acct.problem === 'error'){ acct.problem = ''; flush(); } });
 
+$('#footYear').textContent = new Date().getFullYear();
 function initAccount(){
   var cfg = window.SMARTSLOT_CONFIG || {}, url = clean(cfg.supabaseUrl), key = clean(cfg.supabaseKey || cfg.supabaseAnonKey);
   if (!url || !key) return;   // ohne Supabase: wie bisher, ohne Anmeldung
