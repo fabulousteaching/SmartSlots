@@ -46,7 +46,21 @@ Ebenfalls unter **Authentication → Sign In / Providers → Email** empfohlen:
 
 - **Minimum password length:** 8 (SmartSlots verlangt das auch).
 
-Die Texte der E-Mails lassen sich unter **Authentication → Emails** auf Deutsch übersetzen.
+### Deutsche E-Mails mit Logo
+
+Im Ordner `supabase/emails` liegen zwei fertige Vorlagen auf Deutsch, mit dem SmartSlots-Logo. Unter **Authentication → Emails** (Reiter **Templates**) eintragen:
+
+| Vorlage in Supabase | Betreff | Inhalt (Message body) |
+|---|---|---|
+| **Confirm signup** | `SmartSlots: Bitte bestätige deine E-Mail-Adresse` | ganzer Inhalt von `konto-bestaetigen.html` |
+| **Reset password** | `SmartSlots: Neues Passwort setzen` | ganzer Inhalt von `passwort-zuruecksetzen.html` |
+
+Jeweils die Datei auf GitHub öffnen, oben rechts auf **Copy raw file** klicken, in Supabase den bisherigen Text im Feld **Message body** ganz ersetzen und **Save changes** drücken.
+
+Die Links in diesen E-Mails führen direkt zu SmartSlots (`www.smartslots.ch/?token_hash=…`). Eingelöst wird ein Link erst, wenn man auf der Seite «Passwort speichern» bzw. «Konto bestätigen» drückt. So kann ihn kein Virenscanner im Postfach vorher verbrauchen, und nach «Passwort vergessen» ist man erst angemeldet, wenn das neue Passwort gespeichert ist.
+Dafür muss die **Site URL** (Schritt 3) auf `https://www.smartslots.ch/` stehen.
+
+Den Absender stellt man in den **SMTP Settings** ein: bei **Sender name** `SmartSlots` eintragen.
 
 ## 5. Schlüssel in SmartSlots eintragen
 

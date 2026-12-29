@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Willkommen bei SmartSlots</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f7fb;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Bitte bestätige deine E-Mail-Adresse, dann ist dein SmartSlots-Konto aktiv.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f7fb;">
+  <tr>
+    <td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#ffffff;border:1px solid #e1e6ef;border-radius:14px;">
+        <tr>
+          <td style="padding:32px 36px 8px;">
+            <a href="https://www.smartslots.ch/" style="text-decoration:none;"><img src="https://www.smartslots.ch/bilder/smartslots-logo-mail.png" width="200" height="40" alt="SmartSlots" style="display:block;border:0;width:200px;height:auto;"></a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:20px 36px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#132340;">
+            <h1 style="margin:0 0 14px;font-size:22px;line-height:1.3;font-weight:700;">Willkommen bei SmartSlots</h1>
+            <p style="margin:0 0 14px;font-size:16px;line-height:1.55;">Hallo</p>
+            <p style="margin:0 0 22px;font-size:16px;line-height:1.55;">Schön, dass du dabei bist. Bitte bestätige noch deine E-Mail-Adresse <b>{{ .Email }}</b>. Danach ist dein Konto aktiv und du kannst deine ersten Termine planen.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 36px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="border-radius:10px;background:#fe6b3d;">
+                  <a href="{{ .SiteURL }}?token_hash={{ .TokenHash }}&amp;type=email" style="display:inline-block;padding:13px 26px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Konto bestätigen</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:22px 36px 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#4b5a7a;font-size:14px;line-height:1.55;">
+            <p style="margin:0 0 12px;">Der Link funktioniert nur einmal und läuft bald ab.</p>
+            <p style="margin:0 0 12px;">Du hast kein Konto erstellt? Dann kannst du diese E-Mail einfach löschen. Ohne Bestätigung wird das Konto nicht aktiv.</p>
+            <p style="margin:0 0 4px;">Der Knopf funktioniert nicht? Dann kopiere diese Adresse in den Browser:</p>
+            <p style="margin:0;word-break:break-all;"><a href="{{ .SiteURL }}?token_hash={{ .TokenHash }}&amp;type=email" style="color:#4b5a7a;">{{ .SiteURL }}?token_hash={{ .TokenHash }}&amp;type=email</a></p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px 36px 30px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e1e6ef;padding-top:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#6c7a97;font-size:13px;line-height:1.5;">
+              <b style="color:#132340;">SmartSlots</b> · Termine effizient organisieren<br>
+              <a href="https://www.smartslots.ch/" style="color:#6c7a97;">www.smartslots.ch</a><br>
+              Diese E-Mail wurde automatisch verschickt. Bitte nicht darauf antworten.
+            </td></tr></table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

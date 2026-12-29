@@ -2290,8 +2290,8 @@ function showView(v, text){
   $('#work').hidden = acct.on && v !== 'work';
   $('#slotBar').hidden = !(v === 'work' && acct.slot);
   $('#guestBar').hidden = !(v === 'work' && acct.on && acct.guest && !acct.user);
-  $('#acct').hidden = !acct.user;
-  document.body.classList.toggle('signed', !!acct.user);
+  $('#acct').hidden = !acct.user || !!acct.recovery;
+  document.body.classList.toggle('signed', !!acct.user && !acct.recovery);
   if (acct.user){ $('#acctMail').textContent = acct.user.email || ''; $('#acctAv').textContent = (acct.user.email || '?').charAt(0); }
   $('#footNote').textContent = acct.user ? 'Deine SmartSlots werden in deinem Konto gespeichert.' : 'Alles wird hier im Browser berechnet.';
   $('#resetBtn').textContent = pollMode() ? 'Einstellungen zurücksetzen' : acct.slot ? 'Antworten in diesem SmartSlot löschen' : 'Alles löschen';
@@ -2308,26 +2308,27 @@ var AUTH = {
   'in': { title: 'Willkommen zurück', sub: 'Melde dich an, um deine SmartSlots zu öffnen.', go: 'Anmelden' },
   up: { title: 'Neu bei SmartSlots?', sub: 'Mit einem Konto speichert SmartSlots deine Umfragen und Verteilungen. So kannst du jederzeit weiterarbeiten.', go: 'Konto erstellen' },
   reset: { title: 'Passwort vergessen', sub: 'Gib deine E-Mail-Adresse ein. Du bekommst einen Link, mit dem du ein neues Passwort setzen kannst.', go: 'Link senden' },
-  newpw: { title: 'Neues Passwort', sub: 'Wähle ein neues Passwort für dein Konto.', go: 'Passwort speichern' }
+  newpw: { title: 'Neues Passwort', sub: 'Wähle ein neues Passwort für dein Konto.', go: 'Passwort speichern' },
+  confirm: { title: 'Konto bestätigen', sub: 'Fast geschafft: Klicke auf «Konto bestätigen», dann ist dein SmartSlots-Konto aktiv.', go: 'Konto bestätigen' }
 };
 function showAuth(mode, n){
-  var a = AUTH[mode], up = mode === 'up', np = mode === 'newpw', reset = mode === 'reset';
+  var a = AUTH[mode], up = mode === 'up', np = mode === 'newpw', reset = mode === 'reset', cf = mode === 'confirm';
   acct.mode = mode;
-  $('#authTabs').hidden = reset || np;
+  $('#authTabs').hidden = reset || np || cf;
   [].forEach.call(document.querySelectorAll('#authTabs button'), function(b){ b.setAttribute('aria-selected', String(b.dataset.mode === mode)); });
   $('#authTitle').textContent = a.title;
-  $('#authSub').textContent = np && acct.user && acct.user.email ? 'Wähle ein neues Passwort für ' + acct.user.email + '.' : a.sub;
-  $('#mailRow').hidden = np;
-  $('#pwRow').hidden = reset;
+  $('#authSub').textContent = np && acct.user && acct.user.email && !acct.link ? 'Wähle ein neues Passwort für ' + acct.user.email + '.' : a.sub;
+  $('#mailRow').hidden = np || cf;
+  $('#pwRow').hidden = reset || cf;
   $('#pw2Row').hidden = !(up || np);
   $('#pwLabel').textContent = np ? 'Neues Passwort' : 'Passwort';
   $('#authPw').setAttribute('autocomplete', up || np ? 'new-password' : 'current-password');
   $('#authPw').placeholder = up || np ? 'mindestens 8 Zeichen' : '';
   $('#authSubmit').textContent = a.go;
   $('#forgotBtn').hidden = mode !== 'in';
-  $('#backLoginBtn').hidden = !(reset || np);
-  $('#backLoginBtn').textContent = np ? 'Später' : 'Zurück zur Anmeldung';
-  $('#guestRow').hidden = np;
+  $('#backLoginBtn').hidden = !(reset || np || cf);
+  $('#backLoginBtn').textContent = np ? 'Abbrechen' : 'Zurück zur Anmeldung';
+  $('#guestRow').hidden = np || cf;
   note($('#authMsg'), n || null);
   showView('auth');
 }
@@ -2341,8 +2342,8 @@ function authText(e){
   if (/invalid api key|no api key/i.test(m)) return 'Der Schlüssel in smartslot-config.js stimmt nicht.';
   if (c === 'email_not_confirmed' || /email not confirmed/i.test(m)) return { kind: 'err', html: '<p>Bitte bestätige zuerst deine E-Mail-Adresse mit dem Link, den wir dir geschickt haben.</p><p>Keine E-Mail bekommen? <button type="button" class="linkbtn" data-act="resend">Nochmals schicken</button></p>' };
   if (c === 'user_already_exists' || c === 'email_exists' || /already registered/i.test(m)) return 'Für diese E-Mail-Adresse gibt es schon ein Konto. Bitte melde dich an.';
-  if (c === 'weak_password' || /password should|password is too weak/i.test(m)) return 'Das Passwort ist zu schwach. Bitte nimm mindestens 8 Zeichen, am besten mit Zahlen und Sonderzeichen.';
   if (c === 'same_password') return 'Das neue Passwort muss sich vom bisherigen unterscheiden.';
+  if (c === 'weak_password' || /password should|password is too weak/i.test(m)) return 'Das Passwort ist zu schwach. Bitte nimm mindestens 8 Zeichen, am besten mit Zahlen und Sonderzeichen.';
   if (c === 'email_address_invalid' || /invalid format|email address .*invalid/i.test(m)) return 'Diese E-Mail-Adresse ist ungültig.';
   if (c === 'signup_disabled' || /signups not allowed/i.test(m)) return 'Neue Konten können zurzeit nicht erstellt werden.';
   if (/rate limit|too many/i.test(m) || /^over_/.test(c) || e && e.status === 429) return 'Gerade gab es zu viele Versuche oder E-Mails. Bitte warte ein paar Minuten und versuche es dann nochmals.';
@@ -2355,15 +2356,51 @@ function linkText(p){
   return 'Der Link hat nicht funktioniert. Bitte melde dich an oder fordere einen neuen Link an.';
 }
 function authBusy(on){ acct.busy = on; $('#authSubmit').disabled = on; }
+/* Seit dem Link aus «Passwort vergessen» angemeldet, aber noch kein neues Passwort gesetzt? (gilt für alle Fenster) */
+var PW_KEY = 'smartslots-neues-passwort';
+function pwFlag(on){ try { if (on) localStorage.setItem(PW_KEY, '1'); else localStorage.removeItem(PW_KEY); } catch (e){} }
+function pwFlagged(){ try { return localStorage.getItem(PW_KEY) === '1'; } catch (e){ return false; } }
+/* Link aus der E-Mail ging nicht (abgelaufen, schon benutzt) */
+function linkFailed(){
+  var t = acct.link && acct.link.type;
+  acct.link = null; acct.recovery = false;
+  if (acct.user && !pwFlagged()){ acct.notice = linkNotice(); return route(); }
+  if (t === 'recovery') showAuth('reset', txt('err', 'Der Link ist abgelaufen oder wurde schon benutzt. Gib deine E-Mail-Adresse ein, dann bekommst du einen neuen.'));
+  else showAuth('in', txt('err', 'Der Link ist abgelaufen oder wurde schon benutzt. Melde dich an; ist dein Konto noch nicht bestätigt, kannst du die E-Mail nochmals schicken lassen.'));
+}
+/* Hinweis, wenn der Link nicht ging, man in diesem Browser aber noch angemeldet ist */
+function linkNotice(){ return { kind: 'err', html: '<p>Der Link aus der E-Mail ist abgelaufen oder wurde schon benutzt. In diesem Browser bist du aber noch angemeldet.</p><p>Willst du ein neues Passwort? <button type="button" class="linkbtn" data-act="newpw">Passwort ändern</button></p>' }; }
+async function confirmLink(){
+  if (!acct.link) return showAuth('in');
+  authBusy(true);
+  try {
+    var r = await acct.client.auth.verifyOtp({ token_hash: acct.link.hash, type: acct.link.type });
+    if (r.error) return linkFailed();
+    acct.link = null;
+    acct.notice = txt('ok', '✓ Deine E-Mail-Adresse ist bestätigt. Willkommen bei SmartSlots!');
+    if (r.data && r.data.user && acct.user && acct.user.id === r.data.user.id) route();   // sonst geht es mit dem Anmelde-Ereignis weiter
+  } catch (err){ authFail(authText(err)); }
+  finally { authBusy(false); }
+}
 
 $('#authTabs').addEventListener('click', function(e){
   var b = e.target.closest('button[data-mode]');
   if (b && b.dataset.mode !== acct.mode){ showAuth(b.dataset.mode); $('#authEmail').focus(); }
 });
 $('#forgotBtn').addEventListener('click', function(){ showAuth('reset'); $('#authEmail').focus(); });
-$('#backLoginBtn').addEventListener('click', function(){
-  if (acct.mode === 'newpw'){ acct.recovery = false; $('#authPw').value = $('#authPw2').value = ''; route(); }
-  else showAuth('in');
+$('#backLoginBtn').addEventListener('click', async function(){
+  if (acct.mode !== 'newpw'){ if (acct.mode === 'confirm') acct.link = null; return showAuth('in'); }
+  $('#authPw').value = $('#authPw2').value = '';
+  acct.link = null; acct.recovery = false;
+  /* angemeldet nur über den Link aus der E-Mail: ohne neues Passwort wieder abmelden */
+  if (pwFlagged() && acct.user && acct.client){
+    pwFlag(false);
+    acct.out = true;
+    acct.notice = txt('', 'Abgebrochen. Es gilt weiterhin dein bisheriges Passwort.');
+    await acct.client.auth.signOut({ scope: 'local' });
+    return;
+  }
+  route();
 });
 $('#pwShow').addEventListener('click', function(){
   var show = $('#authPw').type === 'password';
@@ -2385,6 +2422,7 @@ $('#authForm').addEventListener('submit', async function(e){
   if (acct.busy) return;
   if (!acct.client) return authFail('Die Anmeldung ist gerade nicht verfügbar. Bitte lade die Seite neu.');
   var mode = acct.mode, email = clean($('#authEmail').value).toLowerCase(), pw = $('#authPw').value, pw2 = $('#authPw2').value, r;
+  if (mode === 'confirm') return confirmLink();
   if (mode !== 'newpw' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return authFail('Bitte gib eine gültige E-Mail-Adresse ein.', '#authEmail');
   if (mode === 'in' && !pw) return authFail('Bitte gib dein Passwort ein.', '#authPw');
   if (mode === 'up' || mode === 'newpw'){
@@ -2412,15 +2450,25 @@ $('#authForm').addEventListener('submit', async function(e){
       if (r.error) return authFail(authText(r.error), '#authEmail');
       showAuth('in', txt('ok', 'Falls es für ' + email + ' ein Konto gibt, ist jetzt ein Link unterwegs. Damit kannst du ein neues Passwort setzen.'));
     } else {
+      /* Link aus der E-Mail (token_hash): erst beim Speichern einlösen. So kann ihn kein Virenscanner im
+         Postfach vorher verbrauchen, und angemeldet ist man erst zusammen mit dem neuen Passwort. */
+      acct.saving_pw = true;
+      if (acct.link && acct.link.type === 'recovery'){
+        r = await acct.client.auth.verifyOtp({ token_hash: acct.link.hash, type: 'recovery' });
+        if (r.error){ linkFailed(); return; }
+        acct.link = null;
+        pwFlag(true);
+      }
       r = await acct.client.auth.updateUser({ password: pw });
       if (r.error) return authFail(authText(r.error), '#authPw');
       $('#authPw').value = $('#authPw2').value = '';
+      pwFlag(false);
       acct.recovery = false;
-      acct.notice = txt('ok', '✓ Dein neues Passwort ist gespeichert.');
+      acct.notice = txt('ok', '✓ Dein neues Passwort ist gespeichert. Du bist jetzt angemeldet.');
       route();
     }
   } catch (err){ authFail(authText(err)); }
-  finally { authBusy(false); }
+  finally { authBusy(false); acct.saving_pw = false; }
 });
 $('#guestBtn').addEventListener('click', function(){
   acct.guest = true;
@@ -2443,26 +2491,36 @@ $('#logoutBtn').addEventListener('click', async function(){
 function onAuth(ev, session){
   var user = session && session.user || null;
   if (location.href.slice(-1) === '#') history.replaceState(history.state, '', plainUrl());
-  if (ev === 'PASSWORD_RECOVERY'){ acct.recovery = true; acct.user = user; showAuth('newpw'); return; }
+  if (ev === 'PASSWORD_RECOVERY'){
+    acct.user = user;
+    if (acct.saving_pw) return;   // Link eben beim Speichern eingelöst: das Passwort wird gerade gesetzt
+    pwFlag(true); acct.recovery = true; showAuth('newpw'); return;
+  }
   if (!user){
     var had = !!acct.user, mine = acct.out;
-    acct.user = null; acct.recovery = false; acct.out = false;
+    acct.user = null; acct.out = false;
+    if (!acct.link) acct.recovery = false;
+    pwFlag(false);
     if (had || acct.view === 'loading'){
       dropSlot();
       if (had && !mine) acct.notice = txt('err', 'Du wurdest abgemeldet. Bitte melde dich wieder an.');
-      if (!acct.guest){ showAuth('in', acct.notice); acct.notice = null; }
+      if (!acct.guest){ acct.linkErr = false; showAuth(acct.link ? (acct.recovery ? 'newpw' : 'confirm') : 'in', acct.notice); acct.notice = null; }
     }
     return;
   }
-  var same = acct.user && acct.user.id === user.id;
-  acct.user = user;
+  var same = acct.user && acct.user.id === user.id, le = acct.linkErr;
+  acct.user = user; acct.linkErr = false;
+  /* über den Link aus «Passwort vergessen» angemeldet: zuerst das neue Passwort, sonst nichts */
+  if (pwFlagged() && !acct.recovery){ acct.recovery = true; acct.guest = false; return route(); }
   if (same) return;
   acct.guest = false;
+  if (le && !acct.recovery) acct.notice = linkNotice();
   route();
 }
 function route(){
   if (!acct.on) return;
   if (acct.recovery) return showAuth('newpw');
+  if (acct.link) return showAuth('confirm');
   if (!acct.user){ if (acct.guest) showView('work'); else showAuth(acct.mode === 'newpw' ? 'in' : acct.mode); return; }
   navigate();
 }
@@ -2556,6 +2614,7 @@ $('#listMsg').addEventListener('click', function(e){
   if (!b) return;
   if (b.dataset.act === 'dropcarry'){ acct.carry = null; listNote(null); }
   else if (b.dataset.act === 'reload') showList();
+  else if (b.dataset.act === 'newpw'){ acct.recovery = 'change'; showAuth('newpw'); $('#authPw').focus(); }
 });
 $('#slotList').addEventListener('click', async function(e){
   var b = e.target.closest('button[data-act]'), li = b && b.closest('.sitem');
@@ -2818,12 +2877,21 @@ function initAccount(){
   var cfg = window.SMARTSLOT_CONFIG || {}, url = clean(cfg.supabaseUrl), key = clean(cfg.supabaseKey || cfg.supabaseAnonKey);
   if (!url || !key) return;   // ohne Supabase: wie bisher, ohne Anmeldung
   acct.on = true;
-  var p = hashParams();
+  var p = hashParams(), q = new URLSearchParams(location.search), th = q.get('token_hash'), ty = q.get('type');
+  /* Links aus den deutschen E-Mail-Vorlagen: …/?token_hash=…&type=recovery (oder signup). Erst beim Klick auf
+     «Passwort speichern» bzw. «Konto bestätigen» eingelöst; aus der Adresse gleich wieder weg. */
+  if (th && /^(recovery|signup|email|invite|magiclink|email_change)$/.test(ty || '')){
+    acct.link = { hash: th.slice(0, 200), type: ty };
+    if (ty === 'recovery') acct.recovery = true;
+    q.delete('token_hash'); q.delete('type');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  }
   if (p.error || p.error_code || p.error_description){
     acct.notice = txt('err', linkText(p));
+    acct.linkErr = true;
     history.replaceState(null, '', plainUrl());
   } else if (p.access_token){
-    if (p.type === 'recovery') acct.recovery = true;
+    if (p.type === 'recovery'){ acct.recovery = true; pwFlag(true); }
     else if (p.type === 'signup') acct.notice = txt('ok', '✓ Deine E-Mail-Adresse ist bestätigt. Willkommen bei SmartSlots!');
   }
   showView('loading');

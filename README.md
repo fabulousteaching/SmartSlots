@@ -29,4 +29,5 @@ Mit Konto (Supabase) werden die SmartSlots gespeichert, sodass man jederzeit wei
 | `smartslot-config.js` | Adresse und öffentlicher Schlüssel des Supabase-Projekts |
 | `supabase/smartslot.sql` | Tabelle und Zugriffsregeln für Supabase |
 | `supabase/ANLEITUNG.md` | Einrichtung Schritt für Schritt |
+| `supabase/emails/` | E-Mail-Vorlagen auf Deutsch mit Logo (Konto bestätigen, Passwort vergessen) |
 | `bilder/` | Logo und Symbole |
