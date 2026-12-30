@@ -136,6 +136,10 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
 .msg{margin:18px 0 0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:.93rem}
 .msg.err{background:var(--warn-bg);border-color:var(--warn-line)}
 .msg.ok{background:var(--good-bg);border-color:var(--good-line)}
+.minfo{margin:16px 0 0;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:.92rem;color:var(--ink-2)}
+.minfo b{color:var(--ink);font-variant-numeric:tabular-nums}
+.minfo.ok{background:var(--good-bg);border-color:var(--good-line);color:var(--good)}
+.minfo.ok b{color:inherit}
 .privacy{margin:14px 0 0;text-align:center;font-size:.84rem;color:var(--ink-3)}
 .sum{margin:14px 0 0;padding-left:1.2em}
 .sum li{margin:.3em 0}
@@ -184,6 +188,7 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   </div>
   <p class="how" id="how">Bitte geben Sie bei jedem Termin an, ob er für Sie passt.</p>
   <div id="days"></div>
+  <p class="minfo" id="minInfo" aria-live="polite" hidden></p>
   <label class="fld"><span>Bemerkung <i>(freiwillig)</i></span><textarea id="comment" maxlength="1000" rows="3"></textarea></label>
   <div class="msg err" id="msg" role="alert" hidden></div>
   <button class="btn primary wide" type="submit" id="send">Antwort senden</button>
@@ -276,6 +281,7 @@ function renderWeek(){
   var L = poll.layout, have = {}, T = wkCount();
   if (!T){
     $('#days').innerHTML = '<p class="how">' + (wk.n ? 'Bitte zuerst wählen, wie die Stundenpläne ausgefüllt werden.' : 'Bitte zuerst angeben, für wie viele Kinder eine Lektion gesucht wird.') + '</p>';
+    minUpdate();
     return;
   }
   poll.slots.forEach(function(s){ have[s.id] = s; });
@@ -294,6 +300,7 @@ function renderWeek(){
   }
   $('#days').innerHTML = h;
   [].forEach.call(document.querySelectorAll('.wc'), function(b){ var v = wk.tables[+b.dataset.t][b.dataset.id]; cellSet(b, v == null ? null : v); });
+  minUpdate();
 }
 function wkFromMine(){
   var kids = mine && Array.isArray(mine.kids) ? mine.kids : null, ans = mine && mine.answers || {};
@@ -315,6 +322,29 @@ function groups(){
   });
   return out;
 }
+/* Mindestanzahl passender Termine (Ja oder Wenn nötig) bzw. Lektionen pro Stundenplan; ohne Vorgabe 0 */
+function minN(){ var m = poll && poll.layout && Math.floor(+poll.layout.min); return m >= 1 ? Math.min(m, poll.slots.length) : 0; }
+function nOf(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
+function fitWay(){ return isWeek() ? (poll.allow_maybe ? 'grün oder orange' : 'grün') : (poll.allow_maybe ? '«Ja» oder «Wenn nötig»' : '«Ja»'); }
+function fits(a){ var c = 0; poll.slots.forEach(function(x){ if (a && a[x.id] > 0) c++; }); return c; }
+function fitCounts(){
+  if (!isWeek()) return [fits(answers())];
+  var out = [];
+  for (var t = 0, T = wkCount(); t < T; t++) out.push(fits(wk.tables[t]));
+  return out;
+}
+function minUpdate(){
+  var m = minN(), el = $('#minInfo'), week = isWeek();
+  if (!m || (week && !wkCount())){ el.hidden = true; return; }
+  var c = fitCounts(), ok = c.every(function(x){ return x >= m; });
+  el.innerHTML = (ok ? '✓ ' : '') + (week && c.length > 1
+    ? 'Passende Lektionen: ' + c.map(function(x, t){ return esc(kidName(t)) + ' <b>' + x + '</b>'; }).join(', ') + ' – mindestens ' + m + ' pro Kind'
+    : 'Passende ' + (week ? 'Lektionen' : 'Termine') + ': <b>' + c[0] + '</b> von mindestens ' + m);
+  el.classList.toggle('ok', ok);
+  el.hidden = false;
+  var msg = $('#msg');
+  if (ok && msg.dataset.k === 'min'){ msg.hidden = true; msg.dataset.k = ''; }
+}
 function render(){
   $('#title').textContent = poll.title || 'Terminumfrage';
   $('#placeTxt').textContent = poll.location || '';
@@ -334,6 +364,9 @@ function render(){
   $('#how').textContent = week
     ? 'Tippen Sie auf jede Lektion, bis die Farbe stimmt: grün = passt' + (poll.allow_maybe ? ', orange = wenn\'s sein muss' : '') + ', rot = passt nicht. Grau ist nicht verfügbar.'
     : poll.allow_maybe ? 'Bitte geben Sie bei jedem Termin an, ob er für Sie passt. «Wenn nötig» heisst: Termin ist machbar, aber nicht erste Wahl.' : 'Bitte geben Sie bei jedem Termin an, ob er für Sie passt.';
+  var mn = minN();
+  if (mn) $('#how').textContent += week ? ' Pro Stundenplan ' + (mn === 1 ? 'muss mindestens 1 Lektion' : 'müssen mindestens ' + mn + ' Lektionen') + ' passen (' + fitWay() + ').'
+    : ' Mindestens ' + (mn === 1 ? '1 Termin muss' : mn + ' Termine müssen') + ' für Sie passen (' + fitWay() + ').';
   if (mine){
     var nm = week ? { last: mine.name || '', first: '' } : nameSplit(mine.name);
     $('#name').value = nm.last; $('#first').value = nm.first; $('#comment').value = mine.comment || '';
@@ -351,6 +384,7 @@ function render(){
         opt(2, 'y', 'Ja') + (poll.allow_maybe ? opt(1, 'm', 'Wenn nötig') : '') + opt(0, 'n', 'Nein') + '</span></div>';
     }).join('') + '</fieldset>';
   }).join('');
+  minUpdate();
 }
 function answers(){
   var out = {};
@@ -389,7 +423,7 @@ $('#days').addEventListener('click', function(e){
 });
 $('#days').addEventListener('change', function(e){ var sl = e.target.closest('.slot'); if (sl){ sl.classList.remove('missing'); allSet(); } });
 /* Hinweis «fehlt noch die Antwort» verschwindet, sobald alles beantwortet ist */
-function allSet(){ var m = $('#msg'); if (m.dataset.k === 'open' && !document.querySelector('.slot.missing, .wc.missing')){ m.hidden = true; m.dataset.k = ''; } }
+function allSet(){ var m = $('#msg'); if (m.dataset.k === 'open' && !document.querySelector('.slot.missing, .wc.missing')){ m.hidden = true; m.dataset.k = ''; } minUpdate(); }
 /* Wochenplan: Feld antippen wechselt passt → wenn's sein muss → passt nicht → passt */
 $('#days').addEventListener('click', function(e){
   var b = e.target.closest('.wc'), f = e.target.closest('button[data-fill]');
@@ -420,7 +454,7 @@ $('#kidNames').addEventListener('input', function(e){
   if (!inp) return;
   wk.names[+inp.dataset.k] = inp.value;
   inp.classList.remove('missing');
-  wkTitles();
+  wkTitles(); minUpdate();
 });
 $('#form').addEventListener('submit', async function(e){
   e.preventDefault();
@@ -439,6 +473,11 @@ $('#form').addEventListener('submit', async function(e){
     var openN = 0;
     [].forEach.call(document.querySelectorAll('.wc'), function(b){ var bad = b.dataset.v === ''; b.classList.toggle('missing', bad); if (bad) openN++; });
     if (openN){ stop((openN === 1 ? 'Eine Lektion ist' : openN + ' Lektionen sind') + ' noch offen (rot umrandet). Bitte antippen, oder «Alle offenen Felder» nutzen.', document.querySelector('.wc.missing')); msg.dataset.k = 'open'; return; }
+    var mw = minN();
+    for (var tm = 0; mw && tm < T; tm++){
+      var cw = fits(wk.tables[tm]);
+      if (cw < mw){ stop('Bitte markieren Sie ' + (T > 1 ? 'im Stundenplan von ' + kidName(tm) + ' ' : '') + 'mindestens ' + nOf(mw, 'Lektion', 'Lektionen') + ' als passend (' + fitWay() + '). Bisher ' + (cw === 1 ? 'passt 1 Lektion' : 'passen ' + cw + ' Lektionen') + '.', document.querySelector('.wtab[data-t="' + tm + '"]')); msg.dataset.k = 'min'; return; }
+    }
     a = {};
     for (var t = 0; t < T; t++) Object.keys(wk.tables[t]).forEach(function(k){ a[k] = Math.max(a[k] || 0, wk.tables[t][k]); });
   }
@@ -451,6 +490,8 @@ $('#form').addEventListener('submit', async function(e){
     document.querySelector('.slot.missing').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
+  var md = week ? 0 : minN(), cd = fits(a);
+  if (md && cd < md){ stop('Bitte wählen Sie bei mindestens ' + (md === 1 ? '1 Termin' : md + ' Terminen') + ' ' + fitWay() + '. Bisher ' + (cd === 1 ? 'passt 1 Termin' : 'passen ' + cd + ' Termine') + '.', $('#minInfo')); msg.dataset.k = 'min'; return; }
   if (!Object.keys(a).some(function(k){ return a[k] > 0; }) && !confirm(week ? 'Sie haben keine Lektion als passend markiert. Trotzdem senden?' : 'Sie haben keinen Termin als passend markiert. Trotzdem senden?')) return;
   var me = stored(), btn = $('#send');
   btn.disabled = true;

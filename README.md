@@ -11,6 +11,7 @@
 - sind alle eingeteilt, gibt es für jede Familie eine fertige Nachricht mit Datum, Zeit und Ort (per Sie oder Du), zum Herunterladen oder Kopieren
 - die Verteilung gibt es als Liste oder als Wochenansicht (Tage nebeneinander, Viertelstunden untereinander) und als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender
 - die Termine einer eigenen Umfrage lassen sich als Liste erfassen (mit Pfeilen im 5-Minuten-Takt, Termin dazwischen einfügen, Tag duplizieren) oder in einer Wochenansicht mit der Maus aufziehen
+- in einer eigenen Umfrage lässt sich festlegen, wie viele Termine mindestens passen müssen, bevor die Eltern ihre Antwort senden können
 
 Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an. Fachpersonen füllen dieselbe Umfrage aus; danach wählt man ihre Antwort aus und teilt sie den Gesprächen zu. Die Eltern geben unter «Angaben Erziehungsberechtigte» ihren eigenen Vor- und Nachnamen an.
 

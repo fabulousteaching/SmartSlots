@@ -480,6 +480,10 @@ input[type=date],input[type=time]{font:inherit}
 .pollform .fld{margin:0 0 16px}
 .pollform .fld i{font-style:normal;font-weight:400;color:var(--ink-3)}
 .pollform .hint{font-weight:400}
+.pmin{margin:18px 0 0 !important}
+.pmin select{align-self:flex-start;min-width:12em;min-height:40px;padding:.3em .5em;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:400}
+.pmin select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pmin .hint{margin:0}
 .pollform textarea,.pollform input[type=text]{min-height:44px;padding:.5em .8em;font-size:1rem;font-weight:400;color:var(--ink)}
 .padd{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
 .padd label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;color:var(--ink-2)}
@@ -742,6 +746,9 @@ input[type=date],input[type=time]{font:inherit}
         <p class="hint" id="wCount"></p>
       </div>
       <label class="check"><input type="checkbox" id="pMaybe" checked> <span id="pMaybeLab">Teilnehmende dürfen «Wenn nötig» wählen</span></label>
+      <div class="fld pmin"><label for="pMin" id="pMinLab">Mindestens passende Termine</label>
+        <select id="pMin" aria-describedby="pMinHint"><option value="0">keine Vorgabe</option></select>
+        <p class="hint" id="pMinHint"></p></div>
       <div class="amsg" id="pMsg" role="status" aria-live="polite" hidden></div>
       <div class="pbtns"><button class="btn primary" type="submit" id="pSave">Umfrage erstellen</button><button type="button" class="btn" id="pCancel" hidden>Abbrechen</button></div>
     </form>
@@ -2977,7 +2984,7 @@ function edStart(){
   }
   var L = P && P.layout && P.layout.kind === 'week' ? P.layout : null;
   edLoad({ kind: L ? 'week' : 'dates', week: L ? { days: L.days, periods: L.periods, off: L.off } : null,
-    title: P ? P.title : acct.slot ? acct.slot.name : '', place: P ? P.location || '' : '', intro: P ? P.intro : '', maybe: P ? P.allow_maybe : true, days: days, pause: pause,
+    title: P ? P.title : acct.slot ? acct.slot.name : '', place: P ? P.location || '' : '', intro: P ? P.intro : '', maybe: P ? P.allow_maybe : true, min: pollMin(P), days: days, pause: pause,
     entry: { date: lastS ? lastS.date : '', from: lastS ? hhmm(hm(lastS.to) + pause) : '16:00', len: len } });
 }
 /* Formular füllen, aus der Umfrage oder aus einem gespeicherten Entwurf */
@@ -2989,6 +2996,7 @@ function edLoad(o){
   $('#pPlace').value = String(o.place || '').slice(0, 200);
   $('#pIntro').value = String(o.intro || '').slice(0, 2000);
   $('#pMaybe').checked = o.maybe !== false;
+  poll.ed.min = Math.max(0, Math.min(MIN_MAX, Math.floor(+o.min) || 0));
   $('#pSave').textContent = P ? 'Änderungen speichern' : 'Umfrage erstellen';
   $('#pCancel').hidden = !P;
   $('#pDate').value = /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') ? e.date : '';
@@ -3000,7 +3008,7 @@ function edLoad(o){
   $('#wPause').value = String([0, 5, 10, 15, 20, 25, 30].indexOf(+we.pause) >= 0 ? +we.pause : 5);
   $('#wLen').value = String(+we.len >= 5 && +we.len <= 180 && +we.len % 5 === 0 ? +we.len : 45);
   wFromSet(hm(we.from) >= 0 ? we.from : lp ? hhmm(hm(lp.to) + +$('#wPause').value) : '08:00');
-  renderKind(); weekRender();
+  renderKind(); weekRender(); minUI(poll.ed.min);
 }
 function cleanDays(days){
   var out = {};
@@ -3016,7 +3024,7 @@ function edCollect(){
   var w = poll.ed.week;
   return { pollId: poll.row ? poll.row.id : null, kind: poll.ed.kind, week: { days: w.days, periods: w.periods, off: Object.keys(w.off) },
     wentry: { from: wFromGet(), len: +$('#wLen').value, pause: +$('#wPause').value },
-    title: $('#pTitle').value, place: $('#pPlace').value, intro: $('#pIntro').value, maybe: $('#pMaybe').checked,
+    title: $('#pTitle').value, place: $('#pPlace').value, intro: $('#pIntro').value, maybe: $('#pMaybe').checked, min: +$('#pMin').value || 0,
     days: poll.ed.days, pause: poll.ed.pause, entry: { date: $('#pDate').value, from: fromGet(), len: +$('#pLen').value } };
 }
 function edDraft(){ return acct.slot && poll.ed && poll.ed.touched && (!poll.row || poll.editing) ? edCollect() : null; }
@@ -3411,6 +3419,27 @@ function weekLayout(){
 function wFromGet(){ return $('#wH').value + ':' + $('#wM').value; }
 function wFromSet(t){ var n = Math.min(1435, Math.max(0, Math.round(hm(t) / 5) * 5)); if (hm(t) < 0) return; $('#wH').value = hhmm(n).slice(0, 2); $('#wM').value = hhmm(n).slice(3); }
 function wEnd(){ var a = hm(wFromGet()), len = +$('#wLen').value; $('#wEnd').textContent = a >= 0 && a + len <= 1440 ? hhmm(a + len) : '–'; }
+/* Mindestanzahl passender Termine (bzw. Lektionen pro Stundenplan), gespeichert in polls.layout.min */
+var MIN_MAX = 20;
+function pollMin(P){ var m = P && P.layout && Math.floor(+P.layout.min); return m >= 1 ? Math.min(MIN_MAX, m) : 0; }
+function minUI(set){
+  if (!poll.ed) return;
+  var week = poll.ed.kind === 'week', sel = $('#pMin'), v = set != null ? set : +sel.value || 0, h = '<option value="0">keine Vorgabe</option>';
+  for (var i = 1; i <= MIN_MAX; i++) h += '<option value="' + i + '">' + plural(i, week ? 'Lektion' : 'Termin', week ? 'Lektionen' : 'Termine') + '</option>';
+  sel.innerHTML = h;
+  sel.value = String(v);
+  $('#pMinLab').textContent = week ? 'Mindestens passende Lektionen pro Stundenplan' : 'Mindestens passende Termine';
+  minHint();
+}
+function minHint(){
+  var week = poll.ed && poll.ed.kind === 'week', m = +$('#pMin').value || 0, mb = $('#pMaybe').checked;
+  var how = week ? (mb ? 'grün oder orange' : 'grün') : (mb ? '«Ja» oder «Wenn nötig»' : '«Ja»');
+  $('#pMinHint').textContent = !m ? 'Die Teilnehmenden können senden, sobald sie alles beantwortet haben, auch wenn nichts passt.'
+    : 'Gesendet werden kann erst, wenn ' + (week ? 'in jedem Stundenplan mindestens ' + plural(m, 'Lektion', 'Lektionen') + ' als ' + how + ' markiert ' + (m === 1 ? 'ist' : 'sind')
+      : 'mindestens ' + plural(m, 'Termin', 'Termine') + ' mit ' + how + ' beantwortet ' + (m === 1 ? 'ist' : 'sind')) + '.' + (poll.row ? ' Bisherige Antworten bleiben gültig; die Regel gilt für neue und geänderte Antworten.' : '');
+}
+$('#pMin').addEventListener('change', function(){ minHint(); if (/Mindestens passende/.test($('#pMsg').textContent)) note($('#pMsg'), null); });
+$('#pMaybe').addEventListener('change', minHint);
 function renderKind(){
   var week = poll.ed && poll.ed.kind === 'week';
   [].forEach.call(document.querySelectorAll('#pKind button'), function(b){ b.setAttribute('aria-pressed', String((b.dataset.k === 'week') === week)); });
@@ -3419,6 +3448,7 @@ function renderKind(){
   $('#pDates').hidden = week;
   $('#pWeek').hidden = !week;
   $('#pMaybeLab').textContent = week ? 'Teilnehmende dürfen «Wenn\'s sein muss» wählen' : 'Teilnehmende dürfen «Wenn nötig» wählen';
+  minUI();
   $('#pIntro').placeholder = week ? 'z. B. Bitte geben Sie an, welche Lektionen für die Logopädie Ihrer Klasse passen.' : 'z. B. Bitte geben Sie an, welche Zeiten für Sie passen. Ein Gespräch dauert 20 Minuten.';
 }
 function weekRender(){
@@ -3499,6 +3529,9 @@ $('#pollForm').addEventListener('submit', async function(e){
   if (week && !poll.ed.week.periods.length) return note($('#pMsg'), txt('err', 'Bitte zuerst die Lektionen eintragen: Beginn und Dauer wählen, dann «+ Lektion», oder den üblichen Schultag einsetzen.'));
   if (week && !slots.length) return note($('#pMsg'), txt('err', 'Alle Lektionen sind gesperrt. Bitte mindestens eine Lektion freigeben.'));
   if (!slots.length) return note($('#pMsg'), txt('err', 'Bitte zuerst Termine hinzufügen: Datum, Beginn und Dauer wählen, dann «+ Hinzufügen».'));
+  var min = +$('#pMin').value || 0;
+  if (min > slots.length){ note($('#pMsg'), txt('err', week ? 'Es sind nur ' + plural(slots.length, 'Lektion', 'Lektionen') + ' frei. Bitte bei «Mindestens passende Lektionen» höchstens ' + slots.length + ' wählen.' : 'Die Umfrage hat nur ' + plural(slots.length, 'Termin', 'Termine') + '. Bitte bei «Mindestens passende Termine» höchstens ' + slots.length + ' wählen.')); $('#pMin').focus(); return; }
+  if (min && acct.nocol.layout) return note($('#pMsg'), txt('err', 'Für die Mindestanzahl braucht es eine Ergänzung in Supabase: Bitte das SQL aus supabase/smartslot.sql nochmals ganz ausführen und die Seite neu laden.'));
   if (!P && state && state.people.length && !confirm('In diesem SmartSlot sind schon Antworten aus einer Datei. Sie werden durch die Antworten der Umfrage ersetzt. Weiter?')) return;
   if (P){
     var keep = {}, lost = 0;
@@ -3516,7 +3549,7 @@ $('#pollForm').addEventListener('submit', async function(e){
     }
   }
   var body = { title: title, location: place, intro: $('#pIntro').value.slice(0, 2000), slots: slots, allow_maybe: $('#pMaybe').checked };
-  if (!acct.nocol.layout) body.layout = week ? weekLayout() : null;
+  if (!acct.nocol.layout) body.layout = week ? Object.assign(weekLayout(), min ? { min: min } : {}) : min ? { min: min } : null;
   var btn = $('#pSave'); btn.disabled = true;
   var r = P ? await pdb('polls').update(body).eq('id', P.id).select(pcols())
             : await pdb('polls').insert(Object.assign({ smartslot_id: sl.id }, body)).select(pcols());
@@ -3541,6 +3574,7 @@ function renderPollView(){
   var bits = ['<span class="pdot" aria-hidden="true"></span><b>' + (P.open ? 'Offen' : 'Geschlossen') + '</b>', plural(n, 'Antwort', 'Antworten')];
   if (pollWeek()) bits.push('Wochenplan');
   if (P.location) bits.push('Ort: ' + esc(P.location));
+  if (pollMin(P)) bits.push('mind. ' + plural(pollMin(P), pollWeek() ? 'passende Lektion' : 'passender Termin', pollWeek() ? 'passende Lektionen' : 'passende Termine'));
   if (lastR) bits.push('zuletzt: ' + esc(lastR.name) + ', ' + esc(when(lastR.updated_at)));
   if (poll.news.length) bits.push('<span class="pnew">' + (poll.news.length === 1 ? 'neu: ' + esc(poll.news[0]) : poll.news.length + ' neue Antworten') + '</span>');
   if (poll.err) bits.push('<span class="perr">Aktualisieren ging nicht: ' + esc(poll.err) + '</span>');
