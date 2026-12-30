@@ -418,7 +418,66 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .acct .mail{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22em}
 .loadcard{display:flex;align-items:center;gap:4px;color:var(--ink-2);max-width:460px;margin-left:auto;margin-right:auto}
 .authcard{max-width:460px;padding:26px;margin-left:auto;margin-right:auto}
-#listView{max-width:860px;margin-left:auto;margin-right:auto}
+#listView{max-width:960px;margin-left:auto;margin-right:auto}
+/* Terminfindung: Auswertung */
+.fday{margin:18px 0 6px;font-size:.95rem;font-weight:650}
+.fday:first-child{margin-top:0}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fopt{display:grid;grid-template-columns:7.5em 1fr auto;gap:4px 14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.fopt.best{border-color:var(--good-line);background:var(--good-bg)}
+.fopt.fixed{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ftime{font-weight:650;font-variant-numeric:tabular-nums}
+.fmid{min-width:0;display:flex;flex-direction:column;gap:5px}
+.fbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--surface-3)}
+.fbar i{display:block;height:100%}
+.fbar .y{background:#22a05a}
+.fbar .m{background:#e0a526}
+.fbar .n{background:#e06a6a}
+.fnum{font-size:.84rem;color:var(--ink-2)}
+.fnum b{color:var(--ink)}
+.fwho{font-size:.8rem;color:var(--ink-3);overflow-wrap:anywhere}
+.fact{display:flex;align-items:center;gap:8px;justify-self:end}
+.fbadge{padding:2px 9px;border-radius:99px;background:var(--good);color:var(--surface);font-size:.76rem;font-weight:700;white-space:nowrap}
+.ffixed{font-size:.84rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.fscroll{overflow-x:auto;margin-top:10px}
+.ftab{border-collapse:separate;border-spacing:0;font-size:.84rem;min-width:100%}
+.ftab th,.ftab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.ftab thead th{font-weight:600;color:var(--ink-2);font-size:.78rem}
+.ftab th.fn{position:sticky;left:0;background:var(--surface);text-align:left;font-weight:600;color:var(--ink);z-index:1}
+.ftab td.v2{color:var(--good);font-weight:700}
+.ftab td.v1{color:#b7791f;font-weight:700}
+.ftab td.v0{color:var(--warn)}
+.ftab tfoot td,.ftab tfoot th{font-weight:700;border-bottom:0}
+.ftab .fx{background:var(--accent-soft)}
+@media (max-width:640px){
+  .fopt{grid-template-columns:1fr auto}
+  .fopt .fmid{grid-column:1 / -1;grid-row:2}
+}
+/* Startseite: Werkzeuge */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tool{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;cursor:pointer;font:inherit;transition:border-color .15s, box-shadow .15s}
+.tool:hover{border-color:var(--accent-line);box-shadow:var(--shadow-sm)}
+.tool.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tool .ic,.nshead .ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
+.tool .ic svg.i,.nshead .ic svg.i{width:22px;height:22px}
+.tool .tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tool b{font-size:1rem;font-weight:650}
+.tool .td{font-size:.85rem;color:var(--ink-2);line-height:1.4}
+.tool .tf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:5px;font-size:.84rem}
+.tool .tnew{font-weight:650;color:var(--accent)}
+.tool .tcnt{color:var(--ink-3)}
+.tool.soon{cursor:default;background:var(--surface-2);border-style:dashed}
+.tool.soon:hover{border-color:var(--line);box-shadow:none}
+.tool.soon .ic{background:var(--surface-3);color:var(--ink-3)}
+.tool .tsoon{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--surface-3);color:var(--ink-3);font-weight:600;font-size:.78rem}
+.newslot{margin:14px 0 0;padding:14px;border:1px solid var(--accent-line);border-radius:14px;background:var(--accent-soft)}
+.nshead{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1rem}
+.nshead .ic{width:32px;height:32px;border-radius:9px;background:var(--surface)}
+.nsrow{display:flex;flex-wrap:wrap;gap:10px}
+.tfilter{flex-wrap:wrap;margin:0 0 14px}
+.tfilter button{min-height:32px;padding:.3em .8em;font-size:.86rem}
+.slottool{flex:none;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-size:.8rem;font-weight:650;white-space:nowrap}
+.slottool:empty{display:none}
 .tabs{display:flex;padding:3px;border-radius:12px;background:var(--surface-3);gap:2px;margin-bottom:20px}
 .tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:.5em .8em;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--ink-2);min-height:38px}
 .tabs button:hover{color:var(--ink)}
@@ -441,7 +500,6 @@ input[type=date],input[type=time]{font:inherit}
 .amsg p{margin:0}
 .amsg p + p{margin-top:.4em}
 .amsg .linkbtn{color:inherit;font-weight:600}
-.newslot{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .newslot input{flex:1 1 260px;min-width:0;min-height:44px;padding:.45em .8em;font-size:1rem}
 .newslot .btn{min-height:44px}
 .slist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -453,6 +511,7 @@ input[type=date],input[type=time]{font:inherit}
 .sname{font-weight:650;font-size:1rem;overflow-wrap:anywhere}
 .smeta{font-size:.84rem;color:var(--ink-3)}
 .smeta .warn{color:var(--warn)}
+.smeta .good{color:var(--good);font-weight:600}
 .sacts{display:flex;gap:6px;margin-left:auto}
 .btn.quiet{box-shadow:none;background:transparent;border-color:transparent;color:var(--ink-2)}
 .btn.quiet:hover{background:var(--surface-2);border-color:var(--line)}
@@ -654,17 +713,28 @@ input[type=date],input[type=time]{font:inherit}
   <p class="guest" id="guestRow"><button type="button" class="linkbtn" id="guestBtn">Ohne Konto ausprobieren</button> · dann wird nichts gespeichert</p>
 </section>
 
-<section class="card" id="listView" aria-labelledby="hList" hidden>
-  <div class="card-head"><div><h2 id="hList">Meine SmartSlots</h2>
-    <p class="sub">Ein SmartSlot gehört zu einer Terminumfrage. Alles darin wird automatisch gespeichert.</p></div></div>
-  <form class="newslot" id="newSlotForm"><label class="sr" for="newSlotName">Name des neuen SmartSlots</label><input type="text" id="newSlotName" maxlength="120" placeholder="Name, z. B. Elterngespräche 4b Herbst" autocomplete="off"><button class="btn primary" type="submit">+ SmartSlot erstellen</button></form>
-  <div class="amsg" id="listMsg" role="status" aria-live="polite" hidden></div>
-  <ul class="slist" id="slotList"></ul>
+<section class="home" id="listView" aria-labelledby="hList" hidden>
+  <div class="card">
+    <div class="card-head"><div><h2 id="hList">Was möchtest du planen?</h2>
+      <p class="sub">Wähle ein Werkzeug. Alles wird automatisch in deinem Konto gespeichert.</p></div></div>
+    <div class="amsg" id="listMsg" role="status" aria-live="polite" hidden></div>
+    <div class="tgrid" id="toolGrid"></div>
+    <form class="newslot" id="newSlotForm" hidden>
+      <div class="nshead"><span class="ic" id="newSlotIc" aria-hidden="true"></span><b id="newSlotTitle">Neu</b></div>
+      <div class="nsrow"><label class="sr" for="newSlotName">Name</label><input type="text" id="newSlotName" maxlength="120" autocomplete="off"><button class="btn primary" type="submit">Erstellen</button><button class="btn" type="button" id="newSlotCancel">Abbrechen</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h2 id="hMine">Meine SmartSlots</h2></div></div>
+    <div class="seg tfilter" id="toolFilter" role="group" aria-label="Nach Werkzeug filtern" hidden></div>
+    <ul class="slist" id="slotList"></ul>
+  </div>
 </section>
 
 <div id="work">
 <div class="slotbar" id="slotBar" hidden>
-  <button class="btn small" type="button" id="backBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Meine SmartSlots</span></button>
+  <button class="btn small" type="button" id="backBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Übersicht</span></button>
+  <span class="slottool" id="slotTool"></span>
   <label class="sr" for="slotName">Name des SmartSlots</label>
   <input type="text" id="slotName" class="slotname" maxlength="120" autocomplete="off">
   <span class="saved" id="saveState" role="status" aria-live="polite"></span>
@@ -758,12 +828,21 @@ input[type=date],input[type=time]{font:inherit}
         <button type="button" class="btn small primary" id="pvCopy"><span>Link kopieren</span></button>
         <a class="btn small" id="pvMail" href="#">Per E-Mail</a>
         <a class="btn small" id="pvOpen" href="#" target="_blank" rel="noopener">Ansehen</a></div>
-      <p class="hint">Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.</p>
+      <p class="hint" id="pvHint">Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.</p>
       <p class="hint" id="pvStaffHint">Sind Fachpersonen (SHP, Logopädie, DaZ …) bei einzelnen Gesprächen dabei? Schick ihnen denselben Link. Hat eine geantwortet, wählst du sie unter <button type="button" class="linkbtn" id="pvStaffBtn">Fachpersonen am Gespräch</button> aus.</p>
       <div class="pbtns"><button type="button" class="btn small" id="pvEdit">Umfrage bearbeiten</button><button type="button" class="btn small" id="pvToggle">Umfrage schliessen</button><button type="button" class="btn small quiet" id="pvRefresh">Aktualisieren</button></div>
       <details class="hardbox pcomments" id="pvComments" hidden><summary>Bemerkungen der Eltern <span class="hcount" id="pvCcount"></span></summary><ul id="pvClist"></ul></details>
     </div>
   </div>
+</section>
+
+<section class="card" id="stepFind" aria-labelledby="hFind" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">2</span><div><h2 id="hFind">Auswertung</h2>
+    <p class="sub" id="findSub"></p></div></div>
+  <div class="amsg" id="findFinal" hidden></div>
+  <div class="amsg" id="findMsg" role="status" aria-live="polite" hidden></div>
+  <div id="findList"></div>
+  <details class="hardbox" id="findAll" hidden><summary>Alle Antworten im Detail</summary><div class="fscroll"><table class="ftab" id="findTab"></table></div></details>
 </section>
 
 <section class="card" id="stepPlan" aria-labelledby="hPlan" hidden>
@@ -1160,7 +1239,7 @@ function useLocal(fn, source){
     var data = fn();
     setData(data, { source: source });
     setStatus('ok', '<p>✓ Übernommen: ' + plural(data.people.length, 'Familie', 'Familien') + ', ' + plural(data.slots.length, 'Termin', 'Termine') + '.</p>');
-    $('#stepPlan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $(isFind() ? '#stepFind' : '#stepPlan').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e){ setStatus('err', '<p>' + esc(e.message || String(e)) + '</p><p>Erwartet wird je Familie eine Zeile: die Termine als Spalten mit Ja / Nein / Wenn nötig, oder zusammen in einem Feld, getrennt mit Strichpunkt.</p>'); }
 }
 /* für die Tests: Beispiel und Tabellen ohne Datei laden */
@@ -1181,6 +1260,7 @@ function setData(d, info){
     cap: old ? old.cap : 1, useMaybe: old ? old.useMaybe : true, showFree: old ? old.showFree : false, mode: old && old.mode || 'kompakt', nextId: 1, slots: [], people: [], pins: {} };
   if (old && old.msg) s.msg = old.msg;
   if (old && old.planView) s.planView = old.planView;
+  if (old && old.final) s.final = old.final;
   d.slots.forEach(function(x){ s.slots.push({ id: s.nextId++, day: x.day || '', time: x.time || '', on: true }); });
   if (d.kind) s.kind = d.kind;
   d.people.forEach(function(x){ var p = { id: s.nextId++, name: x.name, from: x.name, orig: x.key || x.name, on: true, ans: x.ans.slice() }; if (x.resp) p.resp = x.resp; if (x.part) p.part = x.part; if (x.kid) p.kid = x.kid; s.people.push(p); });
@@ -1645,10 +1725,12 @@ function dayMeta(d){
   return '<b>' + esc(daySpan(d)) + '</b> · ' + plural(d.talks, 'Gespräch', 'Gespräche') + ' · ' + (d.gaps ? plural(d.gaps, 'Lücke', 'Lücken') : 'ohne Lücke');
 }
 function renderAll(){
-  var on = !!state;
-  $('#stepPlan').hidden = !on; $('#stepGrid').hidden = !on; $('#resetBtn').hidden = !on;
+  var on = !!state, find = isFind();
+  $('#stepPlan').hidden = !on || find; $('#stepGrid').hidden = !on || find; $('#resetBtn').hidden = !on || find;
+  $('#stepFind').hidden = !on || !find;
   renderSource();
   if (!on) return;
+  if (find){ last = null; renderFind(); return; }
   last = solve(state);
   $('#useMaybe').checked = !!state.useMaybe;
   $('#showFree').checked = !!state.showFree;
@@ -1661,6 +1743,106 @@ function renderAll(){
   $('#newPerson').placeholder = isWk() ? 'Lektion hinzufügen (z. B. Klasse ohne Antwort)' : 'Familie hinzufügen (z. B. Antwort per Telefon)';
   $('#addPerson button').textContent = '+ ' + W1();
 }
+/* ---------- Terminfindung (ein gemeinsames Datum) ---------- */
+function optDay(x){ var iso = /^\d{4}-\d{2}-\d{2}$/.test(x.dayKey || '') ? x.dayKey : ''; return iso ? dayText(iso) : clean(x.day) || 'Termine'; }
+function optShort(x){ var iso = /^\d{4}-\d{2}-\d{2}$/.test(x.dayKey || '') ? x.dayKey : ''; return (iso ? dateShort(iso) : clean(x.day)) + (x.time ? (iso || x.day ? ', ' : '') + x.time : ''); }
+function optLong(x){ return optDay(x) + (x.time ? ', ' + x.time : ''); }
+function findStats(s){
+  var cs = s.slots.map(function(){ return { y: 0, m: 0, n: 0, yes: [], maybe: [], no: [] }; });
+  s.people.forEach(function(p){
+    var nm = nameParts(p.name).full;
+    p.ans.forEach(function(v, j){ var c = cs[j]; if (!c) return; if (v === Y){ c.y++; c.yes.push(nm); } else if (v === M){ c.m++; c.maybe.push(nm); } else { c.n++; c.no.push(nm); } });
+  });
+  /* am besten: am meisten Ja oder Wenn nötig, bei Gleichstand mehr Ja, sonst der frühere */
+  var best = -1;
+  cs.forEach(function(c, j){
+    if (!(c.y + c.m)) return;
+    var b = cs[best];
+    if (best < 0 || c.y + c.m > b.y + b.m || (c.y + c.m === b.y + b.m && c.y > b.y)) best = j;
+  });
+  return { cs: cs, best: best, fin: findFinal(s) };
+}
+/* festgelegter Termin: bei einer Umfrage in polls.layout.final (sehen auch die Teilnehmenden), sonst im SmartSlot */
+function findFinal(s){
+  if (poll.row && !acct.nocol.layout){
+    var id = poll.row.layout && poll.row.layout.final, k = id ? (poll.row.slots || []).map(function(x){ return x.id; }).indexOf(id) : -1;
+    return k >= 0 && k < s.slots.length ? k : -1;
+  }
+  return s.final ? s.slots.map(okey).indexOf(s.final) : -1;
+}
+function findOrder(s){
+  var order = s.slots.map(function(x, j){ return j; });
+  return order.sort(function(a, b){ var ka = s.slots[a].dayKey || '', kb = s.slots[b].dayKey || ''; return ka < kb ? -1 : ka > kb ? 1 : (timeFrom(s.slots[a].time) || '') < (timeFrom(s.slots[b].time) || '') ? -1 : a - b; });
+}
+function renderFind(){
+  var s = state, st = findStats(s), cs = st.cs, n = s.people.length, maybe = s.people.some(function(p){ return p.ans.indexOf(M) >= 0; }) || (poll.row ? poll.row.allow_maybe : true);
+  $('#findSub').textContent = n ? plural(n, 'Antwort', 'Antworten') + '. Die Balken zeigen, wer kann: grün Ja' + (maybe ? ', gelb wenn nötig' : '') + ', rot nein.' : 'Noch keine Antworten. Sobald jemand antwortet, siehst du hier, welcher Termin am besten passt.';
+  function counts(c){ return '<b>' + c.y + '</b> Ja' + (maybe ? ' · <b>' + c.m + '</b> wenn nötig' : '') + ' · <b>' + c.n + '</b> nein'; }
+  if (st.fin >= 0){
+    var fc = cs[st.fin], dated = !!realDate(s.slots[st.fin]);
+    note($('#findFinal'), { kind: 'ok', html: '<p><b>Festgelegt: ' + esc(optLong(s.slots[st.fin])) + '</b></p><p>' + counts(fc) + (fc.n ? ' · nicht dabei: ' + esc(fc.no.join(', ')) : '') + '</p>' +
+      '<p><button type="button" class="btn small" data-act="fics"' + (dated ? '' : ' disabled title="Der Termin hat kein Datum."') + '>Kalender (.ics)</button> <button type="button" class="linkbtn" data-act="funfix">Festlegung aufheben</button></p>' });
+  } else note($('#findFinal'), null);
+  var h = '', day = null;
+  findOrder(s).forEach(function(j){
+    var x = s.slots[j], c = cs[j], d = optDay(x), tot = Math.max(1, c.y + c.m + c.n);
+    if (d !== day){ h += (day === null ? '' : '</ol>') + '<h3 class="fday">' + esc(d) + '</h3><ol class="flist">'; day = d; }
+    var who = (c.maybe.length ? 'Wenn nötig: ' + c.maybe.join(', ') : '') + (c.maybe.length && c.no.length ? ' · ' : '') + (c.no.length ? 'Nein: ' + c.no.join(', ') : '');
+    h += '<li class="fopt' + (j === st.best ? ' best' : '') + (j === st.fin ? ' fixed' : '') + '"><span class="ftime">' + esc(x.time || '–') + '</span>' +
+      '<span class="fmid"><span class="fbar" role="img" aria-label="' + c.y + ' Ja, ' + c.m + ' wenn nötig, ' + c.n + ' nein"><i class="y" style="width:' + (100 * c.y / tot) + '%"></i><i class="m" style="width:' + (100 * c.m / tot) + '%"></i><i class="n" style="width:' + (100 * c.n / tot) + '%"></i></span>' +
+      '<span class="fnum">' + counts(c) + '</span>' + (who ? '<span class="fwho">' + esc(who) + '</span>' : '') + '</span>' +
+      '<span class="fact">' + (j === st.best ? '<span class="fbadge">am besten</span>' : '') + (j === st.fin ? '<span class="ffixed">✓ festgelegt</span>' : '<button type="button" class="btn small" data-act="ffix" data-j="' + j + '">Festlegen</button>') + '</span></li>';
+  });
+  $('#findList').innerHTML = h + (day === null ? '' : '</ol>');
+  /* alle Antworten: Personen untereinander, Termine nebeneinander */
+  $('#findAll').hidden = !n;
+  if (n){
+    var ord = findOrder(s), groups = [];
+    ord.forEach(function(j){ var d = optDay(s.slots[j]); if (!groups.length || groups[groups.length - 1].d !== d) groups.push({ d: d, n: 0 }); groups[groups.length - 1].n++; });
+    var sym = { 2: '✓', 1: '~', 0: '✕' };
+    $('#findTab').innerHTML = '<thead><tr><th class="fn" rowspan="2">Name</th>' + groups.map(function(g){ return '<th colspan="' + g.n + '">' + esc(g.d) + '</th>'; }).join('') + '</tr><tr>' +
+      ord.map(function(j){ return '<th' + (j === st.fin ? ' class="fx"' : '') + '>' + esc(s.slots[j].time || '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      s.people.map(function(p){ return '<tr><th class="fn" scope="row">' + esc(nameParts(p.name).full) + '</th>' + ord.map(function(j){ var v = p.ans[j]; return '<td class="v' + v + (j === st.fin ? ' fx' : '') + '">' + sym[v] + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody><tfoot><tr><th class="fn" scope="row">Ja' + (maybe ? ' + wenn nötig' : '') + '</th>' + ord.map(function(j){ return '<td' + (j === st.fin ? ' class="fx"' : '') + '>' + (cs[j].y + cs[j].m) + '</td>'; }).join('') + '</tr></tfoot>';
+  }
+}
+function findIcs(j){
+  var s = state, x = s.slots[j], iso = realDate(x), o = slotSpans(s)[j], title = acct.slot ? acct.slot.name : clean(s.title) || 'Termin';
+  var place = poll.row && poll.row.location || '', stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SmartSlots//smartslots.ch//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:smartslots-' + (acct.slot ? acct.slot.id : icsHash(title)) + '-termin@smartslots.ch', 'DTSTAMP:' + stamp, 'SEQUENCE:' + Math.floor(Date.now() / 6e4)];
+  if (o.a >= 0) L.push('DTSTART:' + icsTime(iso, o.a), 'DTEND:' + (o.b >= 1440 ? icsTime(shiftDay(iso, 1), 0) : icsTime(iso, o.b)));
+  else L.push('DTSTART;VALUE=DATE:' + iso.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + shiftDay(iso, 1).replace(/-/g, ''));
+  L.push('SUMMARY:' + icsEsc(title));
+  if (place) L.push('LOCATION:' + icsEsc(place));
+  L.push('DESCRIPTION:' + icsEsc('Gefunden mit SmartSlots'), 'TRANSP:OPAQUE', 'END:VEVENT', 'END:VCALENDAR');
+  return L.map(icsFold).join('\r\n') + '\r\n';
+}
+$('#stepFind').addEventListener('click', async function(e){
+  var b = e.target.closest('button[data-act]');
+  if (!b || !state) return;
+  var act = b.dataset.act;
+  if (act === 'fics'){
+    var fj = findFinal(state);
+    if (fj >= 0 && realDate(state.slots[fj])){ downloadText(fileBase() + '.ics', findIcs(fj), 'text/calendar;charset=utf-8'); note($('#findMsg'), txt('ok', 'Der Termin ist in «' + fileBase() + '.ics». Die Datei öffnen, dann trägt ihn der Kalender ein.')); }
+    return;
+  }
+  if (act !== 'ffix' && act !== 'funfix') return;
+  var j = act === 'ffix' ? +b.dataset.j : -1;
+  if (poll.row && !acct.nocol.layout){
+    var P = poll.row, lay = Object.assign({ kind: 'find' }, P.layout || {});
+    if (j >= 0) lay.final = P.slots[j].id; else delete lay.final;
+    b.disabled = true;
+    var r = await pdb('polls').update({ layout: lay }).eq('id', P.id).select(pcols());
+    b.disabled = false;
+    if (r.error || !r.data || !r.data.length) return note($('#findMsg'), txt('err', 'Das ging nicht. ' + (r.error ? dbText(r.error) : '')));
+    if (poll.row !== P) return;
+    poll.row = r.data[0];
+  } else state.final = j >= 0 ? okey(state.slots[j]) : null;
+  save(); renderFind(); renderPollView();
+  note($('#findMsg'), j >= 0 ? txt('ok', '✓ Festgelegt: ' + optLong(state.slots[j]) + '.' + (poll.row ? ' Wer den Link öffnet, sieht jetzt diesen Termin.' : '')) : txt('', 'Die Festlegung ist aufgehoben.'));
+});
+
 /* Wochenplan: es geht um Lektionen statt Familien */
 function isWk(){ return !!(state && state.kind === 'week'); }
 function W1(){ return isWk() ? 'Lektion' : 'Familie'; }
@@ -2279,10 +2461,38 @@ function demoData(){
    Jeder SmartSlot ist eine Zeile der Tabelle «smartslots». Kurz nach jeder Änderung wird der ganze Zustand gespeichert.
    Die Datenbank zählt «version» bei jeder Änderung hoch. Hat inzwischen ein anderes Fenster gespeichert, wird nichts
    überschrieben, sondern nachgefragt. */
-var acct = { on: false, client: null, user: null, guest: false, carry: null, recovery: false, view: '', mode: 'in',
+var acct = { on: false, client: null, user: null, guest: false, carry: null, recovery: false, view: '', mode: 'in', newTool: null, filter: '',
   slot: null, dirty: false, saving: null, timer: 0, retry: 0, problem: '', errText: '', list: null, notice: null, nav: 0, busy: false, mail: '', out: false, toast: '', manual: false, polls: {}, draft0: null, nocol: {} };
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var SAVE_DELAY = 700;
+/* Werkzeuge auf der Startseite. Jeder SmartSlot gehört zu einem (data.tool); ältere werden erraten. */
+function svgI(d){ return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
+var TOOLS = [
+  { k: 'find', name: 'Terminfindung', neu: 'Neue Terminfindung', ph: 'Name, z. B. Sitzung Schulentwicklung',
+    desc: 'Ein gemeinsames Datum finden, z. B. für eine Sitzung oder einen Elternabend. Alle geben an, wann sie können.',
+    icon: svgI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>') },
+  { k: 'dist', name: 'Terminverteilung', neu: 'Neue Terminverteilung', ph: 'Name, z. B. Elterngespräche 4b Herbst',
+    desc: 'Jeder Familie einen eigenen Termin geben, z. B. für Elterngespräche: an möglichst wenigen Tagen, ohne Leerzeiten.',
+    icon: svgI('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17h3"/>') },
+  { k: 'therapy', name: 'Therapie-Stundenplan', neu: 'Neuer Therapie-Stundenplan', ph: 'Name, z. B. Logopädie 2027/28',
+    desc: 'DaZ, Logopädie, PMT …: Du gibst deine Lektionen an, die Lehrpersonen, was für ihre Klasse passt. SmartSlots teilt zu.',
+    icon: svgI('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5 1.3 0 2.5.4 3.4 1.2"/><circle cx="17.5" cy="16" r="3.6"/><path d="M17.5 14.2v1.9l1.2.8"/>') },
+  { k: 'subject', name: 'Fachlehrpersonen-Stundenplan', soon: true,
+    desc: 'z. B. TTG: alle Klassen auf die Fachlehrpersonen und Tage verteilen, passend zu den Pensen und Zimmern.',
+    icon: svgI('<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M14.5 14.4c.6-.3 1.3-.4 2-.4 2.4 0 4.2 1.5 4.6 4"/>') },
+  { k: 'room', name: 'Raum- und Hallenplan', soon: true,
+    desc: 'Turnhalle, Bibliothek, Singsaal …: die Belegung nach den Wünschen der Lehrpersonen planen.',
+    icon: svgI('<path d="M4 20V7l8-3.5L20 7v13M2.5 20h19M9.5 20v-5h5v5M8 10.5h2M14 10.5h2"/>') }
+];
+function toolDef(k){ return TOOLS.filter(function(t){ return t.k === k; })[0] || null; }
+function guessTool(d){
+  d = d || {};
+  if (toolDef(d.tool)) return d.tool;
+  var m = d.meta || {}, st = d.state || {}, dr = d.draft || {};
+  return m.kind === 'week' || st.kind === 'week' || dr.kind === 'week' ? 'therapy' : 'dist';
+}
+function slotTool(){ return acct.slot && acct.slot.tool || ''; }
+function isFind(){ return slotTool() === 'find'; }
 var ICON_SLOT = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg>';
 
 function here(){ return location.origin + location.pathname; }
@@ -2555,11 +2765,15 @@ function when(ts){
   return diff === 0 ? 'heute, ' + t : diff === 1 ? 'gestern, ' + t : fmt(d, { day: 'numeric', month: 'numeric', year: 'numeric' });
 }
 function slotMeta(x){
-  var m = x.meta || {}, parts = [], fam = +m.families || 0, miss = +m.missing || 0, pl = acct.polls[x.id];
+  var m = x.meta || {}, parts = [], fam = +m.families || 0, miss = +m.missing || 0, pl = acct.polls[x.id], tool = guessTool(x);
+  parts.push(esc(toolDef(tool).name));
   if (pl) parts.push('<span class="pbadge' + (pl.open ? '' : ' closed') + '">Umfrage ' + (pl.open ? 'offen' : 'geschlossen') + ' · ' + plural(pl.n, 'Antwort', 'Antworten') + '</span>');
   var wk = m.kind === 'week';
-  if (wk) parts.push('Wochenplan');
-  if (fam) parts.push(plural(fam, wk ? 'Lektion' : 'Familie', wk ? 'Lektionen' : 'Familien'), miss ? '<span class="warn">' + miss + (wk ? ' ohne Platz' : ' ohne Termin') + '</span>' : wk ? 'alle eingeplant' : 'alle mit Termin');
+  if (tool === 'find'){
+    if (m.final) parts.push('<b class="good">Festgelegt: ' + esc(m.final) + '</b>');
+    else if (m.best) parts.push('am besten: ' + esc(m.best));
+    else if (!pl) parts.push(m.draft ? '<span class="pbadge closed">Umfrage im Entwurf</span>' : 'noch keine Umfrage');
+  } else if (fam) parts.push(plural(fam, wk ? 'Lektion' : 'Familie', wk ? 'Lektionen' : 'Familien'), miss ? '<span class="warn">' + miss + (wk ? ' ohne Platz' : ' ohne Termin') + '</span>' : wk ? 'alle eingeplant' : 'alle mit Termin');
   else if (!pl && m.draft) parts.push('<span class="pbadge closed">Umfrage im Entwurf</span>');
   else if (!pl) parts.push('noch keine Antworten');
   var w = when(x.updated_at);
@@ -2568,17 +2782,18 @@ function slotMeta(x){
 }
 function listNote(n){
   var c = acct.carry, h = n ? n.html : '';
-  if (c) h += '<p>Die Antworten von vorhin' + (c.source ? ' (' + esc(c.source) + ')' : '') + ' sind noch da. Gib oben einen Namen ein und erstelle den SmartSlot: Dann werden sie darin gespeichert. <button type="button" class="linkbtn" data-act="dropcarry">Verwerfen</button></p>';
+  if (c) h += '<p>Die Antworten von vorhin' + (c.source ? ' (' + esc(c.source) + ')' : '') + ' sind noch da. Erstelle oben eine Terminverteilung: Dann werden sie darin gespeichert. <button type="button" class="linkbtn" data-act="dropcarry">Verwerfen</button></p>';
   note($('#listMsg'), h ? { kind: n ? n.kind : '', html: h } : null);
 }
 async function showList(n){
   var nav = ++acct.nav;
   showView('list');
+  newSlotUI(acct.carry ? 'dist' : acct.newTool);
   listNote(n || acct.notice);
   acct.notice = null;
   if (!acct.list) $('#slotList').innerHTML = '<li class="loadcard"><span class="spin" aria-hidden="true"></span>Wird geladen …</li>';
   else renderList();
-  var r = await db().select('id,name,updated_at,meta:data->meta').eq('user_id', acct.user.id).order('updated_at', { ascending: false });
+  var r = await db().select('id,name,updated_at,meta:data->meta,tool:data->tool').eq('user_id', acct.user.id).order('updated_at', { ascending: false });
   if (nav !== acct.nav) return;
   if (r.error){
     if (!acct.list) $('#slotList').innerHTML = '';
@@ -2600,10 +2815,56 @@ async function showList(n){
   Object.keys(by).forEach(function(k){ acct.polls[by[k].slot] = by[k]; });
   renderList();
 }
+function renderTools(){
+  var cnt = {};
+  (acct.list || []).forEach(function(x){ var k = guessTool(x); cnt[k] = (cnt[k] || 0) + 1; });
+  $('#toolGrid').innerHTML = TOOLS.map(function(t){
+    return '<button type="button" class="tool' + (t.soon ? ' soon' : '') + (acct.newTool === t.k ? ' on' : '') + '" data-tool="' + t.k + '"' + (t.soon ? ' aria-disabled="true"' : ' aria-expanded="' + (acct.newTool === t.k) + '" aria-controls="newSlotForm"') + '>' +
+      '<span class="ic">' + t.icon + '</span><span class="tt"><b>' + esc(t.name) + '</b><span class="td">' + esc(t.desc) + '</span><span class="tf">' +
+      (t.soon ? '<span class="tsoon">in Vorbereitung</span>' : '<span class="tnew">+ Neu</span>' + (cnt[t.k] ? '<span class="tcnt">' + plural(cnt[t.k], 'SmartSlot', 'SmartSlots') + '</span>' : '')) + '</span></span></button>';
+  }).join('');
+  /* Filter: nur, wenn es SmartSlots aus mehr als einem Werkzeug gibt */
+  var kinds = TOOLS.filter(function(t){ return cnt[t.k]; });
+  if (acct.filter && !cnt[acct.filter]) acct.filter = '';
+  $('#toolFilter').hidden = kinds.length < 2;
+  $('#toolFilter').innerHTML = '<button type="button" data-f="" aria-pressed="' + !acct.filter + '">Alle <span class="hcount">' + (acct.list || []).length + '</span></button>' +
+    kinds.map(function(t){ return '<button type="button" data-f="' + t.k + '" aria-pressed="' + (acct.filter === t.k) + '">' + esc(t.name) + ' <span class="hcount">' + cnt[t.k] + '</span></button>'; }).join('');
+}
+function newSlotUI(k){
+  var t = toolDef(k), f = $('#newSlotForm');
+  acct.newTool = t && !t.soon ? k : null;
+  f.hidden = !acct.newTool;
+  if (acct.newTool){
+    $('#newSlotTitle').textContent = t.neu;
+    $('#newSlotIc').innerHTML = t.icon;
+    $('#newSlotName').placeholder = t.ph;
+    f.dataset.tool = k;
+  }
+  renderTools();
+}
+$('#toolGrid').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-tool]');
+  if (!b) return;
+  var t = toolDef(b.dataset.tool);
+  if (t.soon) return note($('#listMsg'), txt('', '«' + t.name + '» ist in Vorbereitung und kommt bald.'));
+  note($('#listMsg'), null);
+  newSlotUI(acct.newTool === t.k ? null : t.k);
+  if (acct.newTool) $('#newSlotName').focus();
+});
+$('#newSlotCancel').addEventListener('click', function(){ $('#newSlotName').value = ''; newSlotUI(null); });
+$('#newSlotForm').addEventListener('keydown', function(e){ if (e.key === 'Escape'){ $('#newSlotName').value = ''; newSlotUI(null); } });
+$('#toolFilter').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-f]');
+  if (!b) return;
+  acct.filter = b.dataset.f;
+  renderList();
+});
 function renderList(){
-  var L = acct.list || [];
-  $('#slotList').innerHTML = !L.length ? '<li class="sempty">Noch keine SmartSlots. Gib oben einen Namen ein und erstelle deinen ersten.</li>' : L.map(function(x){
-    return '<li class="sitem" data-id="' + esc(x.id) + '"><button type="button" class="sopen" data-act="open"><span class="ic">' + ICON_SLOT + '</span><span class="tx"><span class="sname">' + esc(x.name) + '</span><span class="smeta">' + slotMeta(x) + '</span></span></button>' +
+  renderTools();
+  var all = acct.list || [], L = acct.filter ? all.filter(function(x){ return guessTool(x) === acct.filter; }) : all;
+  $('#slotList').innerHTML = !all.length ? '<li class="sempty">Noch keine SmartSlots. Wähle oben ein Werkzeug und erstelle deinen ersten.</li>' : L.map(function(x){
+    var t = toolDef(guessTool(x));
+    return '<li class="sitem" data-id="' + esc(x.id) + '"><button type="button" class="sopen" data-act="open"><span class="ic">' + t.icon + '</span><span class="tx"><span class="sname">' + esc(x.name) + '</span><span class="smeta">' + slotMeta(x) + '</span></span></button>' +
       '<span class="sacts"><button type="button" class="btn small quiet" data-act="rename">Umbenennen</button><button type="button" class="btn small quiet danger" data-act="delete">Löschen</button></span></li>';
   }).join('');
 }
@@ -2611,12 +2872,14 @@ function listItem(id){ return (acct.list || []).filter(function(x){ return x.id 
 $('#newSlotForm').addEventListener('submit', async function(e){
   e.preventDefault();
   var inp = $('#newSlotName'), name = clean(inp.value).slice(0, 120), btn = this.querySelector('button');
-  if (!name){ note($('#listMsg'), txt('err', 'Gib dem SmartSlot zuerst einen Namen.')); inp.focus(); return; }
+  if (!name){ note($('#listMsg'), txt('err', 'Gib zuerst einen Namen ein.')); inp.focus(); return; }
+  var tool = acct.newTool || 'dist';
   btn.disabled = true;
-  var r = await db().insert({ name: name, data: acct.carry ? pack(acct.carry) : {} }).select('id');
+  var r = await db().insert({ name: name, data: Object.assign(acct.carry && tool === 'dist' ? pack(acct.carry) : {}, { tool: tool }) }).select('id');
   btn.disabled = false;
   if (r.error || !r.data || !r.data.length) return note($('#listMsg'), txt('err', 'Der SmartSlot konnte nicht erstellt werden. ' + (r.error ? dbText(r.error) : '')));
-  inp.value = ''; acct.carry = null;
+  inp.value = ''; if (tool === 'dist') acct.carry = null;
+  newSlotUI(null);
   history.pushState({ s: r.data[0].id, fromList: true }, '', '#s=' + r.data[0].id);
   openSlot(r.data[0].id);
 });
@@ -2703,7 +2966,8 @@ async function openSlot(id){
   }
   var row = r.data[0], saved = row.data && row.data.state;
   acct.draft0 = row.data && row.data.draft || null;
-  acct.slot = { id: row.id, name: row.name, version: row.version };
+  acct.slot = { id: row.id, name: row.name, version: row.version, tool: guessTool(row.data) };
+  $('#slotTool').textContent = toolDef(acct.slot.tool).name;
   acct.dirty = false; acct.problem = '';
   state = restore(saved); last = null;
   setStatus('', ''); hardMsg(''); $('#hardBox').open = false;
@@ -2731,13 +2995,16 @@ async function leaveSlot(){
 }
 function isStuck(){ return acct.problem === 'conflict' || acct.problem === 'gone' || (acct.problem === 'error' && !acct.saving); }
 function pack(st){
-  var r = st ? solve(st) : null, dr = edDraft();
-  var meta = st ? { families: r.nOn, missing: r.missing.length, days: r.nDays, file: st.source || '', poll: poll.row ? { open: poll.row.open, n: poll.resp.length } : null } : null;
+  var find = isFind(), r = st && !find ? solve(st) : null, dr = edDraft(), meta = null;
+  if (st && find){ var fs = findStats(st); meta = { answers: st.people.length, best: fs.best >= 0 ? optShort(st.slots[fs.best]) : '', final: fs.fin >= 0 ? optShort(st.slots[fs.fin]) : '', file: st.source || '', poll: poll.row ? { open: poll.row.open, n: poll.resp.length } : null }; }
+  else if (st) meta = { families: r.nOn, missing: r.missing.length, days: r.nDays, file: st.source || '', poll: poll.row ? { open: poll.row.open, n: poll.resp.length } : null };
   if (dr) meta = Object.assign(meta || {}, { draft: true });
   if (st && st.kind) meta.kind = st.kind;
   var sp = st ? st.people.filter(function(p){ return p.staff; }) : [];
   if (sp.length) meta.staff = sp.map(function(p){ return { n: p.name, r: p.role || '' }; });
-  return { v: 1, meta: meta, state: st, draft: dr };
+  var out = { v: 1, meta: meta, state: st, draft: dr };
+  if (slotTool()) out.tool = slotTool();
+  return out;
 }
 function save(){
   if (!acct.slot || acct.problem === 'conflict' || acct.problem === 'gone') return;
@@ -2950,7 +3217,8 @@ function renderSource(){
   $('#srcPoll').hidden = src !== 'poll' || poll.loading;
   $('#hLoad').textContent = src === 'poll' ? 'Terminumfrage' : 'Antworten einlesen';
   $('#loadSub').textContent = src === 'poll'
-    ? (poll.row ? 'Jede neue Antwort erscheint automatisch, und die Verteilung passt sich an.' : 'Termine vorschlagen und den Link an die Eltern schicken. Die Antworten kommen direkt hierher.')
+    ? (isFind() ? (poll.row ? 'Jede neue Antwort erscheint automatisch in der Auswertung.' : 'Mögliche Termine vorschlagen und den Link an alle schicken. Die Antworten kommen direkt hierher.')
+      : poll.row ? 'Jede neue Antwort erscheint automatisch, und die Verteilung passt sich an.' : 'Termine vorschlagen und den Link an die Eltern schicken. Die Antworten kommen direkt hierher.')
     : state ? 'Neue Antworten derselben Umfrage? Die aktuelle Datei einfach nochmals einlesen: Was du angepasst hast, bleibt erhalten.' : 'Die Antworten der Umfrage als CSV- oder Excel-Datei herunterladen und hier hineinziehen.';
   $('#pollGuest').hidden = src !== 'poll' || !!acct.slot;
   var editing = src === 'poll' && acct.slot && !poll.loading && (!poll.row || poll.editing);
@@ -2983,7 +3251,7 @@ function edStart(){
     if (prev && prev.date === lastS.date){ var g = hm(lastS.from) - hm(prev.to); if (g >= 0 && g <= 30 && g % 5 === 0) pause = g; }
   }
   var L = P && P.layout && P.layout.kind === 'week' ? P.layout : null;
-  edLoad({ kind: L ? 'week' : 'dates', week: L ? { days: L.days, periods: L.periods, off: L.off } : null,
+  edLoad({ kind: L ? 'week' : !P && slotTool() === 'therapy' ? 'week' : 'dates', week: L ? { days: L.days, periods: L.periods, off: L.off } : null,
     title: P ? P.title : acct.slot ? acct.slot.name : '', place: P ? P.location || '' : '', intro: P ? P.intro : '', maybe: P ? P.allow_maybe : true, min: pollMin(P), days: days, pause: pause,
     entry: { date: lastS ? lastS.date : '', from: lastS ? hhmm(hm(lastS.to) + pause) : '16:00', len: len } });
 }
@@ -3443,13 +3711,13 @@ $('#pMaybe').addEventListener('change', minHint);
 function renderKind(){
   var week = poll.ed && poll.ed.kind === 'week';
   [].forEach.call(document.querySelectorAll('#pKind button'), function(b){ b.setAttribute('aria-pressed', String((b.dataset.k === 'week') === week)); });
-  $('#pKindRow').hidden = !!poll.row;   // eine bestehende Umfrage behält ihre Art
+  $('#pKindRow').hidden = !!poll.row || !!slotTool();   // eine bestehende Umfrage behält ihre Art; mit Konto bestimmt das Werkzeug die Art
   $('#pKindHint').textContent = week ? 'Wiederkehrende Lektionen in der Woche, z. B. für Logopädie oder andere Förderlektionen. Die Teilnehmenden geben an, welche Lektionen passen und wie viele es braucht.' : 'Termine an bestimmten Tagen, z. B. für Elterngespräche.';
   $('#pDates').hidden = week;
   $('#pWeek').hidden = !week;
   $('#pMaybeLab').textContent = week ? 'Teilnehmende dürfen «Wenn\'s sein muss» wählen' : 'Teilnehmende dürfen «Wenn nötig» wählen';
   minUI();
-  $('#pIntro').placeholder = week ? 'z. B. Bitte geben Sie an, welche Lektionen für die Logopädie Ihrer Klasse passen.' : 'z. B. Bitte geben Sie an, welche Zeiten für Sie passen. Ein Gespräch dauert 20 Minuten.';
+  $('#pIntro').placeholder = week ? 'z. B. Bitte geben Sie an, welche Lektionen für die Logopädie Ihrer Klasse passen.' : isFind() ? 'z. B. Bitte geben Sie an, wann Sie an der Sitzung teilnehmen können.' : 'z. B. Bitte geben Sie an, welche Zeiten für Sie passen. Ein Gespräch dauert 20 Minuten.';
 }
 function weekRender(){
   var w = poll.ed.week, ps = weekSorted();
@@ -3549,7 +3817,8 @@ $('#pollForm').addEventListener('submit', async function(e){
     }
   }
   var body = { title: title, location: place, intro: $('#pIntro').value.slice(0, 2000), slots: slots, allow_maybe: $('#pMaybe').checked };
-  if (!acct.nocol.layout) body.layout = week ? Object.assign(weekLayout(), min ? { min: min } : {}) : min ? { min: min } : null;
+  var fin = isFind() && P && P.layout && P.layout.final, finOk = fin && slots.some(function(x){ return x.id === fin; });
+  if (!acct.nocol.layout) body.layout = week ? Object.assign(weekLayout(), min ? { min: min } : {}) : isFind() ? Object.assign({ kind: 'find' }, min ? { min: min } : {}, finOk ? { final: fin } : {}) : min ? { min: min } : null;
   var btn = $('#pSave'); btn.disabled = true;
   var r = P ? await pdb('polls').update(body).eq('id', P.id).select(pcols())
             : await pdb('polls').insert(Object.assign({ smartslot_id: sl.id }, body)).select(pcols());
@@ -3593,7 +3862,8 @@ function renderPollView(){
   if (state) state.people.forEach(function(p){ if (p.staff && p.resp) fp[p.resp] = true; });
   $('#pvComments summary').firstChild.textContent = cm.some(function(r){ return fp[r.id]; }) ? 'Bemerkungen ' : 'Bemerkungen der Eltern ';
   $('#pvClist').innerHTML = cm.map(function(r){ return '<li><b>' + esc(r.name) + (fp[r.id] ? ' (Fachperson)' : '') + ':</b> ' + esc(r.comment) + '</li>'; }).join('');
-  $('#pvStaffHint').hidden = pollWeek();
+  $('#pvStaffHint').hidden = pollWeek() || isFind();
+  $('#pvHint').textContent = isFind() ? 'Diesen Link allen schicken, die mitmachen. Jede neue Antwort erscheint automatisch unten in der Auswertung.' : 'Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.';
 }
 $('#pvCopy').addEventListener('click', function(){ var b = this; copyText($('#pvLink').value).then(function(){ flash(b, '✓ Kopiert'); }, function(){ $('#pvLink').select(); flash(b, 'Bitte von Hand kopieren'); }); });
 $('#pvLink').addEventListener('focus', function(){ this.select(); });
@@ -3677,6 +3947,7 @@ async function pollLoad(sl){
     if (poll.row) note($('#pMsg'), txt('', 'Deine Änderungen von vorhin sind noch nicht gespeichert: «Änderungen speichern» übernimmt sie, «Abbrechen» verwirft sie.'));
   }
   renderSource();
+  if (isFind() && state) renderFind();   // festgelegter Termin steht in der Umfrage
   if (!poll.row) return;
   await refreshPoll(true);
   pollTick();

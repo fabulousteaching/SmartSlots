@@ -172,6 +172,7 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   <h1 id="title"></h1>
   <p class="place" id="place" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Ort:</b> <span id="placeTxt"></span></span></p>
   <p class="intro" id="intro" hidden></p>
+  <div class="msg ok" id="finalBox" hidden></div>
   <div class="msg" id="again" hidden>Sie haben schon geantwortet. Hier können Sie Ihre Antwort ändern.</div>
   <div class="whohead" id="whoHead"><b id="whoTitle">Angaben Erziehungsberechtigte</b><span id="whoHint">Bitte Ihren eigenen Namen eintragen, nicht den Namen des Kindes.</span></div>
   <div class="names" id="names" role="group" aria-labelledby="whoTitle" aria-describedby="whoHint">
@@ -247,6 +248,12 @@ function loadScript(url, sri){
 }
 
 var WD_NAMES = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], WD_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+/* Terminfindung: ein gemeinsamer Termin für alle; der festgelegte steht in layout.final */
+function isFind(){ return !!(poll && poll.layout && poll.layout.kind === 'find'); }
+function finalText(){
+  var id = isFind() && poll.layout.final, x = id ? poll.slots.filter(function(s){ return s.id === id; })[0] : null;
+  return x ? (x.day ? x.day + ', ' : '') + x.time + (poll.location ? ' (Ort: ' + poll.location + ')' : '') : '';
+}
 function isWeek(){ return !!(poll && poll.layout && poll.layout.kind === 'week' && Array.isArray(poll.layout.days) && Array.isArray(poll.layout.periods)); }
 var WSYM = { 2: '✓', 1: '~', 0: '✕' }, WCLS = { 2: 'y', 1: 'm', 0: 'n' }, WWORD = { 2: 'passt', 1: 'wenn\'s sein muss', 0: 'passt nicht' };
 function cellSet(b, v){
@@ -351,11 +358,13 @@ function render(){
   $('#place').hidden = !poll.location;
   $('#intro').textContent = poll.intro || '';
   $('#intro').hidden = !poll.intro;
-  var week = isWeek();
+  var week = isWeek(), find = isFind(), ft = finalText();
+  $('#finalBox').innerHTML = ft ? '<b>Der Termin steht fest:</b> ' + esc(ft) : '';
+  $('#finalBox').hidden = !ft;
   $('#nameLab').textContent = week ? 'Klasse und Lehrperson' : 'Nachname';
   $('#firstRow').hidden = week;
-  $('#whoHead').hidden = week;
-  ['role', 'aria-labelledby', 'aria-describedby'].forEach(function(a, k){ if (week) $('#names').removeAttribute(a); else $('#names').setAttribute(a, ['group', 'whoTitle', 'whoHint'][k]); });
+  $('#whoHead').hidden = week || find;
+  ['role', 'aria-labelledby', 'aria-describedby'].forEach(function(a, k){ if (week || find) $('#names').removeAttribute(a); else $('#names').setAttribute(a, ['group', 'whoTitle', 'whoHint'][k]); });
   $('#names').classList.toggle('one', week);
   $('#name').maxLength = week ? 120 : 60;
   $('#name').placeholder = week ? 'z. B. 3a, Muster' : 'z. B. Meier';
@@ -411,6 +420,7 @@ function summary(a){
   }
   poll.slots.forEach(function(s){ var t = (s.day ? s.day + ', ' : '') + s.time; if (a[s.id] === 2) yes.push(t); else if (a[s.id] === 1) maybe.push(t); });
   $('#sum').innerHTML = yes.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + maybe.map(function(t){ return '<li>' + esc(t) + ' <span class="m">(wenn nötig)</span></li>'; }).join('');
+  if (isFind()){ var ft = finalText(); $('#doneText').textContent = ft ? 'Ihre Antwort ist gespeichert. Der Termin steht fest: ' + ft + '. Ihre Angaben:' : 'Ihre Antwort ist gespeichert. Sobald der Termin feststeht, sehen Sie ihn über denselben Link. Ihre Angaben:'; return; }
   $('#doneText').textContent = yes.length || maybe.length ? 'Ihre Antwort ist gespeichert. Der Administrator teilt Ihnen einen dieser Termine zu:' : 'Ihre Antwort ist gespeichert. Sie haben keinen Termin als passend markiert; der Administrator meldet sich bei Ihnen.';
 }
 
@@ -533,8 +543,9 @@ async function start(){
   }
   document.title = (poll.title || (isWeek() ? 'Stundenplan' : 'Terminumfrage')) + ' – SmartSlots';
   if (!poll.open){
-    if (mine){ summary(mine.answers || {}); $('#doneText').textContent = 'Diese Umfrage ist geschlossen. Ihre Antwort:'; $('#change').hidden = true; show('#done'); }
-    else fail(poll.title || 'Terminumfrage', 'Diese Umfrage ist geschlossen. Antworten sind nicht mehr möglich.');
+    var ftc = finalText();
+    if (mine){ summary(mine.answers || {}); $('#doneText').textContent = (ftc ? 'Der Termin steht fest: ' + ftc + '. ' : '') + 'Diese Umfrage ist geschlossen. Ihre Antwort:'; $('#change').hidden = true; show('#done'); }
+    else fail(poll.title || 'Terminumfrage', ftc ? 'Der Termin steht fest: ' + ftc + '. Die Umfrage ist geschlossen.' : 'Diese Umfrage ist geschlossen. Antworten sind nicht mehr möglich.');
     return;
   }
   if (!poll.slots.length) return fail(poll.title || 'Terminumfrage', 'In dieser Umfrage gibt es noch keine Termine.');

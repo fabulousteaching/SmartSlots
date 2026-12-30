@@ -17,6 +17,10 @@ Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verte
 
 **Wochenplan (Stundenplan):** Für wiederkehrende Lektionen, z. B. Logopädie oder andere Förderlektionen. Die Planende legt Wochentage und Lektionen fest und sperrt, was ihr nicht passt. Die Lehrpersonen geben über den Link an, welche Lektionen passen (passt / wenn's sein muss / passt nicht) und wie viele ihre Klasse braucht. SmartSlots erstellt daraus den Plan; Lektionen verschiedener Klassen lassen sich per Drag & Drop zusammenlegen.
 
+**Terminfindung (Doodle-Prinzip):** Ein gemeinsames Datum finden, z. B. für eine Sitzung oder einen Elternabend. Mögliche Termine vorschlagen, den Link an alle schicken; die Auswertung zeigt für jeden Termin, wer kann (Ja / wenn nötig / nein), und markiert den besten. Mit «Festlegen» wird der Termin bestimmt: Wer den Link öffnet, sieht ihn, und es gibt ihn als Kalenderdatei (.ics).
+
+**Startseite:** Nach dem Anmelden wählt man das Werkzeug: Terminfindung, Terminverteilung oder Therapie-Stundenplan (Wochenplan). Fachlehrpersonen-Stundenpläne (z. B. TTG) und Raum- und Hallenpläne sind in Vorbereitung. Unter «Meine SmartSlots» stehen alle SmartSlots mit ihrem Werkzeug, auf Wunsch gefiltert.
+
 Mit Konto (Supabase) werden die SmartSlots gespeichert, sodass man jederzeit weiterarbeiten kann. Ohne Konto wird nichts gespeichert.
 
 **Online:** https://www.smartslots.ch
