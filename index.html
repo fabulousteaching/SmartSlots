@@ -467,6 +467,25 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .ttper td.g{font-size:.8rem;color:var(--ink-3);white-space:nowrap}
 .ttper td.g.bad{color:var(--warn);font-weight:600}
 .ttper td.e{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-2);padding-left:.5em}
+.ttper tr.tins td{padding:0;height:0}
+.tinz{position:relative;height:0}
+.tinz .pinz{left:2.5em;right:0;justify-content:flex-start;padding-left:6em}
+.ttper tr.noon td{padding-top:6px;padding-bottom:6px;background:var(--surface-2)}
+.ttper tr.noon td:first-child{border-radius:9px 0 0 9px;padding-left:6px}
+.ttper tr.noon td:last-child{border-radius:0 9px 9px 0;padding-right:6px}
+.ttper tr.noon td.n{color:var(--ink-2)}
+.ttper .ntw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:0;min-width:100%}
+.ttper .nt{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.ttper .nt span{margin-left:8px;font-size:.8rem;font-weight:500;color:var(--ink-3)}
+.ttper #ttNoonNote{flex:1 1 14em;min-width:0;min-height:36px;padding:.25em .6em;font:inherit;font-size:.9rem;color:var(--ink);border:1px dashed var(--line-2);border-radius:9px;background:var(--surface)}
+tr.noon .nn{width:0;min-width:100%;overflow-wrap:anywhere;font-size:.72rem;line-height:1.25;font-weight:600;color:var(--ink-2);text-align:center}
+.wgrid tr.noon td,.ttav tr.noon td,.ttt tr.noon td{height:auto;padding:4px 6px;border-radius:7px;background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--surface-3) 6px 7px);cursor:default}
+.wgrid tr.noon th.wt,.ttav tr.noon th.wt,.ttt tr.noon th.wt{font-size:.66rem;font-weight:650;color:var(--ink-2)}
+@media (hover: none){
+  .ttper tr.tins td{height:22px}
+  .tinz{height:22px}
+  .tinz .pinz{top:1px;left:2.5em;padding-left:6em}
+}
 .ttlenrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
 .ttlen{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;color:var(--ink-2);margin:0 0 8px}
 .ttlen select{min-height:38px;padding:.25em .5em;font:inherit;font-weight:500;color:var(--ink);border:1px solid var(--line-2);border-radius:9px;background:var(--surface)}
@@ -2124,6 +2143,17 @@ function ttReflow(grid, len){
   plan.forEach(function(x){ x[0].from = hhmm(x[1]); x[0].to = hhmm(x[1] + len); });
   return true;
 }
+/* der Mittag: die längste Pause von mindestens 40 Minuten; k = erste Lektion danach */
+function ttNoon(ps){
+  var best = null;
+  for (var k = 1; k < ps.length; k++){ var gap = hm(ps[k].from) - hm(ps[k - 1].to); if (gap >= 40 && (!best || gap > best.gap)) best = { k: k, from: ps[k - 1].to, to: ps[k].from, gap: gap }; }
+  return best;
+}
+/* Zeile «Mittag» in einem Raster: nicht anwählbar, mit der Bemerkung der Planenden */
+function ttNoonRow(n, cols){
+  var note = tt && tt.grid.noon || '';
+  return '<tr class="noon"><th scope="row" class="wt">Mittag</th><td colspan="' + cols + '"><div class="nn">' + (note ? esc(note) : '<span class="sr">Mittag, ' + esc(n.from + '–' + n.to) + '</span>') + '</div></td></tr>';
+}
 function lesTxt(nd, ns){
   return [nd ? plural(nd, 'Doppellektion', 'Doppellektionen') : '', ns ? plural(ns, 'Einzellektion', 'Einzellektionen') : ''].filter(Boolean).join(' + ') || 'keine Lektionen';
 }
@@ -2145,7 +2175,7 @@ function ttCompact(a){ var o = {}; Object.keys(a || {}).forEach(function(k){ var
 function ttNew(tool){
   var ps = SCHOOL_DAY.map(function(x){ return { id: rid(), from: x[0], to: x[1] }; }), off = {};
   ps.forEach(function(p){ if (hm(p.from) >= 720) off['2-' + p.id] = true; });   // Mittwochnachmittag schulfrei
-  return { v: 1, grid: { days: [0, 1, 2, 3, 4], periods: ps, off: off, len: 45 }, classes: [], staff: [], rooms: [], roomMode: 'none', halls: [],
+  return { v: 1, grid: { days: [0, 1, 2, 3, 4], periods: ps, off: off, len: 45, noon: '' }, classes: [], staff: [], rooms: [], roomMode: 'none', halls: [],
     set: tool === 'subject' ? { subj: 'TTG', nd: 1, ns: 0, lessons: 2, halves: true, staffLink: false } : { nd: 1, ns: 1, lessons: 3, kind: '' },
     intro: '', pins: {}, pinT: {}, map: {}, res: null };
 }
@@ -2165,6 +2195,7 @@ function ttRestore(p, tool){
       len = best;
     }
     d.grid.len = len;
+    d.grid.noon = typeof p.grid.noon === 'string' ? p.grid.noon.slice(0, 200) : '';
     d.grid.periods.forEach(function(x){ if (hm(x.from) + len <= 1439) x.to = hhmm(hm(x.from) + len); });
   }
   var s = obj(p.set), subjT = tool === 'subject';
@@ -2620,14 +2651,23 @@ function ttRenderTimes(){
   $('#ttLen').innerHTML = LES_LEN.map(function(l){ return '<option value="' + l + '"' + (l === gr.len ? ' selected' : '') + '>' + l + ' Min.</option>'; }).join('');
   $('#ttPerHint').textContent = 'Alle Lektionen dauern ' + gr.len + ' Minuten. Änderst du einen Beginn, rücken die späteren Lektionen mit; die Pausen bleiben gleich.';
   [].forEach.call(document.querySelectorAll('#ttDays button'), function(b){ b.setAttribute('aria-pressed', String(gr.days.indexOf(+b.dataset.d) >= 0)); });
+  var noon = ttNoon(ps);
+  function ins(k, mode, lab){ return '<tr class="tins"><td colspan="5"><div class="tinz"><span class="pinz"><button type="button" class="pinsb" data-ins="' + k + '" data-m="' + mode + '" aria-label="' + esc(lab) + '">' + esc(lab) + '</button></span></div></td></tr>'; }
   $('#ttPer').innerHTML = !ps.length ? '<tr><td colspan="5" class="g">Noch keine Lektionen: «+ Lektion» oder «Üblichen Schultag einsetzen».</td></tr>' : ps.map(function(p, k){
-    var gap = k ? hm(p.from) - hm(ps[k - 1].to) : 0;
-    return '<tr><td class="n">' + (k + 1) + '.</td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="from" value="' + esc(p.from) + '" aria-label="' + (k + 1) + '. Lektion, Beginn"></td><td class="e">' + esc(p.to) + '</td>' +
+    var gap = k ? hm(p.from) - hm(ps[k - 1].to) : 0, pre = '';
+    if (!k) pre = ins(0, 'after', '+ Lektion davor einfügen');
+    else if (noon && noon.k === k){
+      pre = ins(k, 'after', '+ Lektion vor dem Mittag einfügen') +
+        '<tr class="noon"><td class="n">Mittag</td><td colspan="4"><div class="ntw"><span class="nt">' + esc(noon.from + '–' + noon.to) + '<span>' + noon.gap + ' Min.</span></span><label class="sr" for="ttNoonNote">Bemerkung zum Mittag</label><input type="text" id="ttNoonNote" maxlength="200" autocomplete="off" value="' + esc(gr.noon || '') + '" placeholder="Bemerkung, z. B. Mittagstisch (nur für dich)"></div></td></tr>' +
+        ins(k, 'before', '+ Lektion nach dem Mittag einfügen');
+      gap = 0;
+    } else pre = ins(k, 'after', '+ Lektion einfügen');
+    return pre + '<tr><td class="n">' + (k + 1) + '.</td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="from" value="' + esc(p.from) + '" aria-label="' + (k + 1) + '. Lektion, Beginn"></td><td class="e">' + esc(p.to) + '</td>' +
       '<td class="g' + (gap < 0 ? ' bad' : '') + '">' + (gap < 0 ? 'überschneidet sich' : gap > 0 ? gap + ' Min. Pause davor' : '') + '</td><td><button type="button" class="hx" data-del="' + esc(p.id) + '" aria-label="' + (k + 1) + '. Lektion entfernen" title="entfernen">×</button></td></tr>';
   }).join('');
   var days = gr.days.slice().sort();
-  $('#ttOff').innerHTML = !ps.length ? '' : '<table class="wgrid"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>' + ps.map(function(p){
-    return '<tr><th scope="row" class="wt">' + esc(p.from) + '<br>' + esc(p.to) + '</th>' + days.map(function(d){
+  $('#ttOff').innerHTML = !ps.length ? '' : '<table class="wgrid"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>' + ps.map(function(p, k){
+    return (noon && noon.k === k ? ttNoonRow(noon, days.length) : '') + '<tr><th scope="row" class="wt">' + esc(p.from) + '<br>' + esc(p.to) + '</th>' + days.map(function(d){
       var id = d + '-' + p.id, off = !!gr.off[id];
       return '<td><button type="button" class="wa' + (off ? ' off' : '') + '" data-id="' + esc(id) + '" aria-pressed="' + !off + '" aria-label="' + esc(WD_NAMES[d] + ', ' + p.from + '–' + p.to + ': ' + (off ? 'keine Schule' : 'Schule')) + '">' + (off ? '' : '✓') + '</button></td>';
     }).join('') + '</tr>';
@@ -2801,7 +2841,9 @@ function ttRenderOut(M, X){
   }
   function grid(title, meta, kind, ri, list, subOf, avail){
     var t = '<div class="ttg"><h3>' + esc(title) + '</h3>' + (meta ? '<p class="gm">' + meta + '</p>' : '') + '<div class="ttgs"><table class="ttt"><thead><tr><th scope="col" class="wt"><span class="sr">Lektion</span></th>' + g.days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var noon = ttNoon(g.ps);
     g.ps.forEach(function(p, pi){
+      if (noon && noon.k === pi) t += ttNoonRow(noon, g.days.length);
       t += '<tr><th scope="row" class="wt">' + esc(p.from) + '</th>';
       g.days.forEach(function(d, di){
         var x = di * g.nP + pi, cell = g.cells[x], here = list[ri + ':' + x] || [], cls = cell.off ? 'off' : avail && avail[x] === 0 ? (subj ? 'no' : 'busy') : '';
@@ -2967,6 +3009,7 @@ $('#ttDays').addEventListener('click', function(e){
   note($('#ttTimesMsg'), null); ttChanged(true);
 });
 $('#ttPer').addEventListener('change', function(e){
+  if (e.target.id === 'ttNoonNote'){ if (!tt) return; tt.grid.noon = clean(e.target.value).slice(0, 200); ttChanged(true); return; }
   var inp = e.target.closest('input[data-pid]');
   if (!inp || !tt) return;
   var ps = ttPeriods(), k = ps.map(function(x){ return x.id; }).indexOf(inp.dataset.pid), p = ps[k], v = hm(inp.value), len = tt.grid.len;
@@ -2980,7 +3023,40 @@ $('#ttPer').addEventListener('change', function(e){
   ttChanged(true);
   var again = document.querySelector('#ttPer input[data-pid="' + CSS.escape(p.id) + '"]'); if (again) again.focus();
 });
+$('#ttPer').addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.id === 'ttNoonNote'){ e.preventDefault(); e.target.blur(); } });
+/* eine Lektion davor oder dazwischen einfügen */
+function ttInsert(k, mode){
+  var ps = ttPeriods(), len = tt.grid.len, noon = ttNoon(ps), a, msg = '', prev = ps[k - 1], next = ps[k];
+  if (ps.length >= 16) return note($('#ttTimesMsg'), txt('err', 'Höchstens 16 Lektionen pro Tag.'));
+  if (!prev){ a = hm(next.from) - 5 - len; if (a < 0) return note($('#ttTimesMsg'), txt('err', 'Vor der ersten Lektion hat keine weitere mehr Platz.')); }
+  else if (mode === 'before' && hm(next.from) - 5 - len >= hm(prev.to) + 5) a = hm(next.from) - 5 - len;
+  else {
+    a = hm(prev.to) + 5;
+    var need = next ? a + len + 5 - hm(next.from) : 0;
+    if (need > 0){
+      /* spätere Lektionen rücken mit; reicht der Mittag, fängt er die Verschiebung auf */
+      var shift = len + 5, stop = ps.length;   // die Pause nach der neuen Lektion bleibt wie vorher
+      if (noon && noon.k > k && noon.gap - shift >= 40) stop = noon.k;
+      if (hm(ps[stop - 1].to) + shift > 1439) return note($('#ttTimesMsg'), txt('err', 'So hätte die letzte Lektion vor Mitternacht keinen Platz mehr.'));
+      ps.slice(k, stop).forEach(function(x){ var b = hm(x.from) + shift; x.from = hhmm(b); x.to = hhmm(b + len); });
+      msg = (stop < ps.length ? 'Die Lektionen bis zum Mittag sind' : 'Die späteren Lektionen sind') + ' um ' + shift + ' Min. nach hinten gerückt.';
+    }
+  }
+  if (a + len > 1439) return note($('#ttTimesMsg'), txt('err', 'So hätte die Lektion vor Mitternacht keinen Platz mehr.'));
+  var id = rid();
+  tt.grid.periods.push({ id: id, from: hhmm(a), to: hhmm(a + len) });
+  /* frei, wo die Lektionen rundherum frei sind (z. B. Mittwochnachmittag) */
+  tt.grid.days.forEach(function(d){
+    var po = prev && tt.grid.off[d + '-' + prev.id], no = next && tt.grid.off[d + '-' + next.id];
+    if (!prev ? no : !next ? po : mode === 'before' && noon && noon.k === k ? no : po && no) tt.grid.off[d + '-' + id] = true;
+  });
+  note($('#ttTimesMsg'), txt('ok', '✓ Lektion ' + hhmm(a) + '–' + hhmm(a + len) + ' eingefügt.' + (msg ? ' ' + msg : '')));
+  ttChanged(true);
+  var f = document.querySelector('#ttPer input[data-pid="' + CSS.escape(id) + '"]'); if (f) f.focus();
+}
 $('#ttPer').addEventListener('click', function(e){
+  var bi = e.target.closest('button[data-ins]');
+  if (bi && tt) return ttInsert(+bi.dataset.ins, bi.dataset.m);
   var b = e.target.closest('button[data-del]');
   if (!b || !tt) return;
   var id = b.dataset.del;
@@ -3207,8 +3283,9 @@ $('#ttHallList').addEventListener('click', function(e){
 
 /* ---------- Dialog: Klasse, Fachlehrperson oder Raum bearbeiten ---------- */
 function ttAvTable(vals, busy){
-  var g = ttGeo(), h = '<div class="wkscroll"><table class="ttav"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + g.days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
+  var g = ttGeo(), noon = ttNoon(g.ps), h = '<div class="wkscroll"><table class="ttav"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + g.days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
   g.ps.forEach(function(p, pi){
+    if (noon && noon.k === pi) h += ttNoonRow(noon, g.days.length);
     h += '<tr><th scope="row" class="wt">' + esc(p.from) + '<br>' + esc(p.to) + '</th>';
     g.days.forEach(function(d, di){
       var c = g.cells[di * g.nP + pi];
