@@ -658,7 +658,7 @@ function planRole(){
   $('#whoHead').hidden = $('#names').hidden = !role || known;
   $('#plSameRow').hidden = !subj || staff || !role || !L.halves;
   $('#plHallRow').hidden = subj || !role || plHalls().length < 2;
-  $('#plFormRow').hidden = subj || !role;
+  $('#plFormRow').hidden = true;   // Doppel- und Einzellektionen legt die Planende fest
   $('#how').hidden = !role;
   if (!role){ $('#days').innerHTML = '<p class="how">Bitte zuerst wählen, ob Sie als Klassenlehrperson oder als Fachlehrperson antworten.</p>'; return; }
   var c = plFind(L.classes, $('#plClass').value), cn = c ? 'die ' + c.name : 'Ihre Klasse';
@@ -699,7 +699,6 @@ function planSummary(){
   } else {
     if (typeof f.same === 'boolean') out.push(f.same ? 'Halbklassen: am liebsten am gleichen Tag' : 'Halbklassen: auch an verschiedenen Tagen');
     if (Array.isArray(f.halls) && plHalls().length > 1) out.push((plGym() ? 'Hallenwunsch: ' : 'Raumwunsch: ') + (f.halls.length ? f.halls.map(function(id){ var h = plFind(L.halls, id); return h ? h.name : ''; }).filter(Boolean).join(', ') : 'spielt keine Rolle'));
-    if (!plSubj()) out.push(f.form === 'double' ? 'Am liebsten Doppellektionen' : f.form === 'single' ? 'Am liebsten Einzellektionen' : 'Doppel- oder Einzellektionen: spielt keine Rolle');
   }
   $('#sum').innerHTML = out.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
   $('#doneText').textContent = 'Ihre Angaben ' + (f.role === 'staff' ? '' : 'für die ' + plLabel(f) + ' ') + 'sind gespeichert. Den fertigen Stundenplan erhalten Sie von der Person, die den Link verschickt hat.';

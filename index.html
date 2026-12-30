@@ -466,6 +466,17 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .ttper input[type=time]{min-height:38px;padding:.25em .5em;font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink)}
 .ttper td.g{font-size:.8rem;color:var(--ink-3);white-space:nowrap}
 .ttper td.g.bad{color:var(--warn);font-weight:600}
+.ttper td.e{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-2);padding-left:.5em}
+.ttlenrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.ttlen{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;color:var(--ink-2);margin:0 0 8px}
+.ttlen select{min-height:38px;padding:.25em .5em;font:inherit;font-weight:500;color:var(--ink);border:1px solid var(--line-2);border-radius:9px;background:var(--surface)}
+.ttdrop{margin:4px 0 8px;padding:14px 16px}
+.ttdrop > svg{width:26px;height:26px}
+.ttkinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.ttkinds button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;text-align:left;font:inherit;font-weight:650;color:var(--ink);border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer}
+.ttkinds button small{font-size:.78rem;font-weight:500;color:var(--ink-3)}
+.ttkinds button:hover{border-color:var(--accent)}
+.ttkinds button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .ttset{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .ttset label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;color:var(--ink-2)}
 .ttset label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink);min-height:38px}
@@ -870,14 +881,21 @@ input[type=date],input[type=time]{font:inherit}
   <span class="saved" id="saveState" role="status" aria-live="polite"></span>
 </div>
 <div class="guestbar" id="guestBar" hidden><span>Du arbeitest ohne Konto. Nichts wird gespeichert.</span><button class="btn small" type="button" id="guestLoginBtn">Anmelden oder Konto erstellen</button></div>
+<section class="card tt" id="ttKind" aria-labelledby="hTtKind" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">1</span><div><h2 id="hTtKind">Was wird geplant?</h2>
+    <p class="sub" id="ttKindSub">Wähle zuerst, um welche Räume es geht. Danach kommen die Schulzeiten, die Klassen und die Räume.</p></div></div>
+  <div class="ttkinds" id="ttKinds" role="group" aria-labelledby="hTtKind"></div>
+</section>
+
 <section class="card tt" id="ttTimes" aria-labelledby="hTtTimes" hidden>
   <div class="card-head"><span class="num" aria-hidden="true">1</span><div><h2 id="hTtTimes">Schulzeiten</h2>
     <p class="sub">Die Lektionen eurer Schule. Ein üblicher Schultag ist schon eingesetzt: meist reicht es, die Zeiten anzupassen.</p></div></div>
   <div class="fld"><span id="ttDaysLab">Wochentage</span>
     <div class="seg wdays" id="ttDays" role="group" aria-labelledby="ttDaysLab"><button type="button" data-d="0">Mo</button><button type="button" data-d="1">Di</button><button type="button" data-d="2">Mi</button><button type="button" data-d="3">Do</button><button type="button" data-d="4">Fr</button><button type="button" data-d="5">Sa</button></div></div>
-  <span class="wlab" id="ttPerLab">Lektionen</span>
+  <div class="ttlenrow"><span class="wlab" id="ttPerLab">Lektionen</span><label class="ttlen">Dauer einer Lektion<select id="ttLen"></select></label></div>
   <div class="ttperwrap"><table class="ttper" aria-labelledby="ttPerLab"><thead><tr><th scope="col">Lektion</th><th scope="col">Beginn</th><th scope="col">Ende</th><th scope="col"><span class="sr">Pause</span></th><th scope="col"><span class="sr">Entfernen</span></th></tr></thead><tbody id="ttPer"></tbody></table></div>
   <div class="pbtns"><button type="button" class="btn small" id="ttPerAdd">+ Lektion</button><button type="button" class="linkbtn" id="ttPerSample">Üblichen Schultag einsetzen</button></div>
+  <p class="hint" id="ttPerHint">Alle Lektionen dauern gleich lang. Änderst du einen Beginn, rücken die späteren Lektionen mit; die Pausen bleiben gleich.</p>
   <span class="wlab">Wann ist keine Schule?</span>
   <p class="hint">Antippen sperrt eine Lektion für alle, z. B. den Mittwochnachmittag. Gesperrte Lektionen gibt es im Plan und im Link nicht.</p>
   <div class="wkscroll" id="ttOff"></div>
@@ -888,8 +906,14 @@ input[type=date],input[type=time]{font:inherit}
   <div class="card-head"><span class="num" aria-hidden="true">2</span><div><h2 id="hTtCls">Klassen</h2>
     <p class="sub" id="ttClsSub"></p></div></div>
   <div class="ttset" id="ttSet"></div>
-  <form class="ttadd" id="ttClsForm"><label class="sr" for="ttClsName">Klassen hinzufügen</label><input type="text" id="ttClsName" maxlength="400" autocomplete="off" placeholder="z. B. 1a, 1b, 2a, 2b"><button class="btn primary" type="submit">Hinzufügen</button><button class="btn" type="button" id="ttClsFileBtn">Liste hochladen</button><input type="file" id="ttClsFile" accept=".csv,.tsv,.txt,.xlsx,.xls,.ods,text/csv" hidden></form>
-  <p class="hint">Mehrere Klassen mit Komma trennen. Die Stufe liest SmartSlots aus dem Namen (3a → 3. Klasse); sie lässt sich bei «Bearbeiten» ändern. Eine Liste (Excel oder CSV) braucht eine Spalte mit den Klassen.</p>
+  <form class="ttadd" id="ttClsForm"><label class="sr" for="ttClsName">Klassen hinzufügen</label><input type="text" id="ttClsName" maxlength="400" autocomplete="off" placeholder="z. B. 1a, 1b, 2a, 2b"><button class="btn primary" type="submit">Hinzufügen</button></form>
+  <p class="hint">Mehrere Klassen mit Komma trennen. Die Stufe liest SmartSlots aus dem Namen (3a → 3. Klasse); sie lässt sich bei «Bearbeiten» ändern.</p>
+  <div class="dropzone ttdrop" id="ttClsDrop">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+    <div class="dz-txt"><b>Klassenliste hierher ziehen</b><span>Excel oder CSV mit einer Spalte für die Klassen (eine Spalte «Stufe» wird mitgelesen)</span></div>
+    <button class="btn" type="button" id="ttClsFileBtn">Liste auswählen</button>
+    <input type="file" id="ttClsFile" accept=".csv,.tsv,.txt,.xlsx,.xls,.ods,text/csv" hidden>
+  </div>
   <div class="amsg" id="ttClsMsg" role="status" aria-live="polite" hidden></div>
   <ul class="ttlist" id="ttClsList"></ul>
   <div id="ttLoose"></div>
@@ -915,8 +939,8 @@ input[type=date],input[type=time]{font:inherit}
 
 <section class="card tt" id="ttHalls" aria-labelledby="hTtHalls" hidden>
   <div class="card-head"><span class="num" aria-hidden="true">3</span><div><h2 id="hTtHalls">Räume und Hallen</h2>
-    <p class="sub">Jeden Raum einzeln erfassen, bei einer Dreifachturnhalle also drei Hallen. Bei «Bearbeiten» trägst du ein, wann ein Raum schon fest belegt ist.</p></div></div>
-  <form class="ttadd" id="ttHallForm"><label class="sr" for="ttHallName">Name</label><input type="text" id="ttHallName" maxlength="60" autocomplete="off" placeholder="z. B. Turnhalle A"><label class="sr" for="ttHallType">Art</label><select id="ttHallType"></select><button class="btn primary" type="submit">Hinzufügen</button></form>
+    <p class="sub" id="ttHallSub">Jeden Raum einzeln erfassen, bei einer Dreifachturnhalle also drei Hallen. Bei «Bearbeiten» trägst du ein, wann ein Raum schon fest belegt ist.</p></div></div>
+  <form class="ttadd" id="ttHallForm"><label class="sr" for="ttHallName">Name</label><input type="text" id="ttHallName" maxlength="60" autocomplete="off" placeholder="z. B. Turnhalle A"><label class="sr" for="ttHallType" id="ttHallTypeLab">Art</label><select id="ttHallType"></select><button class="btn primary" type="submit">Hinzufügen</button></form>
   <div class="amsg" id="ttHallMsg" role="status" aria-live="polite" hidden></div>
   <ul class="ttlist" id="ttHallList"></ul>
 </section>
@@ -1940,7 +1964,7 @@ function dayMeta(d){
 function renderAll(){
   var on = !!state, find = isFind(), pl = isPlan() && !!tt;
   ['#ttTimes', '#ttClasses', '#ttPlan'].forEach(function(id){ $(id).hidden = !pl; });
-  if (!pl){ $('#ttStaff').hidden = $('#ttHalls').hidden = true; }
+  if (!pl){ $('#ttStaff').hidden = $('#ttHalls').hidden = $('#ttKind').hidden = true; $('#stepLoad').hidden = false; }
   if (pl){
     $('#stepPlan').hidden = $('#stepGrid').hidden = $('#stepFind').hidden = $('#resetBtn').hidden = true;
     renderSource(); ttRenderAll();
@@ -2074,6 +2098,35 @@ var tt = null, ttJob = null, ttView = '', ttSel = null, ttSigResp = '', ttSyncT 
 var TT_HARD = 1000;
 var GRADES = ['KG', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 var HALL_TYPES = ['Turnhalle', 'Gruppenraum', 'Bibliothek', 'Mehrzweckraum', 'Singsaal', 'anderer Raum'];
+/* was geplant wird (Raumplan): bestimmt Wörter und ob jeder Raum eine eigene Art hat */
+var HALL_KINDS = {
+  Turnhalle: { lab: 'Turnhallen', more: 'auch eine Mehrfachturnhalle', head: 'Hallen', sub: 'Jede Halle einzeln erfassen, bei einer Dreifachturnhalle also drei Hallen.', ex: 'z. B. Turnhalle A', to: 'in die Turnhalle' },
+  Gruppenraum: { lab: 'Gruppenräume', head: 'Gruppenräume', sub: 'Jeden Gruppenraum einzeln erfassen.', ex: 'z. B. Gruppenraum 1', to: 'in den Gruppenraum' },
+  Bibliothek: { lab: 'Bibliothek', head: 'Bibliothek', sub: 'Jeden Raum einzeln erfassen.', ex: 'z. B. Bibliothek', to: 'in die Bibliothek' },
+  Mehrzweckraum: { lab: 'Mehrzweckräume', head: 'Mehrzweckräume', sub: 'Jeden Raum einzeln erfassen.', ex: 'z. B. Mehrzweckraum', to: 'in den Mehrzweckraum' },
+  Singsaal: { lab: 'Singsaal', head: 'Singsaal', sub: 'Jeden Raum einzeln erfassen.', ex: 'z. B. Singsaal', to: 'in den Singsaal' },
+  'anderer Raum': { lab: 'andere Räume', more: 'z. B. Werkraum, Computerraum', head: 'Räume', sub: 'Jeden Raum einzeln erfassen.', ex: 'z. B. Werkraum', to: 'in den Raum' },
+  mix: { lab: 'verschiedene Räume', more: 'z. B. Turnhalle und Singsaal', head: 'Räume und Hallen', sub: 'Jeden Raum einzeln erfassen, bei einer Dreifachturnhalle also drei Hallen.', ex: 'z. B. Turnhalle A', to: 'in den Raum' }
+};
+function ttKind(){ return tt && !ttSubj() && HALL_KINDS[tt.set.kind] ? tt.set.kind : ''; }
+var LES_LEN = [30, 35, 40, 45, 50, 55, 60];
+/* Lektionen gleich lang machen; die Pausen dazwischen bleiben */
+function ttReflow(grid, len){
+  var ps = grid.periods.slice().sort(function(a, b){ return hm(a.from) - hm(b.from); }), prevOld = -1, prevNew = -1, ok = true;
+  var plan = ps.map(function(p){
+    var a = hm(p.from), b = hm(p.to);
+    var na = prevOld < 0 ? a : prevNew + Math.max(0, a - prevOld);
+    prevOld = b; prevNew = na + len;
+    if (prevNew > 1439) ok = false;
+    return [p, na];
+  });
+  if (!ok) return false;
+  plan.forEach(function(x){ x[0].from = hhmm(x[1]); x[0].to = hhmm(x[1] + len); });
+  return true;
+}
+function lesTxt(nd, ns){
+  return [nd ? plural(nd, 'Doppellektion', 'Doppellektionen') : '', ns ? plural(ns, 'Einzellektion', 'Einzellektionen') : ''].filter(Boolean).join(' + ') || 'keine Lektionen';
+}
 function isPlan(){ var t = slotTool(); return t === 'subject' || t === 'room'; }
 function ttSubj(){ return slotTool() === 'subject'; }
 function ttName(){ return clean(tt && tt.set.subj) || 'TTG'; }
@@ -2092,8 +2145,8 @@ function ttCompact(a){ var o = {}; Object.keys(a || {}).forEach(function(k){ var
 function ttNew(tool){
   var ps = SCHOOL_DAY.map(function(x){ return { id: rid(), from: x[0], to: x[1] }; }), off = {};
   ps.forEach(function(p){ if (hm(p.from) >= 720) off['2-' + p.id] = true; });   // Mittwochnachmittag schulfrei
-  return { v: 1, grid: { days: [0, 1, 2, 3, 4], periods: ps, off: off }, classes: [], staff: [], rooms: [], roomMode: 'none', halls: [],
-    set: tool === 'subject' ? { subj: 'TTG', lessons: 2, halves: true, dbl: true, staffLink: false } : { lessons: 3, form: 'double' },
+  return { v: 1, grid: { days: [0, 1, 2, 3, 4], periods: ps, off: off, len: 45 }, classes: [], staff: [], rooms: [], roomMode: 'none', halls: [],
+    set: tool === 'subject' ? { subj: 'TTG', nd: 1, ns: 0, lessons: 2, halves: true, staffLink: false } : { nd: 1, ns: 1, lessons: 3, kind: '' },
     intro: '', pins: {}, pinT: {}, map: {}, res: null };
 }
 function ttRestore(p, tool){
@@ -2105,19 +2158,44 @@ function ttRestore(p, tool){
     var days = (Array.isArray(p.grid.days) ? p.grid.days : []).map(Number).filter(function(x, i, a){ return x >= 0 && x <= 5 && a.indexOf(x) === i; }).sort();
     d.grid = { days: days.length ? days : [0, 1, 2, 3, 4], periods: p.grid.periods.filter(function(x){ return x && x.id && hm(x.from) >= 0 && hm(x.to) > hm(x.from); })
       .map(function(x){ return { id: String(x.id), from: hhmm(hm(x.from)), to: hhmm(hm(x.to)) }; }), off: obj(p.grid.off) };
+    var len = LES_LEN.indexOf(+p.grid.len) >= 0 ? +p.grid.len : 0;
+    if (!len){   // ältere Pläne: die häufigste Dauer gilt, sonst 45 Minuten
+      var freq = {}, best = 45;
+      d.grid.periods.forEach(function(x){ var l = hm(x.to) - hm(x.from); freq[l] = (freq[l] || 0) + 1; if (LES_LEN.indexOf(l) >= 0 && freq[l] > (freq[best] || 0)) best = l; });
+      len = best;
+    }
+    d.grid.len = len;
+    d.grid.periods.forEach(function(x){ if (hm(x.from) + len <= 1439) x.to = hhmm(hm(x.from) + len); });
   }
-  d.classes = arr(p.classes).map(function(c){ return { id: String(c.id), name: clean(c.name).slice(0, 40) || 'Klasse', grade: GRADES.indexOf(c.grade) >= 0 ? c.grade : '',
-    lessons: ttInt(c.lessons, 1, 8), halves: typeof c.halves === 'boolean' ? c.halves : null, same: typeof c.same === 'boolean' ? c.same : null,
-    halls: Array.isArray(c.halls) ? c.halls.map(String) : null, form: c.form === 'double' || c.form === 'single' ? c.form : '', avail: c.avail && typeof c.avail === 'object' ? ttCompact(c.avail) : null }; });
+  var s = obj(p.set), subjT = tool === 'subject';
+  /* Doppel- und Einzellektionen; ältere Pläne hatten «Lektionen» und «Doppel- oder Einzellektionen» */
+  function cntOf(v, hi){ return typeof v === 'number' && isFinite(v) ? Math.max(0, Math.min(hi, Math.round(v))) : null; }
+  function split(n, dbl){ var nd = dbl ? Math.floor(n / 2) : 0; return [nd, n - 2 * nd]; }
+  var oldL = ttInt(s.lessons, 1, 8) || (subjT ? 2 : 3), oldDbl = subjT ? s.dbl !== false : s.form !== 'single';
+  var setNd = cntOf(s.nd, 4), setNs = cntOf(s.ns, 8);
+  if (setNd == null || setNs == null){ var sp = split(oldL, oldDbl); setNd = sp[0]; setNs = sp[1]; }
+  if (!setNd && !setNs) setNs = 1;
+  d.classes = arr(p.classes).map(function(c){
+    var nd = cntOf(c.nd, 4), ns = cntOf(c.ns, 8);
+    if (c.nd === undefined && c.ns === undefined && (ttInt(c.lessons, 1, 8) || c.form === 'double' || c.form === 'single')){
+      var sp2 = split(ttInt(c.lessons, 1, 8) || oldL, subjT ? oldDbl : (c.form || (oldDbl ? 'double' : 'single')) === 'double'); nd = sp2[0]; ns = sp2[1];
+    }
+    return { id: String(c.id), name: clean(c.name).slice(0, 40) || 'Klasse', grade: GRADES.indexOf(c.grade) >= 0 ? c.grade : '',
+      nd: nd, ns: ns, halves: typeof c.halves === 'boolean' ? c.halves : null, same: typeof c.same === 'boolean' ? c.same : null,
+      halls: Array.isArray(c.halls) ? c.halls.map(String) : null, avail: c.avail && typeof c.avail === 'object' ? ttCompact(c.avail) : null };
+  });
   d.staff = arr(p.staff).map(function(s){ return { id: String(s.id), name: clean(s.name).slice(0, 80) || 'Lehrperson', pensum: ttInt(s.pensum, 0, 40),
     own: s.own == null ? null : String(s.own), only: typeof s.only === 'boolean' ? s.only : null, grades: Array.isArray(s.grades) ? s.grades.filter(function(g){ return GRADES.indexOf(g) >= 0; }) : null,
     room: s.room ? String(s.room) : '', avail: s.avail && typeof s.avail === 'object' ? ttCompact(s.avail) : null }; });
   d.rooms = arr(p.rooms).map(function(r){ return { id: String(r.id), name: clean(r.name).slice(0, 60) || 'Zimmer' }; });
   d.roomMode = /^(none|fixed|pool)$/.test(p.roomMode) ? p.roomMode : 'none';
   d.halls = arr(p.halls).map(function(h){ return { id: String(h.id), name: clean(h.name).slice(0, 60) || 'Raum', type: HALL_TYPES.indexOf(h.type) >= 0 ? h.type : HALL_TYPES[0], busy: obj(h.busy) }; });
-  var s = obj(p.set);
-  if (tool === 'subject') d.set = { subj: clean(s.subj).slice(0, 30) || 'TTG', lessons: ttInt(s.lessons, 1, 8) || 2, halves: s.halves !== false, dbl: s.dbl !== false, staffLink: !!s.staffLink };
-  else d.set = { lessons: ttInt(s.lessons, 1, 8) || 3, form: s.form === 'single' ? 'single' : 'double' };
+  if (subjT) d.set = { subj: clean(s.subj).slice(0, 30) || 'TTG', nd: setNd, ns: setNs, lessons: 2 * setNd + setNs, halves: s.halves !== false, staffLink: !!s.staffLink };
+  else {
+    var kind = HALL_KINDS[s.kind] ? s.kind : '';
+    if (!kind && d.halls.length) kind = d.halls.every(function(h){ return h.type === d.halls[0].type; }) ? d.halls[0].type : 'mix';
+    d.set = { nd: setNd, ns: setNs, lessons: 2 * setNd + setNs, kind: kind };
+  }
   d.intro = typeof p.intro === 'string' ? p.intro.slice(0, 2000) : '';
   d.pins = obj(p.pins); d.pinT = obj(p.pinT); d.map = obj(p.map);
   d.res = p.res && typeof p.res === 'object' && p.res.units ? p.res : null;
@@ -2158,10 +2236,11 @@ function ttAns(r){ var o = {}, a = r && r.answers || {}; Object.keys(a).forEach(
 /* was gilt: von Hand Eingetragenes vor den Angaben aus der Antwort */
 function cEff(c, L){
   var r = L.cls[c.id], f = ttInfo(r), S = tt.set;
-  return { lessons: c.lessons || S.lessons, halves: c.halves != null ? c.halves : !!S.halves,
+  var nd = c.nd != null ? c.nd : S.nd, ns = c.ns != null ? c.ns : S.ns;
+  if (!nd && !ns) ns = 1;
+  return { nd: nd, ns: ns, lessons: 2 * nd + ns, halves: c.halves != null ? c.halves : !!S.halves,
     same: c.same != null ? c.same : typeof f.same === 'boolean' ? f.same : null,
     halls: Array.isArray(c.halls) ? c.halls : Array.isArray(f.halls) ? f.halls.map(String) : [],
-    form: c.form || (f.form === 'double' || f.form === 'single' ? f.form : ''),
     avail: c.avail || (r ? ttCompact(ttAns(r)) : null), resp: r || null, rf: f };
 }
 function sEff(s, L){
@@ -2206,13 +2285,12 @@ function ttModel(L){
     M.occC = new Int16Array(Math.max(1, C.length * nC));
   }
   C.forEach(function(c, ci){
-    var e = M.ce[ci], list = [], n = Math.max(1, Math.min(8, e.lessons)), d, s1, b;
+    var e = M.ce[ci], list = [], d = e.nd, s1 = e.ns, b;
     if (subj){
       var nH = e.halves ? 2 : 1;
-      d = tt.set.dbl !== false ? Math.floor(n / 2) : 0; s1 = n - 2 * d;
       for (var h = 0; h < nH; h++){ b = 0; for (var k = 0; k < d; k++) list.push({ c: ci, half: nH > 1 ? h : -1, len: 2, key: c.id + ':' + h + ':' + b++ }); for (k = 0; k < s1; k++) list.push({ c: ci, half: nH > 1 ? h : -1, len: 1, key: c.id + ':' + h + ':' + b++ }); }
     } else {
-      d = (e.form || tt.set.form) === 'double' ? Math.floor(n / 2) : 0; s1 = n - 2 * d; b = 0;
+      b = 0;
       for (k = 0; k < d; k++) list.push({ c: ci, half: -1, len: 2, key: c.id + ':' + b++ });
       for (k = 0; k < s1; k++) list.push({ c: ci, half: -1, len: 1, key: c.id + ':' + b++ });
     }
@@ -2539,10 +2617,12 @@ function ttIssues(M, X){
 /* ---------- Anzeige: Schulzeiten ---------- */
 function ttRenderTimes(){
   var gr = tt.grid, ps = ttPeriods();
+  $('#ttLen').innerHTML = LES_LEN.map(function(l){ return '<option value="' + l + '"' + (l === gr.len ? ' selected' : '') + '>' + l + ' Min.</option>'; }).join('');
+  $('#ttPerHint').textContent = 'Alle Lektionen dauern ' + gr.len + ' Minuten. Änderst du einen Beginn, rücken die späteren Lektionen mit; die Pausen bleiben gleich.';
   [].forEach.call(document.querySelectorAll('#ttDays button'), function(b){ b.setAttribute('aria-pressed', String(gr.days.indexOf(+b.dataset.d) >= 0)); });
   $('#ttPer').innerHTML = !ps.length ? '<tr><td colspan="5" class="g">Noch keine Lektionen: «+ Lektion» oder «Üblichen Schultag einsetzen».</td></tr>' : ps.map(function(p, k){
     var gap = k ? hm(p.from) - hm(ps[k - 1].to) : 0;
-    return '<tr><td class="n">' + (k + 1) + '.</td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="from" value="' + esc(p.from) + '" aria-label="' + (k + 1) + '. Lektion, Beginn"></td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="to" value="' + esc(p.to) + '" aria-label="' + (k + 1) + '. Lektion, Ende"></td>' +
+    return '<tr><td class="n">' + (k + 1) + '.</td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="from" value="' + esc(p.from) + '" aria-label="' + (k + 1) + '. Lektion, Beginn"></td><td class="e">' + esc(p.to) + '</td>' +
       '<td class="g' + (gap < 0 ? ' bad' : '') + '">' + (gap < 0 ? 'überschneidet sich' : gap > 0 ? gap + ' Min. Pause davor' : '') + '</td><td><button type="button" class="hx" data-del="' + esc(p.id) + '" aria-label="' + (k + 1) + '. Lektion entfernen" title="entfernen">×</button></td></tr>';
   }).join('');
   var days = gr.days.slice().sort();
@@ -2555,18 +2635,13 @@ function ttRenderTimes(){
 }
 function ttRenderSet(){
   var S = tt.set, opt = function(n, v, lab){ return '<option value="' + n + '"' + (String(v) === String(n) ? ' selected' : '') + '>' + lab + '</option>'; }, h = '', i;
-  if (ttSubj()){
-    var ls = ''; for (i = 1; i <= 6; i++) ls += opt(i, S.lessons, i);
-    h = '<label>Fach<input type="text" id="ttSubjName" maxlength="30" value="' + esc(S.subj) + '"></label>' +
-      '<label>Lektionen pro Kind und Woche<select id="ttLes">' + ls + '</select></label>' +
-      '<label class="check"><input type="checkbox" id="ttHalves"' + (S.halves ? ' checked' : '') + '> in Halbklassen</label>' +
-      '<label class="check"><input type="checkbox" id="ttDbl"' + (S.dbl ? ' checked' : '') + '> als Doppellektionen</label>';
-  } else {
-    var lr = ''; for (i = 1; i <= 6; i++) lr += opt(i, S.lessons, i);
-    h = '<label>Lektionen pro Klasse und Woche<select id="ttLes">' + lr + '</select></label>' +
-      '<label>Am liebsten<select id="ttForm">' + opt('double', S.form, 'Doppellektionen') + opt('single', S.form, 'Einzellektionen') + '</select></label>';
-  }
-  $('#ttSet').innerHTML = h + '<p class="hint" style="flex-basis:100%;margin:0">Gilt für alle Klassen; einzelne lassen sich bei «Bearbeiten» anders einstellen.</p>';
+  var od = '', os = ''; for (i = 0; i <= 4; i++) od += opt(i, S.nd, i); for (i = 0; i <= 6; i++) os += opt(i, S.ns, i);
+  var cnts = '<label>Doppellektionen<select id="ttNd">' + od + '</select></label><label>Einzellektionen<select id="ttNs">' + os + '</select></label>';
+  if (ttSubj()) h = '<label>Fach<input type="text" id="ttSubjName" maxlength="30" value="' + esc(S.subj) + '"></label>' + cnts +
+      '<label class="check"><input type="checkbox" id="ttHalves"' + (S.halves ? ' checked' : '') + '> in Halbklassen</label>';
+  else h = cnts;
+  var tot = 2 * S.nd + S.ns;
+  $('#ttSet').innerHTML = h + '<p class="hint" style="flex-basis:100%;margin:0">' + (ttSubj() ? 'Pro Kind und Woche' + (S.halves ? ' (jede Halbklasse für sich)' : '') : 'Pro Klasse und Woche') + ', zusammen ' + plural(tot, 'Lektion', 'Lektionen') + '. Gilt für alle Klassen; einzelne lassen sich bei «Bearbeiten» anders einstellen.</p>';
 }
 /* ---------- Anzeige: Klassen, Lehrpersonen, Räume ---------- */
 function ttResp(r){ return 'von ' + esc(clean(r.name) || 'ohne Namen') + ', ' + esc(when(r.updated_at)); }
@@ -2574,12 +2649,11 @@ function ttAvCount(a){ var n0 = 0, n1 = 0; Object.keys(a || {}).forEach(function
 function ttAvTxt(a){ var c = ttAvCount(a); return c.n0 || c.n1 ? (c.n0 ? plural(c.n0, 'Lektion passt', 'Lektionen passen') + ' nicht' : '') + (c.n0 && c.n1 ? ', ' : '') + (c.n1 ? c.n1 + ' wenn\'s sein muss' : '') : 'alle Lektionen passen'; }
 function ttRenderClasses(L){
   var subj = ttSubj(), S = tt.set;
-  $('#ttClsSub').textContent = subj ? 'Alle Klassen, die ' + ttName() + ' haben.' : 'Alle Klassen, die einen der Räume brauchen.';
+  $('#ttClsSub').textContent = subj ? 'Alle Klassen, die ' + ttName() + ' haben.' : ttKind() === 'Turnhalle' ? 'Alle Klassen, die in die Turnhalle gehen.' : 'Alle Klassen, die einen der Räume brauchen.';
   $('#ttClsList').innerHTML = !tt.classes.length ? '<li class="tempty">Noch keine Klassen.</li>' : tt.classes.map(function(c){
     var e = cEff(c, L), m = [];
     if (c.grade) m.push(esc(gradeLabel(c.grade)));
-    if (subj) m.push((e.halves ? '2 Halbklassen × ' : '') + plural(e.lessons, 'Lektion', 'Lektionen'));
-    else m.push(plural(e.lessons, 'Lektion', 'Lektionen') + ((e.form || S.form) === 'double' && e.lessons > 1 ? ' (Doppellektionen)' : ' (Einzellektionen)'));
+    m.push((subj && e.halves ? '2 Halbklassen × ' : '') + lesTxt(e.nd, e.ns));
     if (subj && e.halves && e.same != null) m.push(e.same ? 'am liebsten am gleichen Tag' : 'auch verschiedene Tage');
     if (!subj && e.halls.length) m.push('Wunsch: ' + e.halls.map(function(id){ var h = tt.halls.filter(function(x){ return x.id === id; })[0]; return h ? esc(h.name) : ''; }).filter(Boolean).join(', '));
     var src = c.avail ? 'Zeiten von Hand: ' + ttAvTxt(c.avail) : e.resp ? '<span class="ok">✓ Angaben ' + ttResp(e.resp) + '</span>' + (L.dup[c.id] ? ' (' + L.dup[c.id] + ' Antworten, die neuste gilt)' : '') + ' · ' + ttAvTxt(e.avail) : '<span class="no">noch keine Angaben</span>';
@@ -2635,9 +2709,9 @@ function ttRenderStaff(L){
   $('#ttRoomList').innerHTML = !tt.rooms.length ? '<li class="none">Noch keine Zimmer.</li>' : tt.rooms.map(function(x){ return '<li>' + esc(x.name) + '<button type="button" class="hx" data-id="' + esc(x.id) + '" aria-label="Zimmer ' + esc(x.name) + ' entfernen" title="entfernen">×</button></li>'; }).join('');
 }
 function ttRenderHalls(){
-  $('#ttHallList').innerHTML = !tt.halls.length ? '<li class="tempty">Noch keine Räume.</li>' : tt.halls.map(function(h){
+  $('#ttHallList').innerHTML = !tt.halls.length ? '<li class="tempty">' + (ttKind() === 'Turnhalle' ? 'Noch keine Hallen.' : 'Noch keine Räume.') + '</li>' : tt.halls.map(function(h){
     var n = Object.keys(h.busy || {}).filter(function(k){ return h.busy[k]; }).length;
-    return '<li data-id="' + esc(h.id) + '"><span class="tn">' + esc(h.name) + '</span><span class="tm">' + esc(h.type) + ' · ' + (n ? 'schon fest belegt: ' + plural(n, 'Lektion', 'Lektionen') : 'keine feste Belegung') + '</span>' +
+    return '<li data-id="' + esc(h.id) + '"><span class="tn">' + esc(h.name) + '</span><span class="tm">' + (ttKind() === 'mix' ? esc(h.type) + ' · ' : '') + (n ? 'schon fest belegt: ' + plural(n, 'Lektion', 'Lektionen') : 'keine feste Belegung') + '</span>' +
       '<span class="ta"><button type="button" class="btn small" data-act="edit">Bearbeiten</button><button type="button" class="hx" data-act="del" aria-label="' + esc(h.name) + ' entfernen" title="entfernen">×</button></span></li>';
   }).join('');
 }
@@ -2788,20 +2862,54 @@ function ttRenderData(){
 }
 function ttRenderAll(){
   if (!tt) return;
-  var subj = ttSubj();
-  $('#ttStaff').hidden = !subj; $('#ttHalls').hidden = subj;
+  var subj = ttSubj(), kind = ttKind(), ask = !subj && !kind, o = subj ? 0 : 1;
+  $('#ttKind').hidden = subj;
+  $('#ttStaff').hidden = !subj; $('#ttHalls').hidden = subj || ask;
+  /* Raumplan: zuerst die Frage, was geplant wird; erst dann der Rest */
+  ['#ttTimes', '#ttClasses', '#ttPlan', '#stepLoad'].forEach(function(id){ $(id).hidden = ask; });
+  $('#ttTimes .num').textContent = 1 + o; $('#ttClasses .num').textContent = 2 + o; $('#ttHalls .num').textContent = 3 + o; $('#ttPlan .num').textContent = 5 + o;
+  if (!subj) ttRenderKind();
+  if (ask) return;
   ttRenderTimes(); ttRenderSet(); ttRenderData(); ttRenderLink();
 }
+function ttRenderKind(){
+  var kind = ttKind();
+  $('#ttKinds').innerHTML = HALL_TYPES.concat(['mix']).map(function(k){ var K = HALL_KINDS[k];
+    return '<button type="button" data-k="' + esc(k) + '" aria-pressed="' + (k === kind) + '">' + esc(K.lab.charAt(0).toUpperCase() + K.lab.slice(1)) + (K.more ? '<small>' + esc(K.more) + '</small>' : '') + '</button>';
+  }).join('');
+  $('#ttKindSub').textContent = kind ? 'Lässt sich jederzeit ändern.' : 'Wähle zuerst, um welche Räume es geht. Danach kommen die Schulzeiten, die Klassen und die Räume.';
+  var K = HALL_KINDS[kind || 'mix'], mix = !kind || kind === 'mix';
+  $('#hTtHalls').textContent = K.head;
+  $('#ttHallSub').textContent = K.sub + ' Bei «Bearbeiten» trägst du ein, wann ' + (kind === 'Turnhalle' ? 'eine Halle' : 'ein Raum') + ' schon fest belegt ist.';
+  $('#ttHallName').placeholder = K.ex;
+  $('#ttHallType').hidden = !mix;
+  if (!mix) $('#ttHallType').value = kind;
+}
+$('#ttKinds').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-k]');
+  if (!b || !tt || ttSubj()) return;
+  var k = b.dataset.k, was = tt.set.kind;
+  if (k === was) return;
+  if (k !== 'mix'){
+    var other = tt.halls.filter(function(h){ return h.type !== k; });
+    if (other.length && !confirm('Die erfassten Räume (' + other.map(function(h){ return h.name; }).join(', ') + ') gelten dann als «' + k + '». Weiter?')) return;
+    other.forEach(function(h){ h.type = k; });
+  }
+  tt.set.kind = k;
+  save(); renderAll(); ttSyncSoon();
+  if (!was){ var t = $('#ttTimes'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  var nb = $('#ttKinds button[data-k="' + CSS.escape(k) + '"]'); if (nb && was) nb.focus();
+});
 function ttRenderLink(){
   if (!tt) return;
   var subj = ttSubj();
   $('#ttLink').hidden = false;
   if (document.activeElement !== $('#ttIntro')) $('#ttIntro').value = tt.intro || '';
-  $('#ttIntro').placeholder = subj ? 'z. B. Bitte tragen Sie bis Ende Mai ein, wann Ihre Klasse ins ' + ttName() + ' kann.' : 'z. B. Bitte tragen Sie bis Ende Mai ein, wann Ihre Klasse in die Turnhalle kann.';
+  $('#ttIntro').placeholder = subj ? 'z. B. Bitte tragen Sie bis Ende Mai ein, wann Ihre Klasse ins ' + ttName() + ' kann.' : 'z. B. Bitte tragen Sie bis Ende Mai ein, wann Ihre Klasse ' + (HALL_KINDS[ttKind() || 'mix'].to) + ' kann.';
   $('#ttMakeRow').hidden = !!poll.row;
   $('#ttLinkHint').textContent = poll.row ? 'Ändern sich Schulzeiten, Klassen oder Räume, passt sich der Link von selbst an.' : subj
     ? 'Über den Link wählen die Klassenlehrpersonen ihre Klasse und tragen ein, wann sie ins ' + ttName() + ' kann (grün, orange, rot) und ob die Halbklassen am gleichen Tag kommen sollen.' + (tt.set.staffLink ? ' Die Fachlehrpersonen tragen dort ihre Zeiten, ihr Pensum, ihre eigene Klasse und Wunsch-Stufen ein.' : '')
-    : 'Über den Link wählen die Lehrpersonen ihre Klasse, tragen ein, wann sie kann (grün, orange, rot), und geben einen Raumwunsch und Doppel- oder Einzellektionen an.';
+    : 'Über den Link wählen die Lehrpersonen ihre Klasse, tragen ein, wann sie kann (grün, orange, rot), und geben einen Raumwunsch an.';
   if (acct.nocol.info) note($('#ttLinkMsg'), txt('warn', 'Für den Link braucht es eine Ergänzung in Supabase: Bitte das SQL aus supabase/smartslot.sql nochmals ganz ausführen und die Seite neu laden.'));
 }
 
@@ -2811,7 +2919,7 @@ function ttPollBody(){
     off: Object.keys(tt.grid.off).filter(function(k){ return tt.grid.off[k] && k in g.idx; }).sort(),
     classes: tt.classes.map(function(c){ return { id: c.id, name: c.name, grade: c.grade || '' }; }) };
   if (subj){
-    lay.subj = ttName(); lay.halves = !!tt.set.halves; lay.lessons = tt.set.lessons;
+    lay.subj = ttName(); lay.halves = !!tt.set.halves; lay.lessons = 2 * tt.set.nd + tt.set.ns;
     if (tt.set.staffLink) lay.staff = tt.staff.map(function(s){ return { id: s.id, name: s.name }; });
   } else lay.halls = tt.halls.map(function(h){ return { id: h.id, name: h.name, type: h.type }; });
   return { intro: (tt.intro || '').slice(0, 2000), layout: lay, slots: ttSlots(g), allow_maybe: true };
@@ -2861,13 +2969,16 @@ $('#ttDays').addEventListener('click', function(e){
 $('#ttPer').addEventListener('change', function(e){
   var inp = e.target.closest('input[data-pid]');
   if (!inp || !tt) return;
-  var p = tt.grid.periods.filter(function(x){ return x.id === inp.dataset.pid; })[0], v = hm(inp.value);
+  var ps = ttPeriods(), k = ps.map(function(x){ return x.id; }).indexOf(inp.dataset.pid), p = ps[k], v = hm(inp.value), len = tt.grid.len;
   if (!p || v < 0) return ttRenderTimes();
-  var from = inp.dataset.f === 'from' ? v : hm(p.from), to = inp.dataset.f === 'to' ? v : hm(p.to);
-  if (inp.dataset.f === 'from' && to <= from) to = Math.min(1439, from + (hm(p.to) - hm(p.from)));   // Beginn später: Dauer bleibt
-  if (to <= from){ note($('#ttTimesMsg'), txt('err', 'Das Ende muss nach dem Beginn sein.')); return ttRenderTimes(); }
-  p.from = hhmm(from); p.to = hhmm(to);
-  note($('#ttTimesMsg'), null); ttChanged(true);
+  /* diese und alle späteren Lektionen rücken gleich weit; jede dauert gleich lang */
+  var dlt = v - hm(p.from), later = ps.slice(k);
+  if (k > 0 && v < hm(ps[k - 1].to)){ note($('#ttTimesMsg'), txt('err', 'Die ' + (k + 1) + '. Lektion kann nicht vor dem Ende der ' + k + '. Lektion (' + ps[k - 1].to + ') beginnen.')); return ttRenderTimes(); }
+  if (hm(later[later.length - 1].from) + dlt + len > 1439){ note($('#ttTimesMsg'), txt('err', 'So hätte die letzte Lektion vor Mitternacht keinen Platz mehr.')); return ttRenderTimes(); }
+  later.forEach(function(x){ var a = hm(x.from) + dlt; x.from = hhmm(a); x.to = hhmm(a + len); });
+  note($('#ttTimesMsg'), later.length > 1 && dlt ? txt('', 'Die ' + (later.length - 1 === 1 ? 'nächste Lektion ist' : (later.length - 1) + ' späteren Lektionen sind') + ' um ' + Math.abs(dlt) + ' Min. ' + (dlt > 0 ? 'nach hinten' : 'nach vorne') + ' gerückt.') : null);
+  ttChanged(true);
+  var again = document.querySelector('#ttPer input[data-pid="' + CSS.escape(p.id) + '"]'); if (again) again.focus();
 });
 $('#ttPer').addEventListener('click', function(e){
   var b = e.target.closest('button[data-del]');
@@ -2879,7 +2990,7 @@ $('#ttPer').addEventListener('click', function(e){
 });
 $('#ttPerAdd').addEventListener('click', function(){
   if (!tt) return;
-  var ps = ttPeriods(), last = ps[ps.length - 1], a = last ? hm(last.to) + 5 : 480, len = last ? hm(last.to) - hm(last.from) : 45;
+  var ps = ttPeriods(), last = ps[ps.length - 1], a = last ? hm(last.to) + 5 : 480, len = tt.grid.len;
   if (ps.length >= 16) return note($('#ttTimesMsg'), txt('err', 'Höchstens 16 Lektionen pro Tag.'));
   if (a + len > 1439) return note($('#ttTimesMsg'), txt('err', 'Nach der letzten Lektion hat keine weitere mehr Platz.'));
   tt.grid.periods.push({ id: rid(), from: hhmm(a), to: hhmm(a + len) });
@@ -2890,8 +3001,18 @@ $('#ttPerSample').addEventListener('click', function(){
   if (!tt) return;
   if (tt.grid.periods.length && !confirm('Die bisherigen Lektionen durch einen üblichen Schultag ersetzen (8 Lektionen von 08:00 bis 16:00, Mittwochnachmittag frei)?')) return;
   var d = ttNew(slotTool());
+  ttReflow(d.grid, tt.grid.len);
   tt.grid.periods = d.grid.periods; tt.grid.off = d.grid.off;
   note($('#ttTimesMsg'), null); ttChanged(true);
+});
+$('#ttLen').addEventListener('change', function(){
+  if (!tt) return;
+  var len = +this.value;
+  if (LES_LEN.indexOf(len) < 0) return;
+  if (!ttReflow(tt.grid, len)){ note($('#ttTimesMsg'), txt('err', 'So hätte die letzte Lektion vor Mitternacht keinen Platz mehr.')); return ttRenderTimes(); }
+  tt.grid.len = len;
+  note($('#ttTimesMsg'), tt.grid.periods.length ? txt('', 'Alle Lektionen dauern jetzt ' + len + ' Minuten; die Pausen sind gleich geblieben.') : null);
+  ttChanged(true);
 });
 $('#ttOff').addEventListener('click', function(e){
   var b = e.target.closest('button[data-id]');
@@ -2903,10 +3024,12 @@ $('#ttOff').addEventListener('click', function(e){
 $('#ttSet').addEventListener('change', function(e){
   var t = e.target, S = tt && tt.set;
   if (!S) return;
-  if (t.id === 'ttLes') S.lessons = ttInt(t.value, 1, 8) || S.lessons;
-  else if (t.id === 'ttHalves') S.halves = t.checked;
-  else if (t.id === 'ttDbl') S.dbl = t.checked;
-  else if (t.id === 'ttForm') S.form = t.value === 'single' ? 'single' : 'double';
+  if (t.id === 'ttNd' || t.id === 'ttNs'){
+    var nd = t.id === 'ttNd' ? ttInt(t.value, 0, 4) : S.nd, ns = t.id === 'ttNs' ? ttInt(t.value, 0, 6) : S.ns;
+    if (!nd && !ns){ note($('#ttClsMsg'), txt('err', 'Mindestens eine Lektion pro Woche braucht es.')); return ttRenderSet(); }
+    S.nd = nd; S.ns = ns; S.lessons = 2 * nd + ns; note($('#ttClsMsg'), null); ttRenderSet();
+  }
+  else if (t.id === 'ttHalves'){ S.halves = t.checked; ttRenderSet(); }
   else if (t.id === 'ttSubjName'){ S.subj = clean(t.value).slice(0, 30) || 'TTG'; ttRenderLink(); }
   ttChanged(false);
 });
@@ -2920,7 +3043,7 @@ function ttAddClasses(names, grades){
     if (tt.classes.length >= 80) return;
     have[n.toLowerCase()] = true; added++;
     var gr = grades && GRADES.indexOf(grades[i]) >= 0 ? grades[i] : gradeOf(n);
-    tt.classes.push({ id: rid(), name: n, grade: gr, lessons: null, halves: null, same: null, halls: null, form: '', avail: null });
+    tt.classes.push({ id: rid(), name: n, grade: gr, nd: null, ns: null, halves: null, same: null, halls: null, avail: null });
   });
   return { added: added, dup: dup };
 }
@@ -2934,9 +3057,25 @@ $('#ttClsForm').addEventListener('submit', function(e){
   ttChanged(false);
 });
 $('#ttClsFileBtn').addEventListener('click', function(){ $('#ttClsFile').click(); });
-$('#ttClsFile').addEventListener('change', async function(){
+$('#ttClsFile').addEventListener('change', function(){
   var f = this.files && this.files[0];
   this.value = '';
+  if (f) ttReadClassFile(f);
+});
+(function(){
+  var card = $('#ttClasses'), z = $('#ttClsDrop'), depth = 0;
+  function files(e){ return e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') >= 0; }
+  card.addEventListener('dragenter', function(e){ if (!files(e)) return; e.preventDefault(); depth++; z.classList.add('over'); });
+  card.addEventListener('dragover', function(e){ if (!files(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; z.classList.add('over'); });
+  card.addEventListener('dragleave', function(e){ if (!files(e)) return; if (--depth <= 0){ depth = 0; z.classList.remove('over'); } });
+  card.addEventListener('drop', function(e){
+    if (!files(e)) return;
+    e.preventDefault(); e.stopPropagation(); depth = 0; z.classList.remove('over');
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) ttReadClassFile(f);
+  });
+})();
+async function ttReadClassFile(f){
   if (!f || !tt) return;
   try {
     var buf = await f.arrayBuffer(), rows;
@@ -2960,7 +3099,7 @@ $('#ttClsFile').addEventListener('change', async function(){
     note($('#ttClsMsg'), txt('ok', '✓ Aus «' + f.name + '»: ' + plural(res.added, 'Klasse', 'Klassen') + ' hinzugefügt' + (res.dup ? ', ' + res.dup + ' gab es schon' : '') + '.'));
     ttChanged(false);
   } catch (err){ note($('#ttClsMsg'), txt('err', 'Die Liste konnte nicht gelesen werden. ' + (err.message || err))); }
-});
+}
 $('#ttClsList').addEventListener('click', function(e){
   var b = e.target.closest('button[data-act]'), li = b && b.closest('li[data-id]');
   if (!li || !tt) return;
@@ -3048,9 +3187,10 @@ $('#ttHallForm').addEventListener('submit', function(e){
   e.preventDefault();
   if (!tt) return;
   var n = clean($('#ttHallName').value).slice(0, 60);
-  if (!n){ note($('#ttHallMsg'), txt('err', 'Bitte den Namen des Raums eingeben, z. B. Turnhalle A.')); return $('#ttHallName').focus(); }
+  if (!n){ note($('#ttHallMsg'), txt('err', 'Bitte den Namen eingeben, ' + HALL_KINDS[ttKind() || 'mix'].ex + '.')); return $('#ttHallName').focus(); }
   if (tt.halls.length >= 20) return note($('#ttHallMsg'), txt('err', 'Höchstens 20 Räume.'));
-  tt.halls.push({ id: rid(), name: n, type: $('#ttHallType').value, busy: {} });
+  var kd = ttKind();
+  tt.halls.push({ id: rid(), name: n, type: kd && kd !== 'mix' ? kd : $('#ttHallType').value, busy: {} });
   $('#ttHallName').value = ''; note($('#ttHallMsg'), null); $('#ttHallName').focus();
   ttChanged(false);
 });
@@ -3091,12 +3231,14 @@ function ttDlgOpen(kind, id){
   if (kind === 'c'){
     item = tt.classes.filter(function(x){ return x.id === id; })[0]; e = cEff(item, L);
     var go = opt('', item.grade, 'keine Angabe'); GRADES.forEach(function(g){ go += opt(g, item.grade, gradeLabel(g)); });
-    var lo = opt('', item.lessons || '', 'wie oben (' + tt.set.lessons + ')'); for (i = 1; i <= 6; i++) lo += opt(i, item.lessons || '', i);
+    var cnd = item.nd == null ? '' : item.nd, cns = item.ns == null ? '' : item.ns;
+    var lo = opt('', cnd, 'wie oben (' + tt.set.nd + ')'); for (i = 0; i <= 4; i++) lo += opt(i, cnd, i);
+    var lo2 = opt('', cns, 'wie oben (' + tt.set.ns + ')'); for (i = 0; i <= 6; i++) lo2 += opt(i, cns, i);
     h += '<div class="row2 fld"><label>Name<input type="text" id="dName" maxlength="40" value="' + esc(item.name) + '"></label><label>Stufe<select id="dGrade">' + go + '</select></label>' +
-      '<label>' + (subj ? 'Lektionen pro Kind' : 'Lektionen pro Woche') + '<select id="dLes">' + lo + '</select></label>';
+      '<label>Doppellektionen' + (subj ? ' pro Kind' : '') + '<select id="dNd">' + lo + '</select></label><label>Einzellektionen' + (subj ? ' pro Kind' : '') + '<select id="dNs">' + lo2 + '</select></label>';
     if (subj) h += '<label>Halbklassen<select id="dHalves">' + opt('', item.halves == null ? '' : item.halves ? '1' : '0', 'wie oben (' + (tt.set.halves ? 'ja' : 'nein') + ')') + opt('1', item.halves == null ? '' : item.halves ? '1' : '0', 'ja') + opt('0', item.halves == null ? '' : item.halves ? '1' : '0', 'nein') + '</select></label>';
-    else h += '<label>Form<select id="dForm">' + opt('', e.form, 'wie oben (' + (tt.set.form === 'double' ? 'Doppellektionen' : 'Einzellektionen') + ')') + opt('double', e.form, 'Doppellektionen') + opt('single', e.form, 'Einzellektionen') + '</select></label>';
     h += '</div>';
+    if (!subj && e.resp && (e.rf.form === 'double' || e.rf.form === 'single')) h += '<p class="src">In der Antwort ' + ttResp(e.resp) + ': am liebsten ' + (e.rf.form === 'double' ? 'Doppellektionen' : 'Einzellektionen') + '.</p>';
     if (subj){
       var sv = e.same == null ? '' : e.same ? '1' : '0';
       h += '<fieldset id="dSameBox"><legend>Halbklassen</legend><div class="chk"><label><input type="radio" name="dSame" value=""' + (sv === '' ? ' checked' : '') + '> keine Angabe</label><label><input type="radio" name="dSame" value="1"' + (sv === '1' ? ' checked' : '') + '> am liebsten am gleichen Tag, nacheinander</label><label><input type="radio" name="dSame" value="0"' + (sv === '0' ? ' checked' : '') + '> auch an verschiedenen Tagen</label></div></fieldset>';
@@ -3119,7 +3261,7 @@ function ttDlgOpen(kind, id){
   } else {
     item = tt.halls.filter(function(x){ return x.id === id; })[0];
     var to = ''; HALL_TYPES.forEach(function(t){ to += opt(t, item.type, t); });
-    h += '<div class="row2 fld"><label>Name<input type="text" id="dName" maxlength="60" value="' + esc(item.name) + '"></label><label>Art<select id="dType">' + to + '</select></label></div>';
+    h += '<div class="row2 fld"><label>Name<input type="text" id="dName" maxlength="60" value="' + esc(item.name) + '"></label>' + (ttKind() === 'mix' ? '<label>Art<select id="dType">' + to + '</select></label>' : '') + '</div>';
     h += '<span class="wlab">Wann ist der Raum schon fest belegt?</span><p class="src">Antippen markiert eine Lektion als belegt, z. B. durch eine andere Schule oder einen Verein. Dann plant SmartSlots dort nichts.</p>';
     S.vals = Object.assign({}, item.busy || {});
   }
@@ -3170,14 +3312,14 @@ $('#ttDlgForm').addEventListener('submit', function(e){
     var c = tt.classes.filter(function(x){ return x.id === S.id; })[0];
     if (!c) return ttDlgClose();
     if (tt.classes.some(function(x){ return x !== c && x.name.toLowerCase() === name.toLowerCase(); })){ note($('#ttDlgMsg'), txt('err', 'Eine Klasse «' + name + '» gibt es schon.')); return $('#dName').focus(); }
-    c.name = name.slice(0, 40); c.grade = $('#dGrade').value; c.lessons = ttInt($('#dLes').value, 1, 8);
+    var dnd = ttInt($('#dNd').value, 0, 4), dns = ttInt($('#dNs').value, 0, 6);
+    if (!(dnd != null ? dnd : tt.set.nd) && !(dns != null ? dns : tt.set.ns)){ note($('#ttDlgMsg'), txt('err', 'Mindestens eine Lektion pro Woche braucht es.')); return $('#dNs').focus(); }
+    c.name = name.slice(0, 40); c.grade = $('#dGrade').value; c.nd = dnd; c.ns = dns;
     if (ttSubj()){
       var hv = $('#dHalves').value; c.halves = hv === '' ? null : hv === '1';
       var sr = document.querySelector('input[name="dSame"]:checked'), sv = sr && sr.value !== '' ? sr.value === '1' : null, rs = typeof S.e.rf.same === 'boolean' ? S.e.rf.same : null;
       c.same = c.same == null && sv === rs ? null : sv;
     } else {
-      var fv = $('#dForm').value, rf = S.e.rf.form === 'double' || S.e.rf.form === 'single' ? S.e.rf.form : '';
-      c.form = !c.form && fv === rf ? '' : fv;
       var hl = [].map.call(document.querySelectorAll('input[name="dHall"]:checked'), function(x){ return x.value; }), rh = Array.isArray(S.e.rf.halls) ? S.e.rf.halls.map(String) : [];
       if (document.querySelector('input[name="dHall"]')) c.halls = c.halls == null && same(hl.slice().sort(), rh.slice().sort()) ? null : hl;
     }
@@ -3200,7 +3342,7 @@ $('#ttDlgForm').addEventListener('submit', function(e){
   } else {
     var h = tt.halls.filter(function(x){ return x.id === S.id; })[0];
     if (!h) return ttDlgClose();
-    h.name = name.slice(0, 60); h.type = $('#dType').value; h.busy = {};
+    h.name = name.slice(0, 60); if ($('#dType')) h.type = $('#dType').value; h.busy = {};
     Object.keys(S.vals).forEach(function(k){ if (S.vals[k]) h.busy[k] = true; });
   }
   ttDlgClose();
@@ -4694,7 +4836,7 @@ function pollMode(){ return !!(acct.slot && poll.row); }
 
 /* Schritt 1: Datei oder eigene Umfrage */
 function renderSource(){
-  $('#stepLoad .num').textContent = isPlan() ? '4' : '1';
+  $('#stepLoad .num').textContent = isPlan() ? (tt && !ttSubj() ? '5' : '4') : '1';
   $('#ttLink').hidden = true;
   if (isPlan() && tt){
     ['#srcSeg', '#srcFile', '#pollGuest', '#pollForm', '#addSlot', '#resetBtn'].forEach(function(id){ $(id).hidden = true; });
