@@ -453,6 +453,126 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
   .fopt{grid-template-columns:1fr auto}
   .fopt .fmid{grid-column:1 / -1;grid-row:2}
 }
+/* Stundenpläne für Fachlehrpersonen und Räume */
+.ttdlg .dh{font-weight:400;font-size:.8rem;color:var(--warn)}
+.amsg.warn{background:var(--maybe-bg);border-color:var(--maybe)}
+.amsg ul{margin:.3em 0 .4em;padding-left:1.2em}
+.ttperwrap{overflow-x:auto;margin:0 0 10px}
+.ttperwrap,.ttgs,#ttOff,.ttdlg .wkscroll{position:relative}
+.ttper{border-collapse:collapse;font-size:.92rem}
+.ttper th{font-size:.78rem;font-weight:600;color:var(--ink-3);text-align:left;padding:0 10px 4px 0}
+.ttper td{padding:3px 10px 3px 0;vertical-align:middle}
+.ttper td.n{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ttper input[type=time]{min-height:38px;padding:.25em .5em;font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink)}
+.ttper td.g{font-size:.8rem;color:var(--ink-3);white-space:nowrap}
+.ttper td.g.bad{color:var(--warn);font-weight:600}
+.ttset{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.ttset label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;color:var(--ink-2)}
+.ttset label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink);min-height:38px}
+.ttset select,.ttset input[type=text]{min-height:38px;padding:.3em .6em;font:inherit;font-weight:500;color:var(--ink);border:1px solid var(--line-2);border-radius:9px;background:var(--surface)}
+.ttset input[type=text]{width:8em}
+.ttadd{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px;align-items:center}
+.ttadd input[type=text]{flex:1 1 220px;min-width:0;min-height:44px;padding:.45em .8em;font-size:1rem}
+.ttadd select{min-height:44px;padding:.3em .6em;font:inherit}
+.ttadd .btn{min-height:44px}
+.ttnum{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--ink-2)}
+.ttnum input{width:5.5em;min-height:44px;padding:.4em .6em;font:inherit}
+.ttlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.ttlist li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ttlist .tn{font-weight:650;min-width:3.5em}
+.ttlist .tm{flex:1 1 240px;min-width:0;font-size:.85rem;color:var(--ink-2)}
+.ttlist .tm .ok{color:var(--good);font-weight:600}
+.ttlist .tm .no{color:var(--ink-3)}
+.ttlist .tm .bad{color:var(--warn);font-weight:600}
+.ttlist .ta{display:flex;gap:4px;margin-left:auto}
+.ttlist .tempty{display:block;color:var(--ink-3);font-size:.9rem;border-style:dashed;background:none}
+.ttchips{list-style:none;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ttchips li{display:flex;align-items:center;gap:4px;padding:4px 6px 4px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.9rem}
+.ttchips li.none{padding:4px 12px;color:var(--ink-3);border-style:dashed}
+.ttloose{margin:14px 0 0;padding:12px 14px;border:1px solid var(--maybe);border-radius:12px;background:var(--maybe-bg)}
+.ttloose h3{margin:0 0 6px;font-size:.95rem}
+.ttloose ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ttloose li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.9rem}
+.ttloose li select{min-height:34px;font:inherit;font-size:.88rem;padding:.2em .4em}
+.ttrun{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 12px}
+.ttprog{font-size:.88rem;color:var(--ink-2)}
+.ttviewrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+.ttexp{display:flex;gap:8px}
+.ttnotes{margin:8px 0 0;padding-left:1.2em;font-size:.88rem;color:var(--ink-2);display:grid;gap:3px}
+.ttselbar{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--accent-line);border-radius:12px;background:var(--accent-soft);box-shadow:var(--shadow-sm);font-size:.9rem}
+.ttselbar b{font-weight:700}
+.ttselbar .sp{flex:1}
+.ttgrids{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.ttg{border:1px solid var(--line);border-radius:12px;padding:10px 10px 8px;background:var(--surface);break-inside:avoid}
+.ttg h3{margin:0 2px 2px;font-size:.98rem}
+.ttg .gm{margin:0 2px 8px;font-size:.8rem;color:var(--ink-3)}
+.ttg .gm .bad{color:var(--warn);font-weight:600}
+.ttgs{overflow-x:auto}
+.ttt{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}
+.ttt thead th{font-size:.76rem;font-weight:650;color:var(--ink-2);text-align:center}
+.ttt th.wt{width:3.2em;font-size:.68rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink-3);text-align:right;padding-right:3px}
+.ttt td{position:relative;height:38px;padding:0;border-radius:7px;background:var(--surface-2);vertical-align:top}
+.ttt td.off{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--surface-3) 5px 10px)}
+.ttt td.no{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--warn-bg) 5px 10px)}
+.ttt td.busy{background:var(--surface-3)}
+.ttt td.busy::after{content:'belegt';position:absolute;inset:0;display:grid;place-items:center;font-size:.68rem;color:var(--ink-3)}
+.ttt td.tg2{box-shadow:inset 0 0 0 2px var(--yes)}
+.ttt td.tg1{box-shadow:inset 0 0 0 2px var(--maybe)}
+.ttt td.tg0{box-shadow:inset 0 0 0 2px var(--warn);opacity:.75}
+.ttc{display:block;width:100%;min-height:36px;margin:0;padding:2px 3px;border:1px solid var(--accent-line);border-radius:7px;background:var(--accent-soft);color:var(--ink);font:inherit;font-size:.74rem;font-weight:650;line-height:1.15;text-align:center;cursor:pointer;overflow:hidden;overflow-wrap:anywhere}
+.ttc + .ttc{margin-top:2px}
+.ttc.cont{border-top-style:dashed;opacity:.8}
+.ttc .s{display:block;font-weight:500;color:var(--ink-2);font-size:.68rem}
+.ttc.y1{border-color:var(--maybe);background:var(--maybe-bg)}
+.ttc.bad{border-color:var(--warn);background:var(--warn-bg)}
+.ttc.pin::before{content:'📌';font-size:.62rem;margin-right:2px}
+.ttc.sel{outline:3px solid var(--accent);outline-offset:1px}
+.ttgo{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:7px;background:transparent;cursor:pointer;color:transparent;font-size:0}
+.ttgo:focus-visible{outline:3px solid var(--accent)}
+.ttcls{width:100%;border-collapse:collapse;font-size:.88rem}
+.ttcls th{text-align:left;font-size:.76rem;font-weight:600;color:var(--ink-3);padding:4px 8px;border-bottom:1px solid var(--line)}
+.ttcls td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ttcls td.k{font-weight:650;white-space:nowrap}
+.ttcls select{min-height:34px;font:inherit;font-size:.86rem;padding:.2em .4em;max-width:13em}
+.ttcls .bad{color:var(--warn);font-weight:600}
+.ttcls .ti{display:block}
+.ttdlg{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.ttdlg::backdrop{background:rgba(19,35,64,.45)}
+.ttdlg form{padding:18px 20px 16px}
+.ttdlg h2{margin:0 0 12px;font-size:1.15rem}
+.ttdlg .fld{margin:0 0 12px}
+.ttdlg .row2{display:flex;flex-wrap:wrap;gap:10px 16px}
+.ttdlg .row2 > label{display:flex;flex-direction:column;gap:4px;font-size:.84rem;font-weight:600;color:var(--ink-2)}
+.ttdlg .row2 input[type=text],.ttdlg .row2 input[type=number],.ttdlg .row2 select{min-height:40px;padding:.3em .6em;font:inherit;font-weight:500;color:var(--ink);border:1px solid var(--line-2);border-radius:9px;background:var(--surface)}
+.ttdlg .row2 input[type=number]{width:6em}
+.ttdlg fieldset{border:0;margin:0 0 12px;padding:0}
+.ttdlg legend{font-size:.84rem;font-weight:600;color:var(--ink-2);margin:0 0 6px;padding:0}
+.ttdlg .chk{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ttdlg .chk label{display:flex;align-items:center;gap:6px;font-size:.92rem}
+.ttdlg .src{margin:0 0 6px;font-size:.84rem;color:var(--ink-2)}
+.ttav{border-collapse:separate;border-spacing:3px;margin:0 -3px}
+.ttav thead th{font-size:.76rem;font-weight:650;color:var(--ink-2);text-align:center;min-width:44px}
+.ttav th.wt{font-size:.68rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink-3);text-align:right;padding-right:3px}
+.tta{width:100%;min-width:44px;height:34px;border:1px solid var(--good-line);border-radius:8px;background:var(--good-bg);color:var(--good);font-weight:700;cursor:pointer;font-size:.9rem}
+.tta.v1{border-color:var(--maybe);background:var(--maybe-bg);color:var(--maybe)}
+.tta.v0{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+.tta.busy{border-color:var(--line-2);background:var(--surface-3);color:var(--ink-2);font-size:.7rem;font-weight:600}
+.ttav td.off{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--surface-3) 5px 10px);border-radius:8px}
+.ttlegend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;font-size:.8rem;color:var(--ink-2)}
+.ttlegend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;border:1px solid}
+.ttlegend .y{background:var(--good-bg);border-color:var(--good-line)}
+.ttlegend .m{background:var(--maybe-bg);border-color:var(--maybe)}
+.ttlegend .n{background:var(--warn-bg);border-color:var(--warn-line)}
+.ttlegend .b{background:var(--surface-3);border-color:var(--line-2)}
+@media (max-width:640px){
+  .ttgrids{grid-template-columns:1fr}
+  .ttdlg form{padding:16px 14px 14px}
+}
+@media print{
+  .tt:not(#ttPlan),.ttrun,.ttviewrow,.ttselbar,#ttNotes,#ttCheck,.ttdlg{display:none !important}
+  .ttgrids{grid-template-columns:1fr 1fr}
+  .ttc{border:1px solid #999;background:none !important}
+}
 /* Startseite: Werkzeuge */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .tool{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;cursor:pointer;font:inherit;transition:border-color .15s, box-shadow .15s}
@@ -740,6 +860,57 @@ input[type=date],input[type=time]{font:inherit}
   <span class="saved" id="saveState" role="status" aria-live="polite"></span>
 </div>
 <div class="guestbar" id="guestBar" hidden><span>Du arbeitest ohne Konto. Nichts wird gespeichert.</span><button class="btn small" type="button" id="guestLoginBtn">Anmelden oder Konto erstellen</button></div>
+<section class="card tt" id="ttTimes" aria-labelledby="hTtTimes" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">1</span><div><h2 id="hTtTimes">Schulzeiten</h2>
+    <p class="sub">Die Lektionen eurer Schule. Ein üblicher Schultag ist schon eingesetzt: meist reicht es, die Zeiten anzupassen.</p></div></div>
+  <div class="fld"><span id="ttDaysLab">Wochentage</span>
+    <div class="seg wdays" id="ttDays" role="group" aria-labelledby="ttDaysLab"><button type="button" data-d="0">Mo</button><button type="button" data-d="1">Di</button><button type="button" data-d="2">Mi</button><button type="button" data-d="3">Do</button><button type="button" data-d="4">Fr</button><button type="button" data-d="5">Sa</button></div></div>
+  <span class="wlab" id="ttPerLab">Lektionen</span>
+  <div class="ttperwrap"><table class="ttper" aria-labelledby="ttPerLab"><thead><tr><th scope="col">Lektion</th><th scope="col">Beginn</th><th scope="col">Ende</th><th scope="col"><span class="sr">Pause</span></th><th scope="col"><span class="sr">Entfernen</span></th></tr></thead><tbody id="ttPer"></tbody></table></div>
+  <div class="pbtns"><button type="button" class="btn small" id="ttPerAdd">+ Lektion</button><button type="button" class="linkbtn" id="ttPerSample">Üblichen Schultag einsetzen</button></div>
+  <span class="wlab">Wann ist keine Schule?</span>
+  <p class="hint">Antippen sperrt eine Lektion für alle, z. B. den Mittwochnachmittag. Gesperrte Lektionen gibt es im Plan und im Link nicht.</p>
+  <div class="wkscroll" id="ttOff"></div>
+  <div class="amsg" id="ttTimesMsg" role="status" aria-live="polite" hidden></div>
+</section>
+
+<section class="card tt" id="ttClasses" aria-labelledby="hTtCls" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">2</span><div><h2 id="hTtCls">Klassen</h2>
+    <p class="sub" id="ttClsSub"></p></div></div>
+  <div class="ttset" id="ttSet"></div>
+  <form class="ttadd" id="ttClsForm"><label class="sr" for="ttClsName">Klassen hinzufügen</label><input type="text" id="ttClsName" maxlength="400" autocomplete="off" placeholder="z. B. 1a, 1b, 2a, 2b"><button class="btn primary" type="submit">Hinzufügen</button><button class="btn" type="button" id="ttClsFileBtn">Liste hochladen</button><input type="file" id="ttClsFile" accept=".csv,.tsv,.txt,.xlsx,.xls,.ods,text/csv" hidden></form>
+  <p class="hint">Mehrere Klassen mit Komma trennen. Die Stufe liest SmartSlots aus dem Namen (3a → 3. Klasse); sie lässt sich bei «Bearbeiten» ändern. Eine Liste (Excel oder CSV) braucht eine Spalte mit den Klassen.</p>
+  <div class="amsg" id="ttClsMsg" role="status" aria-live="polite" hidden></div>
+  <ul class="ttlist" id="ttClsList"></ul>
+  <div id="ttLoose"></div>
+</section>
+
+<section class="card tt" id="ttStaff" aria-labelledby="hTtStaff" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">3</span><div><h2 id="hTtStaff">Fachlehrpersonen und Zimmer</h2>
+    <p class="sub" id="ttStaffSub"></p></div></div>
+  <form class="ttadd" id="ttStaffForm"><label class="sr" for="ttStaffName">Name</label><input type="text" id="ttStaffName" maxlength="80" autocomplete="off" placeholder="Name, z. B. Eva Keller"><label class="ttnum"><span>Pensum</span><input type="number" id="ttStaffPens" min="0" max="40" inputmode="numeric" placeholder="Lekt."></label><button class="btn primary" type="submit">Hinzufügen</button></form>
+  <div class="amsg" id="ttStaffMsg" role="status" aria-live="polite" hidden></div>
+  <ul class="ttlist" id="ttStaffList"></ul>
+  <div class="amsg" id="ttPens" hidden></div>
+  <label class="check"><input type="checkbox" id="ttStaffLink"> <span>Die Fachlehrpersonen tragen ihre Angaben auch über den Link ein (Zeiten, Pensum, eigene Klasse, Stufen)</span></label>
+  <p class="hint">Erstellst du den Plan selbst als Fachlehrperson, braucht es das nicht: Deine Angaben trägst du hier bei «Bearbeiten» ein.</p>
+  <span class="wlab" id="ttRoomLab">Zimmer</span>
+  <div class="seg" id="ttRoomMode" role="group" aria-labelledby="ttRoomLab"><button type="button" data-m="none">Keine Vorgaben</button><button type="button" data-m="fixed">Feste Zimmer</button><button type="button" data-m="pool">Gemeinsame Zimmer</button></div>
+  <p class="hint" id="ttRoomHint"></p>
+  <div id="ttRoomBox">
+    <ul class="ttchips" id="ttRoomList"></ul>
+    <form class="ttadd" id="ttRoomForm"><label class="sr" for="ttRoomName">Zimmer hinzufügen</label><input type="text" id="ttRoomName" maxlength="60" autocomplete="off" placeholder="z. B. Werkraum"><button class="btn small" type="submit">+ Zimmer</button></form>
+  </div>
+</section>
+
+<section class="card tt" id="ttHalls" aria-labelledby="hTtHalls" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">3</span><div><h2 id="hTtHalls">Räume und Hallen</h2>
+    <p class="sub">Jeden Raum einzeln erfassen, bei einer Dreifachturnhalle also drei Hallen. Bei «Bearbeiten» trägst du ein, wann ein Raum schon fest belegt ist.</p></div></div>
+  <form class="ttadd" id="ttHallForm"><label class="sr" for="ttHallName">Name</label><input type="text" id="ttHallName" maxlength="60" autocomplete="off" placeholder="z. B. Turnhalle A"><label class="sr" for="ttHallType">Art</label><select id="ttHallType"></select><button class="btn primary" type="submit">Hinzufügen</button></form>
+  <div class="amsg" id="ttHallMsg" role="status" aria-live="polite" hidden></div>
+  <ul class="ttlist" id="ttHallList"></ul>
+</section>
+
 <section class="card" id="stepLoad" aria-labelledby="hLoad">
   <div class="card-head"><span class="num" aria-hidden="true">1</span><div><h2 id="hLoad">Antworten einlesen</h2>
     <p class="sub" id="loadSub">Die Antworten der Umfrage als CSV- oder Excel-Datei herunterladen und hier hineinziehen.</p></div></div>
@@ -758,6 +929,12 @@ input[type=date],input[type=time]{font:inherit}
   </div>
   <div id="srcPoll" hidden>
     <div class="amsg" id="pollGuest" hidden><p>Eigene Umfragen gibt es mit einem Konto: Termine vorschlagen, den Link an die Eltern schicken, und jede Antwort erscheint hier automatisch.</p><p><button type="button" class="btn small primary" id="pollLoginBtn">Anmelden oder Konto erstellen</button></p></div>
+    <div id="ttLink" hidden>
+      <label class="fld"><span>Text für die Lehrpersonen <i>(freiwillig)</i></span><textarea id="ttIntro" rows="3" maxlength="2000"></textarea></label>
+      <div class="amsg" id="ttLinkMsg" role="status" aria-live="polite" hidden></div>
+      <div class="pbtns" id="ttMakeRow"><button type="button" class="btn primary" id="ttMake">Link erstellen</button></div>
+      <p class="hint" id="ttLinkHint"></p>
+    </div>
     <form class="pollform" id="pollForm" novalidate hidden>
       <div class="fld" id="pKindRow"><span id="pKindLab">Art der Umfrage</span>
         <div class="seg" id="pKind" role="group" aria-labelledby="pKindLab"><button type="button" data-k="dates" aria-pressed="true">Termine an Tagen</button><button type="button" data-k="week" aria-pressed="false">Wochenplan (Stundenplan)</button></div>
@@ -835,6 +1012,30 @@ input[type=date],input[type=time]{font:inherit}
     </div>
   </div>
 </section>
+
+<section class="card tt" id="ttPlan" aria-labelledby="hTtPlan" hidden>
+  <div class="card-head"><span class="num" aria-hidden="true">5</span><div><h2 id="hTtPlan">Stundenplan</h2>
+    <p class="sub" id="ttPlanSub"></p></div></div>
+  <div class="amsg" id="ttCheck" hidden></div>
+  <div class="ttrun"><button type="button" class="btn primary" id="ttRun">Stundenplan berechnen</button><span class="ttprog" id="ttProg" role="status" aria-live="polite"></span></div>
+  <div class="amsg" id="ttStatus" hidden></div>
+  <details class="hardbox" id="ttNotes" hidden><summary>Hinweise <span class="hcount" id="ttNotesN"></span></summary><ul class="ttnotes" id="ttNotesList"></ul></details>
+  <div class="ttviewrow" id="ttViewRow" hidden>
+    <div class="seg" id="ttView" role="group" aria-label="Ansicht"></div>
+    <span class="ttexp"><button type="button" class="btn small" id="ttCsv">Tabelle (CSV)</button><button type="button" class="btn small" id="ttPrint">Drucken</button></span>
+  </div>
+  <div class="ttselbar" id="ttSel" role="status" aria-live="polite" hidden></div>
+  <div id="ttOut"></div>
+</section>
+
+<dialog class="ttdlg" id="ttDlg" aria-labelledby="ttDlgTitle">
+  <form method="dialog" id="ttDlgForm">
+    <h2 id="ttDlgTitle"></h2>
+    <div id="ttDlgBody"></div>
+    <div class="amsg" id="ttDlgMsg" role="alert" hidden></div>
+    <div class="pbtns"><button class="btn primary" type="submit" value="ok" id="ttDlgOk">Speichern</button><button class="btn" type="button" id="ttDlgCancel">Abbrechen</button></div>
+  </form>
+</dialog>
 
 <section class="card" id="stepFind" aria-labelledby="hFind" hidden>
   <div class="card-head"><span class="num" aria-hidden="true">2</span><div><h2 id="hFind">Auswertung</h2>
@@ -1249,6 +1450,7 @@ function testHook(){
   window.__eg.pollNow = function(){ return refreshPoll(true); };
   window.__eg.state = function(){ return state; };
   window.__eg.ed = function(){ return poll.ed; };
+  window.__eg.tt = function(){ return tt; };
 }
 
 /* ---------- Zustand ---------- */
@@ -1725,7 +1927,14 @@ function dayMeta(d){
   return '<b>' + esc(daySpan(d)) + '</b> · ' + plural(d.talks, 'Gespräch', 'Gespräche') + ' · ' + (d.gaps ? plural(d.gaps, 'Lücke', 'Lücken') : 'ohne Lücke');
 }
 function renderAll(){
-  var on = !!state, find = isFind();
+  var on = !!state, find = isFind(), pl = isPlan() && !!tt;
+  ['#ttTimes', '#ttClasses', '#ttPlan'].forEach(function(id){ $(id).hidden = !pl; });
+  if (!pl){ $('#ttStaff').hidden = $('#ttHalls').hidden = true; }
+  if (pl){
+    $('#stepPlan').hidden = $('#stepGrid').hidden = $('#stepFind').hidden = $('#resetBtn').hidden = true;
+    renderSource(); ttRenderAll();
+    return;
+  }
   $('#stepPlan').hidden = !on || find; $('#stepGrid').hidden = !on || find; $('#resetBtn').hidden = !on || find;
   $('#stepFind').hidden = !on || !find;
   renderSource();
@@ -1842,6 +2051,1248 @@ $('#stepFind').addEventListener('click', async function(e){
   save(); renderFind(); renderPollView();
   note($('#findMsg'), j >= 0 ? txt('ok', '✓ Festgelegt: ' + optLong(state.slots[j]) + '.' + (poll.row ? ' Wer den Link öffnet, sieht jetzt diesen Termin.' : '')) : txt('', 'Die Festlegung ist aufgehoben.'));
 });
+
+/* ---------- Stundenpläne für Fachlehrpersonen (z. B. TTG) und Räume (z. B. Turnhallen) ----------
+   Ein Plan steht in data.plan des SmartSlots: Schulzeiten, Klassen, Fachlehrpersonen und Zimmer bzw. Räume.
+   Über den Link tragen die Klassenlehrpersonen (und auf Wunsch die Fachlehrpersonen) ein, wann es passt:
+   das Raster steht in poll_responses.answers, die übrigen Angaben in poll_responses.info.
+   Berechnet wird im Browser (simulated annealing), von Hand verschobene Lektionen bleiben fest (Stecknadel). */
+var tt = null, ttJob = null, ttView = '', ttSel = null, ttSigResp = '', ttSyncT = 0, ttDlgS = null;
+var TT_HARD = 1000;
+var GRADES = ['KG', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+var HALL_TYPES = ['Turnhalle', 'Gruppenraum', 'Bibliothek', 'Mehrzweckraum', 'Singsaal', 'anderer Raum'];
+function isPlan(){ var t = slotTool(); return t === 'subject' || t === 'room'; }
+function ttSubj(){ return slotTool() === 'subject'; }
+function ttName(){ return clean(tt && tt.set.subj) || 'TTG'; }
+function gradeLabel(g){ return g === 'KG' ? 'Kindergarten' : g ? g + '. Klasse' : ''; }
+function gradeShort(g){ return g === 'KG' ? 'KG' : g ? g + '.' : ''; }
+function gradeOf(name){ var n = clean(name), m = /(\d)/.exec(n); return /^(kg|kiga|kindergarten)/i.test(n) ? 'KG' : m && m[1] !== '0' ? m[1] : ''; }
+function ttInt(v, lo, hi){ var n = Math.round(+v); return v === '' || v == null || isNaN(n) ? null : Math.max(lo, Math.min(hi, n)); }
+function ttStable(o){
+  if (Array.isArray(o)) return '[' + o.map(ttStable).join(',') + ']';
+  if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(function(k){ return JSON.stringify(k) + ':' + ttStable(o[k]); }).join(',') + '}';
+  return JSON.stringify(o === undefined ? null : o);
+}
+function ttHash(s){ var h = 5381; for (var i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function ttCompact(a){ var o = {}; Object.keys(a || {}).forEach(function(k){ var v = a[k]; if (v === 0 || v === 1) o[k] = v; }); return o; }
+
+function ttNew(tool){
+  var ps = SCHOOL_DAY.map(function(x){ return { id: rid(), from: x[0], to: x[1] }; }), off = {};
+  ps.forEach(function(p){ if (hm(p.from) >= 720) off['2-' + p.id] = true; });   // Mittwochnachmittag schulfrei
+  return { v: 1, grid: { days: [0, 1, 2, 3, 4], periods: ps, off: off }, classes: [], staff: [], rooms: [], roomMode: 'none', halls: [],
+    set: tool === 'subject' ? { subj: 'TTG', lessons: 2, halves: true, dbl: true, staffLink: false } : { lessons: 3, form: 'double' },
+    intro: '', pins: {}, pinT: {}, map: {}, res: null };
+}
+function ttRestore(p, tool){
+  var d = ttNew(tool);
+  if (!p || typeof p !== 'object') return d;
+  function arr(a){ return Array.isArray(a) ? a.filter(function(x){ return x && typeof x === 'object' && x.id; }) : []; }
+  function obj(o){ return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+  if (p.grid && Array.isArray(p.grid.periods)){
+    var days = (Array.isArray(p.grid.days) ? p.grid.days : []).map(Number).filter(function(x, i, a){ return x >= 0 && x <= 5 && a.indexOf(x) === i; }).sort();
+    d.grid = { days: days.length ? days : [0, 1, 2, 3, 4], periods: p.grid.periods.filter(function(x){ return x && x.id && hm(x.from) >= 0 && hm(x.to) > hm(x.from); })
+      .map(function(x){ return { id: String(x.id), from: hhmm(hm(x.from)), to: hhmm(hm(x.to)) }; }), off: obj(p.grid.off) };
+  }
+  d.classes = arr(p.classes).map(function(c){ return { id: String(c.id), name: clean(c.name).slice(0, 40) || 'Klasse', grade: GRADES.indexOf(c.grade) >= 0 ? c.grade : '',
+    lessons: ttInt(c.lessons, 1, 8), halves: typeof c.halves === 'boolean' ? c.halves : null, same: typeof c.same === 'boolean' ? c.same : null,
+    halls: Array.isArray(c.halls) ? c.halls.map(String) : null, form: c.form === 'double' || c.form === 'single' ? c.form : '', avail: c.avail && typeof c.avail === 'object' ? ttCompact(c.avail) : null }; });
+  d.staff = arr(p.staff).map(function(s){ return { id: String(s.id), name: clean(s.name).slice(0, 80) || 'Lehrperson', pensum: ttInt(s.pensum, 0, 40),
+    own: s.own == null ? null : String(s.own), only: typeof s.only === 'boolean' ? s.only : null, grades: Array.isArray(s.grades) ? s.grades.filter(function(g){ return GRADES.indexOf(g) >= 0; }) : null,
+    room: s.room ? String(s.room) : '', avail: s.avail && typeof s.avail === 'object' ? ttCompact(s.avail) : null }; });
+  d.rooms = arr(p.rooms).map(function(r){ return { id: String(r.id), name: clean(r.name).slice(0, 60) || 'Zimmer' }; });
+  d.roomMode = /^(none|fixed|pool)$/.test(p.roomMode) ? p.roomMode : 'none';
+  d.halls = arr(p.halls).map(function(h){ return { id: String(h.id), name: clean(h.name).slice(0, 60) || 'Raum', type: HALL_TYPES.indexOf(h.type) >= 0 ? h.type : HALL_TYPES[0], busy: obj(h.busy) }; });
+  var s = obj(p.set);
+  if (tool === 'subject') d.set = { subj: clean(s.subj).slice(0, 30) || 'TTG', lessons: ttInt(s.lessons, 1, 8) || 2, halves: s.halves !== false, dbl: s.dbl !== false, staffLink: !!s.staffLink };
+  else d.set = { lessons: ttInt(s.lessons, 1, 8) || 3, form: s.form === 'single' ? 'single' : 'double' };
+  d.intro = typeof p.intro === 'string' ? p.intro.slice(0, 2000) : '';
+  d.pins = obj(p.pins); d.pinT = obj(p.pinT); d.map = obj(p.map);
+  d.res = p.res && typeof p.res === 'object' && p.res.units ? p.res : null;
+  return d;
+}
+
+/* ---------- Raster: Tage × Lektionen ---------- */
+function ttPeriods(){ return tt.grid.periods.slice().sort(function(a, b){ return hm(a.from) - hm(b.from); }); }
+function ttGeo(){
+  var days = tt.grid.days.slice().sort(), ps = ttPeriods(), cells = [], idx = {};
+  days.forEach(function(d, di){ ps.forEach(function(p, pi){ var id = d + '-' + p.id; idx[id] = cells.length; cells.push({ id: id, d: d, di: di, pi: pi, p: p, off: !!tt.grid.off[id] }); }); });
+  /* Doppellektion: zwei Lektionen am gleichen Tag direkt nacheinander, höchstens 30 Minuten Pause dazwischen */
+  var next = cells.map(function(c, i){ var n = cells[i + 1]; return n && n.di === c.di && !c.off && !n.off && hm(n.p.from) - hm(c.p.to) <= 30 ? i + 1 : -1; });
+  return { days: days, ps: ps, nP: ps.length, cells: cells, idx: idx, next: next };
+}
+function ttSlots(g){ return g.cells.filter(function(c){ return !c.off; }).map(function(c){ return { id: c.id, wd: c.d, day: WD_NAMES[c.d], from: c.p.from, to: c.p.to, time: c.p.from + '–' + c.p.to }; }); }
+function ttCellTxt(c){ return WD_SHORT[c.d] + ' ' + c.p.from; }
+function ttSpanTxt(M, s, len){ var a = M.g.cells[s], b = M.g.cells[s + len - 1]; return WD_SHORT[a.d] + ' ' + a.p.from + '–' + b.p.to; }
+
+/* ---------- Antworten den Klassen und Lehrpersonen zuordnen (die neuste gilt) ---------- */
+function ttInfo(r){ return r && r.info && typeof r.info === 'object' ? r.info : {}; }
+function ttLinks(){
+  var L = { cls: {}, stf: {}, dup: {}, loose: [], skip: [] }, byC = {}, byS = {};
+  tt.classes.forEach(function(c){ byC[c.id] = c; });
+  if (ttSubj()) tt.staff.forEach(function(s){ byS[s.id] = s; });
+  poll.resp.slice().sort(function(a, b){ return a.updated_at < b.updated_at ? -1 : a.updated_at > b.updated_at ? 1 : 0; }).forEach(function(r){
+    var m = tt.map[r.id], f = ttInfo(r);
+    if (m === 'x') return L.skip.push(r);
+    var tg = m || (f.role === 'staff' ? 's:' : 'c:') + (f.ref || ''), id = tg.slice(2);
+    var into = tg.charAt(0) === 'c' && byC[id] ? L.cls : tg.charAt(0) === 's' && byS[id] ? L.stf : null;
+    if (!into) return L.loose.push(r);
+    if (into[id]) L.dup[id] = (L.dup[id] || 1) + 1;
+    into[id] = r;
+  });
+  return L;
+}
+function ttAns(r){ var o = {}, a = r && r.answers || {}; Object.keys(a).forEach(function(k){ o[k] = a[k] === 2 ? 2 : a[k] === 1 ? 1 : 0; }); return o; }
+/* was gilt: von Hand Eingetragenes vor den Angaben aus der Antwort */
+function cEff(c, L){
+  var r = L.cls[c.id], f = ttInfo(r), S = tt.set;
+  return { lessons: c.lessons || S.lessons, halves: c.halves != null ? c.halves : !!S.halves,
+    same: c.same != null ? c.same : typeof f.same === 'boolean' ? f.same : null,
+    halls: Array.isArray(c.halls) ? c.halls : Array.isArray(f.halls) ? f.halls.map(String) : [],
+    form: c.form || (f.form === 'double' || f.form === 'single' ? f.form : ''),
+    avail: c.avail || (r ? ttCompact(ttAns(r)) : null), resp: r || null, rf: f };
+}
+function sEff(s, L){
+  var r = L.stf[s.id], f = ttInfo(r), fp = ttInt(f.pensum, 0, 40);
+  return { pensum: s.pensum != null ? s.pensum : fp, own: s.own != null ? s.own : f.own ? String(f.own) : '', only: s.only != null ? s.only : !!f.only,
+    grades: Array.isArray(s.grades) ? s.grades : Array.isArray(f.grades) ? f.grades.filter(function(g){ return GRADES.indexOf(g) >= 0; }) : [],
+    avail: s.avail || (r ? ttCompact(ttAns(r)) : null), resp: r || null, rf: f };
+}
+
+/* ---------- Modell für die Berechnung ---------- */
+function ttModel(L){
+  var g = ttGeo(), subj = ttSubj(), nC = g.cells.length, C = tt.classes, R = subj ? tt.staff : tt.halls;
+  var M = { subj: subj, g: g, nC: nC, C: C, R: R, units: [], cu: [], cidx: {}, ridx: {} };
+  C.forEach(function(c, i){ M.cidx[c.id] = i; });
+  R.forEach(function(r, i){ M.ridx[r.id] = i; });
+  M.ok = { 1: new Uint8Array(nC), 2: new Uint8Array(nC) }; M.starts = { 1: [], 2: [] };
+  g.cells.forEach(function(c, i){ if (!c.off){ M.ok[1][i] = 1; M.starts[1].push(i); if (g.next[i] >= 0){ M.ok[2][i] = 1; M.starts[2].push(i); } } });
+  function av(a){ var x = new Int8Array(nC).fill(2); if (a) g.cells.forEach(function(c, i){ if (a[c.id] === 0 || a[c.id] === 1) x[i] = a[c.id]; }); return x; }
+  M.ce = C.map(function(c){ return cEff(c, L); });
+  M.cav = M.ce.map(function(e){ return av(e.avail); });
+  if (subj){
+    M.se = R.map(function(s){ return sEff(s, L); });
+    M.rav = M.se.map(function(e){ return av(e.avail); });
+    M.pens = M.se.map(function(e){ return e.pensum == null ? -1 : e.pensum; });
+    M.grd = M.se.map(function(e){ return e.grades.length ? e.grades : null; });
+    var rix = {};
+    tt.rooms.forEach(function(x, i){ rix[x.id] = i; });
+    M.nRooms = tt.rooms.length;
+    M.rm = tt.roomMode === 'fixed' || (tt.roomMode === 'pool' && M.nRooms) ? tt.roomMode : 'none';
+    M.roomOf = R.map(function(s){ return M.rm === 'fixed' && s.room in rix ? rix[s.room] : -1; });
+    M.roomCnt = new Int16Array(Math.max(1, M.nRooms));
+    M.dom = C.map(function(c){
+      var pin = tt.pinT[c.id];
+      if (pin in M.ridx) return [M.ridx[pin]];
+      var own = [], d = [];
+      M.se.forEach(function(e, r){ if (e.own === c.id) own.push(r); else if (!e.only) d.push(r); });
+      return own.length ? own : d;
+    });
+  } else {
+    M.rav = R.map(function(h){ var x = new Int8Array(nC).fill(2); Object.keys(h.busy || {}).forEach(function(k){ if (h.busy[k] && k in g.idx) x[g.idx[k]] = 0; }); return x; });
+    M.wish = M.ce.map(function(e){ var w = e.halls.filter(function(id){ return id in M.ridx; }).map(function(id){ return M.ridx[id]; }); return w.length && w.length < R.length ? w : null; });
+    M.occC = new Int16Array(Math.max(1, C.length * nC));
+  }
+  C.forEach(function(c, ci){
+    var e = M.ce[ci], list = [], n = Math.max(1, Math.min(8, e.lessons)), d, s1, b;
+    if (subj){
+      var nH = e.halves ? 2 : 1;
+      d = tt.set.dbl !== false ? Math.floor(n / 2) : 0; s1 = n - 2 * d;
+      for (var h = 0; h < nH; h++){ b = 0; for (var k = 0; k < d; k++) list.push({ c: ci, half: nH > 1 ? h : -1, len: 2, key: c.id + ':' + h + ':' + b++ }); for (k = 0; k < s1; k++) list.push({ c: ci, half: nH > 1 ? h : -1, len: 1, key: c.id + ':' + h + ':' + b++ }); }
+    } else {
+      d = (e.form || tt.set.form) === 'double' ? Math.floor(n / 2) : 0; s1 = n - 2 * d; b = 0;
+      for (k = 0; k < d; k++) list.push({ c: ci, half: -1, len: 2, key: c.id + ':' + b++ });
+      for (k = 0; k < s1; k++) list.push({ c: ci, half: -1, len: 1, key: c.id + ':' + b++ });
+    }
+    M.cu[ci] = [];
+    list.forEach(function(u){ M.cu[ci].push(M.units.length); M.units.push(u); });
+  });
+  M.units.forEach(function(u){
+    var p = tt.pins[u.key], s = p ? g.idx[p.cell] : null;
+    u.pin = s != null && M.ok[u.len][s] ? s : -1;
+    u.pinR = !subj && u.pin >= 0 && p.r in M.ridx ? M.ridx[p.r] : -1;
+  });
+  M.occ = new Int16Array(Math.max(1, R.length * nC));
+  M.load = new Int16Array(Math.max(1, R.length));
+  M.dayCnt = new Int16Array(Math.max(1, g.days.length));
+  return M;
+}
+function ttNeed(M){ return M.units.reduce(function(a, u){ return a + u.len; }, 0); }
+/* wie viel hat höchstens Platz: Lektionen und Doppellektionen (ohne Überlappung) bei einem Raster mit Sperren */
+function ttCap(M, av){
+  var g = M.g, cells = 0, dbl = 0, run = 0;
+  for (var i = 0; i < g.cells.length; i++){
+    var free = !g.cells[i].off && !(av && av[i] === 0);
+    if (!free){ run = 0; continue; }
+    cells++; run++;
+    var n = g.next[i];
+    if (n < 0 || (av && av[n] === 0)){ dbl += Math.floor(run / 2); run = 0; }
+  }
+  return { cells: cells, dbl: dbl };
+}
+/* geht es überhaupt auf? Hinweise vor dem Berechnen */
+function ttCapNotes(M){
+  var out = [], nD = 0, nL = ttNeed(M);
+  M.units.forEach(function(u){ if (u.len === 2) nD++; });
+  function capTxt(c){ return nD ? plural(c.dbl, 'Doppellektion', 'Doppellektionen') : plural(c.cells, 'Lektion', 'Lektionen'); }
+  function short(c, n){ return nD ? c.dbl < n.d || c.cells < n.l : c.cells < n.l; }
+  M.C.forEach(function(c, ci){
+    var cap = ttCap(M, M.cav[ci]), d = 0, l = 0;
+    M.cu[ci].forEach(function(u){ l += M.units[u].len; if (M.units[u].len === 2) d++; });
+    var halves = M.subj && M.ce[ci].halves;
+    /* Halbklassen können nicht gleichzeitig: alle Lektionen der Klasse brauchen eigene Zeiten */
+    if (short(cap, { d: d, l: l })) out.push(c.name + ': Zu den angegebenen Zeiten haben nur ' + capTxt(cap) + ' Platz, gebraucht werden ' + (d ? plural(d, 'Doppellektion', 'Doppellektionen') : plural(l, 'Lektion', 'Lektionen')) + (halves ? ' (beide Halbklassen)' : '') + '.');
+  });
+  var tot = { cells: 0, dbl: 0 };
+  M.R.forEach(function(r, ri){
+    var cap = ttCap(M, M.rav[ri]);
+    tot.cells += cap.cells; tot.dbl += cap.dbl;
+    if (M.subj && M.pens[ri] > 0 && (nD ? 2 * cap.dbl : cap.cells) < M.pens[ri]) out.push(r.name + ': Pensum ' + M.pens[ri] + ', zu den angegebenen Zeiten haben aber nur ' + capTxt(cap) + ' Platz.');
+  });
+  if (short(tot, { d: nD, l: nL })) out.push((M.subj ? 'Die Fachlehrpersonen haben' : 'In den Räumen haben') + ' zusammen höchstens ' + capTxt(tot) + ' Platz, gebraucht werden ' + (nD ? plural(nD, 'Doppellektion', 'Doppellektionen') : plural(nL, 'Lektion', 'Lektionen')) + '.' + (M.subj ? '' : ' Mehr Räume erfassen oder feste Belegungen lösen.'));
+  if (M.subj && M.rm === 'pool'){
+    var one = ttCap(M, null), pc = { cells: one.cells * M.nRooms, dbl: one.dbl * M.nRooms };
+    if (short(pc, { d: nD, l: nL })) out.push('In ' + plural(M.nRooms, 'Zimmer', 'Zimmern') + ' haben höchstens ' + capTxt(pc) + ' Platz, gebraucht werden ' + (nD ? plural(nD, 'Doppellektion', 'Doppellektionen') : plural(nL, 'Lektion', 'Lektionen')) + '. Mehr Zimmer erfassen oder mehr Lektionen pro Tag freigeben.');
+  }
+  if (M.subj && M.rm === 'fixed'){
+    tt.rooms.forEach(function(rm, k){
+      var who = M.R.filter(function(s, ri){ return M.roomOf[ri] === k; }), pens = 0, one = ttCap(M, null);
+      who.forEach(function(s){ var ri = M.ridx[s.id]; if (M.pens[ri] > 0) pens += M.pens[ri]; });
+      if (who.length > 1 && pens > (nD ? 2 * one.dbl : one.cells)) out.push('Zimmer ' + rm.name + ': ' + who.map(function(s){ return s.name; }).join(' und ') + ' haben zusammen ' + pens + ' Lektionen Pensum, im Zimmer haben aber höchstens ' + capTxt(one) + ' Platz.');
+    });
+  }
+  return out;
+}
+
+/* ---------- Kosten: Verstösse kosten TT_HARD, Wünsche weniger ---------- */
+function ttCost(M, X){
+  var g = M.g, nC = M.nC, nP = g.nP, occ = M.occ, U = M.units, cost = 0, i, u, k, x, r, ci, un, s, a;
+  occ.fill(0);
+  if (M.subj){
+    var load = M.load; load.fill(0);
+    for (u = 0; u < U.length; u++){
+      un = U[u]; ci = un.c; r = X.T[ci]; s = X.S[u];
+      if (r < 0 || s < 0){ cost += TT_HARD * un.len; continue; }
+      var ca = M.cav[ci], ra = M.rav[r], base = r * nC;
+      for (k = 0; k < un.len; k++){ x = s + k; occ[base + x]++; a = ca[x]; cost += a === 0 ? TT_HARD : a === 1 ? 8 : 0; a = ra[x]; cost += a === 0 ? TT_HARD : a === 1 ? 8 : 0; }
+      load[r] += un.len;
+    }
+    for (i = 0; i < occ.length; i++) if (occ[i] > 1) cost += TT_HARD * (occ[i] - 1);
+    var nR = M.R.length;
+    if (M.rm === 'fixed'){
+      for (x = 0; x < nC; x++){ var rc = M.roomCnt; rc.fill(0); for (r = 0; r < nR; r++) if (M.roomOf[r] >= 0 && occ[r * nC + x]) rc[M.roomOf[r]]++; for (k = 0; k < M.nRooms; k++) if (rc[k] > 1) cost += TT_HARD * (rc[k] - 1); }
+    } else if (M.rm === 'pool'){
+      for (x = 0; x < nC; x++){ var cnt = 0; for (r = 0; r < nR; r++) if (occ[r * nC + x]) cnt++; if (cnt > M.nRooms) cost += TT_HARD * (cnt - M.nRooms); }
+    }
+    for (r = 0; r < nR; r++) if (M.pens[r] >= 0) cost += 40 * Math.abs(load[r] - M.pens[r]);
+    for (ci = 0; ci < M.C.length; ci++){
+      r = X.T[ci];
+      if (r >= 0 && M.grd[r] && M.C[ci].grade && M.grd[r].indexOf(M.C[ci].grade) < 0) cost += 30;
+      var cu = M.cu[ci], e = M.ce[ci];
+      if (e.halves && cu.length > 1){
+        var w = e.same === true ? 40 : e.same === null ? 6 : 0, wg = e.same === true ? 8 : e.same === null ? 2 : 0;
+        if (w){
+          var mask = 0, nd = 0, mn = 1e9, mx = -1, tot = 0;
+          for (k = 0; k < cu.length; k++){ s = X.S[cu[k]]; if (s < 0) continue; mask |= 1 << g.cells[s].di; mn = Math.min(mn, s); mx = Math.max(mx, s + U[cu[k]].len); tot += U[cu[k]].len; }
+          for (k = mask; k; k &= k - 1) nd++;
+          if (nd > 1) cost += w * (nd - 1); else if (mx - mn > tot) cost += wg * (mx - mn - tot);
+        }
+      }
+    }
+    /* Fachlehrpersonen: wenige Tage, keine Lücken */
+    for (r = 0; r < nR; r++) for (var di = 0; di < g.days.length; di++){
+      var first = -1, last = -1, n = 0, b0 = r * nC + di * nP;
+      for (var pi = 0; pi < nP; pi++) if (occ[b0 + pi]){ if (first < 0) first = pi; last = pi; n++; }
+      if (n) cost += 3 + 5 * (last - first + 1 - n);
+    }
+  } else {
+    var occC = M.occC; occC.fill(0);
+    for (u = 0; u < U.length; u++){
+      un = U[u]; ci = un.c; r = X.R[u]; s = X.S[u];
+      if (r < 0 || s < 0){ cost += TT_HARD * un.len; continue; }
+      var cav = M.cav[ci], hav = M.rav[r];
+      for (k = 0; k < un.len; k++){ x = s + k; occ[r * nC + x]++; occC[ci * nC + x]++; a = cav[x]; cost += a === 0 ? TT_HARD : a === 1 ? 8 : 0; if (hav[x] === 0) cost += TT_HARD; }
+      if (M.wish[ci] && M.wish[ci].indexOf(r) < 0) cost += 5;
+    }
+    for (i = 0; i < occ.length; i++) if (occ[i] > 1) cost += TT_HARD * (occ[i] - 1);
+    for (i = 0; i < occC.length; i++) if (occC[i] > 1) cost += TT_HARD * (occC[i] - 1);
+    var dc = M.dayCnt;
+    for (ci = 0; ci < M.C.length; ci++){
+      var cl = M.cu[ci]; if (cl.length < 2) continue;
+      dc.fill(0);
+      for (k = 0; k < cl.length; k++){ s = X.S[cl[k]]; if (s >= 0) dc[g.cells[s].di]++; }
+      for (k = 0; k < dc.length; k++) if (dc[k] > 1) cost += 30 * (dc[k] - 1);
+      var hs = 0, seen = 0;
+      for (k = 0; k < cl.length; k++){ r = X.R[cl[k]]; if (r >= 0 && r < 30 && !(seen & (1 << r))){ seen |= 1 << r; hs++; } }
+      if (hs > 1) cost += 2 * (hs - 1);
+    }
+  }
+  return cost;
+}
+
+/* ---------- Suche ---------- */
+function ttRng(seed){ return function(){ seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function ttPick(a, rnd){ return a[Math.floor(rnd() * a.length)]; }
+function ttX(M){ return { T: new Int16Array(Math.max(1, M.C.length)).fill(-1), R: new Int16Array(Math.max(1, M.units.length)).fill(-1), S: new Int16Array(Math.max(1, M.units.length)).fill(-1) }; }
+function ttCopy(X){ return { T: X.T.slice(), R: X.R.slice(), S: X.S.slice() }; }
+function ttInit(M, rnd){
+  var X = ttX(M);
+  if (M.subj) M.C.forEach(function(c, ci){ var d = M.dom[ci]; X.T[ci] = d.length ? ttPick(d, rnd) : -1; });
+  M.units.forEach(function(u, i){
+    var st = M.starts[u.len];
+    X.S[i] = u.pin >= 0 ? u.pin : st.length ? ttPick(st, rnd) : -1;
+    if (!M.subj) X.R[i] = u.pinR >= 0 ? u.pinR : !M.R.length ? -1 : M.wish[u.c] ? ttPick(M.wish[u.c], rnd) : Math.floor(rnd() * M.R.length);
+  });
+  return X;
+}
+function ttMove(M, X, rnd, free, freeC){
+  var U = M.units, r = rnd(), u, un, old, nw, w, ow;
+  if (M.subj && r < 0.15 && freeC.length){
+    var ci = ttPick(freeC, rnd), oT = X.T[ci], nT = ttPick(M.dom[ci], rnd);
+    if (nT === oT) return null;
+    X.T[ci] = nT; return function(){ X.T[ci] = oT; };
+  }
+  if (M.subj && r < 0.24 && freeC.length > 1){
+    var a = ttPick(freeC, rnd), b = ttPick(freeC, rnd), ta = X.T[a], tb = X.T[b];
+    if (a === b || ta === tb || M.dom[a].indexOf(tb) < 0 || M.dom[b].indexOf(ta) < 0) return null;
+    X.T[a] = tb; X.T[b] = ta; return function(){ X.T[a] = ta; X.T[b] = tb; };
+  }
+  if (!free.length) return null;
+  u = ttPick(free, rnd); un = U[u]; old = X.S[u];
+  if (!M.subj && r < 0.2 && M.R.length > 1){
+    var oR = X.R[u], nR = M.wish[un.c] && rnd() < 0.6 ? ttPick(M.wish[un.c], rnd) : Math.floor(rnd() * M.R.length);
+    if (nR === oR) return null;
+    X.R[u] = nR; return function(){ X.R[u] = oR; };
+  }
+  if (r < 0.4){
+    /* direkt vor oder nach eine andere Lektion derselben Klasse (Halbklassen nacheinander) */
+    var sib = M.cu[un.c], v = ttPick(sib, rnd);
+    if (v === u || X.S[v] < 0) return null;
+    nw = rnd() < 0.5 ? X.S[v] + U[v].len : X.S[v] - un.len;
+    if (!M.subj){ nw = ttPick(M.starts[un.len], rnd); }
+    else if (nw < 0 || nw >= M.nC || !M.ok[un.len][nw] || M.g.cells[nw].di !== M.g.cells[X.S[v]].di) return null;
+  } else if (r < 0.52 && free.length > 1){
+    w = ttPick(free, rnd);
+    if (w === u || U[w].len !== un.len) return null;
+    ow = X.S[w];
+    if (M.subj){ X.S[w] = old; X.S[u] = ow; return function(){ X.S[u] = old; X.S[w] = ow; }; }
+    var oRu = X.R[u], oRw = X.R[w];
+    X.S[w] = old; X.S[u] = ow; X.R[w] = oRu; X.R[u] = oRw;
+    return function(){ X.S[u] = old; X.S[w] = ow; X.R[u] = oRu; X.R[w] = oRw; };
+  } else if (!M.subj && r < 0.66 && M.R.length > 1){
+    var oR2 = X.R[u];
+    nw = ttPick(M.starts[un.len], rnd);
+    X.S[u] = nw; X.R[u] = Math.floor(rnd() * M.R.length);
+    return function(){ X.S[u] = old; X.R[u] = oR2; };
+  } else nw = ttPick(M.starts[un.len], rnd);
+  if (nw === old || nw == null) return null;
+  X.S[u] = nw; return function(){ X.S[u] = old; };
+}
+function ttSearch(M, seed, iters, X0){
+  var rnd = ttRng(seed), X = X0 ? ttCopy(X0) : ttInit(M, rnd);
+  if (X0){
+    M.units.forEach(function(u, k){ if (u.pin >= 0) X.S[k] = u.pin; if (u.pinR >= 0) X.R[k] = u.pinR; });
+    if (M.subj) M.C.forEach(function(c, ci){ var d = M.dom[ci]; if (d.indexOf(X.T[ci]) < 0) X.T[ci] = d.length ? ttPick(d, rnd) : -1; });
+  }
+  var cur = ttCost(M, X), best = ttCopy(X), bestC = cur, i = 0, T0 = X0 ? 12 : 60, T1 = 0.3;
+  var free = [], freeC = [];
+  M.units.forEach(function(u, k){ if (u.pin < 0 && M.starts[u.len].length) free.push(k); });
+  if (M.subj) M.C.forEach(function(c, k){ if (M.dom[k].length > 1) freeC.push(k); });
+  return {
+    step: function(n){
+      for (var e = Math.min(iters, i + n); i < e; i++){
+        var undo = ttMove(M, X, rnd, free, freeC);
+        if (!undo) continue;
+        var c2 = ttCost(M, X), T = T0 * Math.pow(T1 / T0, i / iters);
+        if (c2 <= cur || rnd() < Math.exp((cur - c2) / T)){ cur = c2; if (cur < bestC){ bestC = cur; best = ttCopy(X); } }
+        else undo();
+      }
+      return i >= iters;
+    },
+    best: function(){ return { X: best, cost: bestC }; },
+    prog: function(){ return i / iters; }
+  };
+}
+/* gespeichertes Ergebnis auf das aktuelle Modell legen */
+function ttCurX(M){
+  var R = tt.res;
+  if (!R || !R.units) return null;
+  var X = ttX(M), miss = 0;
+  M.units.forEach(function(u, i){
+    var v = R.units[u.key], s = v ? M.g.idx[v.cell] : null, r = v ? M.ridx[v.r] : null;
+    if (s == null || !M.ok[u.len][s] || r == null){ miss++; return; }
+    X.S[i] = s;
+    if (M.subj){ if (X.T[u.c] < 0) X.T[u.c] = r; } else X.R[i] = r;
+  });
+  if (M.subj) M.C.forEach(function(c, ci){ var pin = tt.pinT[c.id]; if (pin in M.ridx) X.T[ci] = M.ridx[pin]; });
+  X.miss = miss;
+  return X;
+}
+function ttStore(M, X, cost){
+  var units = {};
+  M.units.forEach(function(u, i){
+    var s = X.S[i], r = M.subj ? X.T[u.c] : X.R[i];
+    if (s >= 0 && r >= 0) units[u.key] = { cell: M.g.cells[s].id, r: M.R[r].id };
+  });
+  var I = ttIssues(M, X);
+  tt.res = { at: Date.now(), sig: ttSig(), cost: cost, hard: I.hard.length, units: units };
+}
+function ttSig(){
+  var L = ttLinks(), cls = {}, stf = {};
+  Object.keys(L.cls).forEach(function(k){ cls[k] = L.cls[k].id + '@' + L.cls[k].updated_at; });
+  Object.keys(L.stf).forEach(function(k){ stf[k] = L.stf[k].id + '@' + L.stf[k].updated_at; });
+  return ttHash(ttStable({ g: tt.grid, c: tt.classes, s: tt.staff, r: tt.rooms, m: tt.roomMode, h: tt.halls, set: tt.set, cls: cls, stf: stf }));
+}
+
+/* ---------- Probleme und Hinweise in Worten ---------- */
+function ttUnitName(M, u){ var un = M.units[u], c = M.C[un.c]; return c.name + (un.half >= 0 ? ' (Halbklasse ' + 'AB'.charAt(un.half) + ')' : ''); }
+function ttRooms(M, X){
+  /* Zimmer je Lektion: fest oder (gemeinsame Zimmer) möglichst das gleiche wie vorher am Tag */
+  var out = new Int16Array(Math.max(1, M.units.length)).fill(-1);
+  if (!M.subj || M.rm === 'none') return out;
+  if (M.rm === 'fixed'){ M.units.forEach(function(u, i){ var r = X.T[u.c]; out[i] = r >= 0 ? M.roomOf[r] : -1; }); return out; }
+  var used = {}, lastOf = {}, order = M.units.map(function(u, i){ return i; }).filter(function(i){ return X.S[i] >= 0 && X.T[M.units[i].c] >= 0; });
+  order.sort(function(a, b){ return X.S[a] - X.S[b]; });
+  order.forEach(function(i){
+    var u = M.units[i], s = X.S[i], r = X.T[u.c], pref = lastOf[r + ':' + M.g.cells[s].di], cand = pref != null ? [pref] : [];
+    for (var k = 0; k < M.nRooms; k++) if (k !== pref) cand.push(k);
+    for (var c = 0; c < cand.length; c++){
+      var ok = true;
+      for (var j = 0; j < u.len; j++) if (used[cand[c] + ':' + (s + j)]) ok = false;
+      if (ok){ out[i] = cand[c]; for (j = 0; j < u.len; j++) used[cand[c] + ':' + (s + j)] = true; lastOf[r + ':' + M.g.cells[s].di] = cand[c]; break; }
+    }
+  });
+  return out;
+}
+function ttIssues(M, X){
+  var hard = [], soft = [], g = M.g, nC = M.nC, U = M.units, seen = {}, by = {};
+  function add(list, key, t){ if (!seen[key]){ seen[key] = true; list.push(t); } }
+  function rName(r){ return M.R[r] ? M.R[r].name : '?'; }
+  if (M.subj) M.C.forEach(function(c, ci){ if (!M.dom[ci].length) add(hard, 'dom' + ci, c.name + ': keine Fachlehrperson möglich (alle unterrichten nur ihre eigene Klasse).'); });
+  U.forEach(function(un, u){
+    var r = M.subj ? X.T[un.c] : X.R[u], s = X.S[u], c = M.C[un.c];
+    if (r < 0 || s < 0) return add(hard, 'na' + u, ttUnitName(M, u) + ': nicht verteilt.');
+    for (var k = 0; k < un.len; k++){
+      var x = s + k, cell = g.cells[x], key = r * nC + x;
+      (by[key] = by[key] || []).push(u);
+      var a = M.cav[un.c][x], b = M.rav[r][x];
+      if (a === 0) add(hard, 'c0' + un.c + ':' + x, c.name + ': ' + ttCellTxt(cell) + ' passt der Klasse nicht.');
+      else if (a === 1) add(soft, 'c1' + un.c + ':' + x, c.name + ': ' + ttCellTxt(cell) + ' passt nur «wenn\'s sein muss».');
+      if (b === 0) add(hard, 'r0' + r + ':' + x, M.subj ? rName(r) + ': ' + ttCellTxt(cell) + ' passt nicht.' : rName(r) + ': ' + ttCellTxt(cell) + ' ist schon belegt.');
+      else if (b === 1) add(soft, 'r1' + r + ':' + x, rName(r) + ': ' + ttCellTxt(cell) + ' nur «wenn\'s sein muss».');
+    }
+    if (!M.subj && M.wish[un.c] && M.wish[un.c].indexOf(r) < 0) add(soft, 'w' + u, c.name + ': ' + rName(r) + ' statt ' + M.wish[un.c].map(rName).join(' oder ') + ' (Wunsch).');
+  });
+  Object.keys(by).forEach(function(key){
+    var list = by[key]; if (list.length < 2) return;
+    var r = Math.floor(key / nC), x = key % nC;
+    add(hard, 'cf' + key, rName(r) + ': ' + ttCellTxt(g.cells[x]) + ' ' + list.length + ' Klassen gleichzeitig (' + list.map(function(u){ return ttUnitName(M, u); }).join(', ') + ').');
+  });
+  if (!M.subj){
+    var cc = {};
+    U.forEach(function(un, u){ var s = X.S[u]; if (s < 0) return; for (var k = 0; k < un.len; k++){ var kk = un.c + ':' + (s + k); if (cc[kk]) add(hard, 'cc' + kk, M.C[un.c].name + ': ' + ttCellTxt(g.cells[s + k]) + ' zwei Lektionen gleichzeitig.'); cc[kk] = true; } });
+    M.C.forEach(function(c, ci){
+      var days = {};
+      M.cu[ci].forEach(function(u){ var s = X.S[u]; if (s >= 0){ var d = g.cells[s].d; days[d] = (days[d] || 0) + 1; } });
+      Object.keys(days).forEach(function(d){ if (days[d] > 1) add(soft, 'sp' + ci + d, c.name + ': ' + days[d] + ' Lektionen am ' + WD_NAMES[d] + '.'); });
+    });
+  } else {
+    var rooms = ttRooms(M, X);
+    if (M.rm !== 'none'){
+      var at = {};
+      U.forEach(function(un, u){
+        var s = X.S[u], r = X.T[un.c]; if (s < 0 || r < 0) return;
+        for (var k = 0; k < un.len; k++){
+          var x = s + k;
+          if (M.rm === 'pool' && rooms[u] < 0) add(hard, 'rp' + x, ttCellTxt(g.cells[x]) + ': mehr Lehrpersonen gleichzeitig, als es Zimmer hat.');
+          if (M.rm === 'fixed' && rooms[u] >= 0){ var kk = rooms[u] + ':' + x; if (at[kk] != null && at[kk] !== r) add(hard, 'rf' + kk, tt.rooms[rooms[u]].name + ': ' + ttCellTxt(g.cells[x]) + ' ' + rName(at[kk]) + ' und ' + rName(r) + ' gleichzeitig.'); at[kk] = r; }
+        }
+      });
+    }
+    var load = M.R.map(function(){ return 0; });
+    U.forEach(function(un){ var r = X.T[un.c]; if (r >= 0) load[r] += un.len; });
+    M.C.forEach(function(c, ci){
+      var r = X.T[ci], e = M.ce[ci];
+      if (r >= 0 && M.grd[r] && c.grade && M.grd[r].indexOf(c.grade) < 0) add(soft, 'gr' + ci, c.name + ': die ' + gradeLabel(c.grade) + ' ist nicht bei den Wunschstufen von ' + rName(r) + '.');
+      if (e.halves && e.same === true && M.cu[ci].length > 1){
+        var ds = {}; M.cu[ci].forEach(function(u){ if (X.S[u] >= 0) ds[g.cells[X.S[u]].d] = true; });
+        if (Object.keys(ds).length > 1) add(soft, 'sd' + ci, c.name + ': die Halbklassen sind an verschiedenen Tagen (gewünscht: am gleichen Tag).');
+      }
+    });
+    M.R.forEach(function(s, r){ if (M.pens[r] >= 0 && load[r] !== M.pens[r]) add(soft, 'pe' + r, s.name + ': ' + plural(load[r], 'Lektion', 'Lektionen') + ' statt ' + M.pens[r] + ' (Pensum).'); });
+  }
+  return { hard: hard, soft: soft };
+}
+
+/* ---------- Anzeige: Schulzeiten ---------- */
+function ttRenderTimes(){
+  var gr = tt.grid, ps = ttPeriods();
+  [].forEach.call(document.querySelectorAll('#ttDays button'), function(b){ b.setAttribute('aria-pressed', String(gr.days.indexOf(+b.dataset.d) >= 0)); });
+  $('#ttPer').innerHTML = !ps.length ? '<tr><td colspan="5" class="g">Noch keine Lektionen: «+ Lektion» oder «Üblichen Schultag einsetzen».</td></tr>' : ps.map(function(p, k){
+    var gap = k ? hm(p.from) - hm(ps[k - 1].to) : 0;
+    return '<tr><td class="n">' + (k + 1) + '.</td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="from" value="' + esc(p.from) + '" aria-label="' + (k + 1) + '. Lektion, Beginn"></td><td><input type="time" data-pid="' + esc(p.id) + '" data-f="to" value="' + esc(p.to) + '" aria-label="' + (k + 1) + '. Lektion, Ende"></td>' +
+      '<td class="g' + (gap < 0 ? ' bad' : '') + '">' + (gap < 0 ? 'überschneidet sich' : gap > 0 ? gap + ' Min. Pause davor' : '') + '</td><td><button type="button" class="hx" data-del="' + esc(p.id) + '" aria-label="' + (k + 1) + '. Lektion entfernen" title="entfernen">×</button></td></tr>';
+  }).join('');
+  var days = gr.days.slice().sort();
+  $('#ttOff').innerHTML = !ps.length ? '' : '<table class="wgrid"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>' + ps.map(function(p){
+    return '<tr><th scope="row" class="wt">' + esc(p.from) + '<br>' + esc(p.to) + '</th>' + days.map(function(d){
+      var id = d + '-' + p.id, off = !!gr.off[id];
+      return '<td><button type="button" class="wa' + (off ? ' off' : '') + '" data-id="' + esc(id) + '" aria-pressed="' + !off + '" aria-label="' + esc(WD_NAMES[d] + ', ' + p.from + '–' + p.to + ': ' + (off ? 'keine Schule' : 'Schule')) + '">' + (off ? '' : '✓') + '</button></td>';
+    }).join('') + '</tr>';
+  }).join('') + '</tbody></table>';
+}
+function ttRenderSet(){
+  var S = tt.set, opt = function(n, v, lab){ return '<option value="' + n + '"' + (String(v) === String(n) ? ' selected' : '') + '>' + lab + '</option>'; }, h = '', i;
+  if (ttSubj()){
+    var ls = ''; for (i = 1; i <= 6; i++) ls += opt(i, S.lessons, i);
+    h = '<label>Fach<input type="text" id="ttSubjName" maxlength="30" value="' + esc(S.subj) + '"></label>' +
+      '<label>Lektionen pro Kind und Woche<select id="ttLes">' + ls + '</select></label>' +
+      '<label class="check"><input type="checkbox" id="ttHalves"' + (S.halves ? ' checked' : '') + '> in Halbklassen</label>' +
+      '<label class="check"><input type="checkbox" id="ttDbl"' + (S.dbl ? ' checked' : '') + '> als Doppellektionen</label>';
+  } else {
+    var lr = ''; for (i = 1; i <= 6; i++) lr += opt(i, S.lessons, i);
+    h = '<label>Lektionen pro Klasse und Woche<select id="ttLes">' + lr + '</select></label>' +
+      '<label>Am liebsten<select id="ttForm">' + opt('double', S.form, 'Doppellektionen') + opt('single', S.form, 'Einzellektionen') + '</select></label>';
+  }
+  $('#ttSet').innerHTML = h + '<p class="hint" style="flex-basis:100%;margin:0">Gilt für alle Klassen; einzelne lassen sich bei «Bearbeiten» anders einstellen.</p>';
+}
+/* ---------- Anzeige: Klassen, Lehrpersonen, Räume ---------- */
+function ttResp(r){ return 'von ' + esc(clean(r.name) || 'ohne Namen') + ', ' + esc(when(r.updated_at)); }
+function ttAvCount(a){ var n0 = 0, n1 = 0; Object.keys(a || {}).forEach(function(k){ if (a[k] === 0) n0++; else if (a[k] === 1) n1++; }); return { n0: n0, n1: n1 }; }
+function ttAvTxt(a){ var c = ttAvCount(a); return c.n0 || c.n1 ? (c.n0 ? plural(c.n0, 'Lektion passt', 'Lektionen passen') + ' nicht' : '') + (c.n0 && c.n1 ? ', ' : '') + (c.n1 ? c.n1 + ' wenn\'s sein muss' : '') : 'alle Lektionen passen'; }
+function ttRenderClasses(L){
+  var subj = ttSubj(), S = tt.set;
+  $('#ttClsSub').textContent = subj ? 'Alle Klassen, die ' + ttName() + ' haben.' : 'Alle Klassen, die einen der Räume brauchen.';
+  $('#ttClsList').innerHTML = !tt.classes.length ? '<li class="tempty">Noch keine Klassen.</li>' : tt.classes.map(function(c){
+    var e = cEff(c, L), m = [];
+    if (c.grade) m.push(esc(gradeLabel(c.grade)));
+    if (subj) m.push((e.halves ? '2 Halbklassen × ' : '') + plural(e.lessons, 'Lektion', 'Lektionen'));
+    else m.push(plural(e.lessons, 'Lektion', 'Lektionen') + ((e.form || S.form) === 'double' && e.lessons > 1 ? ' (Doppellektionen)' : ' (Einzellektionen)'));
+    if (subj && e.halves && e.same != null) m.push(e.same ? 'am liebsten am gleichen Tag' : 'auch verschiedene Tage');
+    if (!subj && e.halls.length) m.push('Wunsch: ' + e.halls.map(function(id){ var h = tt.halls.filter(function(x){ return x.id === id; })[0]; return h ? esc(h.name) : ''; }).filter(Boolean).join(', '));
+    var src = c.avail ? 'Zeiten von Hand: ' + ttAvTxt(c.avail) : e.resp ? '<span class="ok">✓ Angaben ' + ttResp(e.resp) + '</span>' + (L.dup[c.id] ? ' (' + L.dup[c.id] + ' Antworten, die neuste gilt)' : '') + ' · ' + ttAvTxt(e.avail) : '<span class="no">noch keine Angaben</span>';
+    return '<li data-id="' + esc(c.id) + '"><span class="tn">' + esc(c.name) + '</span><span class="tm">' + m.join(' · ') + '<br>' + src + '</span>' +
+      '<span class="ta"><button type="button" class="btn small" data-act="edit">Bearbeiten</button><button type="button" class="hx" data-act="del" aria-label="' + esc(c.name) + ' entfernen" title="entfernen">×</button></span></li>';
+  }).join('');
+  /* Antworten ohne passende Klasse oder Lehrperson */
+  var h = '';
+  if (L.loose.length){
+    h += '<div class="ttloose"><h3>' + (L.loose.length === 1 ? 'Eine Antwort passt' : L.loose.length + ' Antworten passen') + ' zu keiner Klasse' + (subj && tt.staff.length ? ' oder Lehrperson' : '') + '</h3><ul>' + L.loose.map(function(r){
+      var f = ttInfo(r), st = f.role === 'staff', want = clean(f.other) || '', opts = '<option value="">zuordnen …</option>';
+      tt.classes.forEach(function(c){ opts += '<option value="c:' + esc(c.id) + '">Klasse ' + esc(c.name) + '</option>'; });
+      if (subj) tt.staff.forEach(function(s){ opts += '<option value="s:' + esc(s.id) + '">' + esc(s.name) + ' (Lehrperson)</option>'; });
+      opts += '<option value="new">' + (st ? 'als neue Lehrperson übernehmen' : 'als neue Klasse übernehmen') + (want ? ' («' + esc(want) + '»)' : '') + '</option><option value="x">nicht verwenden</option>';
+      return '<li><span><b>' + esc(clean(r.name) || 'ohne Namen') + '</b>' + (st ? ' · Fachlehrperson' : '') + (want ? ' · ' + (st ? '' : 'Klasse ') + '«' + esc(want) + '»' : '') + '</span><select data-resp="' + esc(r.id) + '" aria-label="Antwort von ' + esc(clean(r.name)) + ' zuordnen">' + opts + '</select></li>';
+    }).join('') + '</ul></div>';
+  }
+  if (L.skip.length) h += '<p class="hint">' + (L.skip.length === 1 ? 'Eine Antwort wird' : L.skip.length + ' Antworten werden') + ' nicht verwendet (' + L.skip.map(function(r){ return esc(clean(r.name)); }).join(', ') + '). <button type="button" class="linkbtn" data-act="unskip">wieder verwenden</button></p>';
+  $('#ttLoose').innerHTML = h;
+}
+function ttRenderStaff(L){
+  var M = ttModel(L);
+  $('#ttStaffSub').textContent = 'Wer unterrichtet ' + ttName() + '? Das Pensum in Lektionen pro Woche; bei «Bearbeiten» die eigene Klasse, Wunsch-Stufen, Zimmer und Zeiten.';
+  $('#ttStaffList').innerHTML = !tt.staff.length ? '<li class="tempty">Noch keine Fachlehrpersonen.</li>' : tt.staff.map(function(s, r){
+    var e = M.se[r], m = [], own = e.own && tt.classes.filter(function(c){ return c.id === e.own; })[0];
+    var rp = ttInt(e.rf.pensum, 0, 40);
+    m.push(e.pensum != null ? plural(e.pensum, 'Lektion', 'Lektionen') + (e.resp && rp != null && rp !== e.pensum ? ' <span class="bad">(in der Antwort: ' + rp + ')</span>' : '') : '<span class="bad">Pensum fehlt</span>');
+    if (own) m.push(e.only ? 'nur eigene Klasse ' + esc(own.name) : 'eigene Klasse ' + esc(own.name) + ' und weitere');
+    if (e.grades.length) m.push('Stufen ' + e.grades.map(gradeShort).join(', '));
+    if (M.rm === 'fixed'){ var rm = tt.rooms.filter(function(x){ return x.id === s.room; })[0]; m.push(rm ? 'Zimmer ' + esc(rm.name) : '<span class="bad">kein Zimmer</span>'); }
+    var src = s.avail ? 'Zeiten von Hand: ' + ttAvTxt(s.avail) : e.resp ? '<span class="ok">✓ Angaben ' + ttResp(e.resp) + '</span> · ' + ttAvTxt(e.avail) : tt.set.staffLink ? '<span class="no">noch keine Angaben</span>' : 'Zeiten: alle Lektionen passen';
+    return '<li data-id="' + esc(s.id) + '"><span class="tn">' + esc(s.name) + '</span><span class="tm">' + m.join(' · ') + '<br>' + src + '</span>' +
+      '<span class="ta"><button type="button" class="btn small" data-act="edit">Bearbeiten</button><button type="button" class="hx" data-act="del" aria-label="' + esc(s.name) + ' entfernen" title="entfernen">×</button></span></li>';
+  }).join('');
+  /* Geht es mit den Pensen auf? */
+  var need = ttNeed(M), pens = 0, miss = 0;
+  M.pens.forEach(function(p){ if (p >= 0) pens += p; else miss++; });
+  var el = $('#ttPens');
+  if (!tt.classes.length || !tt.staff.length){ el.hidden = true; }
+  else {
+    var d = pens - need, t = 'Die Klassen brauchen zusammen <b>' + plural(need, 'Lektion', 'Lektionen') + '</b>, die Pensen ergeben <b>' + plural(pens, 'Lektion', 'Lektionen') + '</b>' +
+      (miss ? ' (' + (miss === 1 ? 'bei einer Lehrperson fehlt' : 'bei ' + miss + ' Lehrpersonen fehlt') + ' das Pensum: Sie bekommt, was übrig bleibt).' : d === 0 ? ': ✓ Das geht genau auf.' : d < 0 ? ': Es fehlen <b>' + plural(-d, 'Lektion', 'Lektionen') + '</b> Pensum.' : ': <b>' + plural(d, 'Lektion', 'Lektionen') + '</b> Pensum zu viel.');
+    el.className = 'amsg' + (!miss && d !== 0 ? ' warn' : !miss ? ' ok' : '');
+    el.innerHTML = '<p>' + t + '</p>';
+    el.hidden = false;
+  }
+  $('#ttStaffLink').checked = !!tt.set.staffLink;
+  [].forEach.call(document.querySelectorAll('#ttRoomMode button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.m === tt.roomMode)); });
+  $('#ttRoomHint').textContent = tt.roomMode === 'fixed' ? 'Jede Lehrperson hat ihr festes Zimmer (bei «Bearbeiten» wählen). Teilen sich zwei Lehrpersonen ein Zimmer, unterrichten sie nie gleichzeitig.'
+    : tt.roomMode === 'pool' ? 'Alle unterrichten in diesen Zimmern, welches ist egal. Gleichzeitig unterrichten höchstens so viele Lehrpersonen, wie es Zimmer hat.'
+    : 'Jede Lehrperson hat ein eigenes Zimmer, oder die Zimmer spielen keine Rolle.';
+  $('#ttRoomBox').hidden = tt.roomMode === 'none';
+  $('#ttRoomList').innerHTML = !tt.rooms.length ? '<li class="none">Noch keine Zimmer.</li>' : tt.rooms.map(function(x){ return '<li>' + esc(x.name) + '<button type="button" class="hx" data-id="' + esc(x.id) + '" aria-label="Zimmer ' + esc(x.name) + ' entfernen" title="entfernen">×</button></li>'; }).join('');
+}
+function ttRenderHalls(){
+  $('#ttHallList').innerHTML = !tt.halls.length ? '<li class="tempty">Noch keine Räume.</li>' : tt.halls.map(function(h){
+    var n = Object.keys(h.busy || {}).filter(function(k){ return h.busy[k]; }).length;
+    return '<li data-id="' + esc(h.id) + '"><span class="tn">' + esc(h.name) + '</span><span class="tm">' + esc(h.type) + ' · ' + (n ? 'schon fest belegt: ' + plural(n, 'Lektion', 'Lektionen') : 'keine feste Belegung') + '</span>' +
+      '<span class="ta"><button type="button" class="btn small" data-act="edit">Bearbeiten</button><button type="button" class="hx" data-act="del" aria-label="' + esc(h.name) + ' entfernen" title="entfernen">×</button></span></li>';
+  }).join('');
+}
+
+/* ---------- Anzeige: Stundenplan ---------- */
+function ttRenderPlan(L){
+  L = L || ttLinks();
+  var M = ttModel(L), subj = M.subj, need = ttNeed(M), slots = M.starts[1].length;
+  $('#ttPlanSub').textContent = subj ? 'SmartSlots verteilt die Klassen auf die Fachlehrpersonen und die Woche: passend zu den Zeiten, Pensen und Zimmern.' : 'SmartSlots verteilt die Lektionen der Klassen auf die Räume: passend zu den Zeiten, Wünschen und Belegungen.';
+  /* Vorprüfung */
+  var chk = [], nCls = tt.classes.length, nResp = tt.classes.filter(function(c){ return L.cls[c.id] || c.avail; }).length;
+  if (!slots) chk.push('Bitte zuerst bei 1 die Schulzeiten erfassen.');
+  if (!nCls) chk.push('Bitte zuerst bei 2 die Klassen erfassen.');
+  if (!M.R.length) chk.push(subj ? 'Bitte zuerst bei 3 die Fachlehrpersonen erfassen.' : 'Bitte zuerst bei 3 die Räume erfassen.');
+  var ready = !chk.length;
+  if (ready){
+    chk.push('Gesucht: <b>' + plural(need, 'Lektion', 'Lektionen') + '</b> für ' + plural(nCls, 'Klasse', 'Klassen') + (subj ? '' : ' in ' + plural(M.R.length, 'Raum', 'Räumen')) + '.');
+    var cn = ttCapNotes(M);
+    if (cn.length) chk.push('<b>Achtung, das geht so wohl nicht auf:</b></p><ul>' + cn.slice(0, 8).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + (cn.length > 8 ? '<li>und ' + (cn.length - 8) + ' weitere</li>' : '') + '</ul><p>Berechnen geht trotzdem: SmartSlots verteilt so gut wie möglich und zeigt, wo es nicht passt.');
+    chk.push('Angaben: ' + nResp + ' von ' + nCls + ' Klassen' + (subj && tt.set.staffLink ? ', ' + tt.staff.filter(function(s){ return L.stf[s.id] || s.avail; }).length + ' von ' + tt.staff.length + ' Fachlehrpersonen' : '') + '.' + (nResp < nCls ? ' Ohne Angaben gilt vorerst: jede Lektion passt.' : ''));
+  }
+  var ce = $('#ttCheck');
+  ce.className = 'amsg' + (ready && !(cn && cn.length) ? '' : ' warn');
+  ce.innerHTML = chk.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+  ce.hidden = false;
+  $('#ttRun').disabled = !ready || !!ttJob;
+  $('#ttRun').textContent = tt.res ? 'Neu berechnen' : 'Stundenplan berechnen';
+  if (!ttJob) $('#ttProg').textContent = tt.res ? 'Von Hand verschobene Lektionen (📌) bleiben, wo sie sind.' : '';
+  var X = ready ? ttCurX(M) : null;
+  $('#ttViewRow').hidden = $('#ttStatus').hidden = $('#ttNotes').hidden = !X;
+  if (!X){ $('#ttOut').innerHTML = ''; $('#ttSel').hidden = true; return; }
+  var I = ttIssues(M, X), st = $('#ttStatus'), stale = tt.res.sig !== ttSig(), h = '';
+  if (stale) h += '<p><b>Seit der Berechnung hat sich etwas geändert</b> (Angaben, Antworten oder Klassen). «Neu berechnen» berücksichtigt alles; von Hand Verschobenes bleibt.</p>';
+  if (!I.hard.length) h += '<p>✓ ' + (subj ? 'Alle ' + plural(need, 'Lektion', 'Lektionen') + ' sind verteilt: ohne Überschneidungen und nur zu Zeiten, die passen.' : 'Alle ' + plural(need, 'Lektion', 'Lektionen') + ' haben einen Raum: ohne Überschneidungen und nur zu Zeiten, die passen.') + '</p>';
+  else h += '<p><b>' + (I.hard.length === 1 ? '1 Problem' : I.hard.length + ' Probleme') + ':</b></p><ul>' + I.hard.slice(0, 12).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + (I.hard.length > 12 ? '<li>und ' + (I.hard.length - 12) + ' weitere</li>' : '') + '</ul>' +
+    '<p>Tipp: Lektionen von Hand verschieben (antippen, dann ein Feld wählen), oder bei den Klassen und Lehrpersonen nachfragen, ob mehr möglich ist.</p>';
+  st.className = 'amsg ' + (I.hard.length ? 'warn' : stale ? '' : 'ok');
+  st.innerHTML = h;
+  $('#ttNotes').hidden = !I.soft.length;
+  $('#ttNotesN').textContent = I.soft.length;
+  $('#ttNotesList').innerHTML = I.soft.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+  /* Ansicht */
+  var views = subj ? [['staff', 'Fachlehrpersonen'], ['cls', 'Klassen']].concat(M.rm !== 'none' ? [['room', 'Zimmer']] : []) : [['hall', 'Räume'], ['cls', 'Klassen']];
+  if (!views.some(function(v){ return v[0] === ttView; })) ttView = views[0][0];
+  $('#ttView').innerHTML = views.map(function(v){ return '<button type="button" data-v="' + v[0] + '" aria-pressed="' + (v[0] === ttView) + '">' + v[1] + '</button>'; }).join('');
+  ttRenderOut(M, X);
+}
+function ttUnitAt(M, X, pick){
+  /* je Feld die Lektionen, die dort liegen: pick(u) gibt den Raum/die Lehrperson (Index) oder -1 */
+  var at = {};
+  M.units.forEach(function(un, u){ var s = X.S[u], r = pick(u); if (s < 0 || r < 0) return; for (var k = 0; k < un.len; k++) (at[r + ':' + (s + k)] = at[r + ':' + (s + k)] || []).push({ u: u, k: k }); });
+  return at;
+}
+function ttRenderOut(M, X){
+  var g = M.g, subj = M.subj, h = '', sel = ttSel != null ? M.units.map(function(u){ return u.key; }).indexOf(ttSel) : -1;
+  if (sel < 0) ttSel = null;
+  var badCells = {};
+  /* Felder mit Problemen markieren (für die Kärtchen) */
+  M.units.forEach(function(un, u){
+    var r = subj ? X.T[un.c] : X.R[u], s = X.S[u]; if (r < 0 || s < 0) return;
+    for (var k = 0; k < un.len; k++){ var x = s + k; if (M.cav[un.c][x] === 0 || M.rav[r][x] === 0) badCells[u + ':' + k] = 2; else if (M.cav[un.c][x] === 1 || M.rav[r][x] === 1) badCells[u + ':' + k] = 1; }
+  });
+  var conf = {};
+  var pickR = function(u){ return subj ? X.T[M.units[u].c] : X.R[u]; };
+  var at = ttUnitAt(M, X, pickR);
+  Object.keys(at).forEach(function(k){ if (at[k].length > 1) at[k].forEach(function(o){ conf[o.u + ':' + o.k] = true; }); });
+  /* Ziele für die ausgewählte Lektion */
+  var tg = {};
+  if (sel >= 0 && (ttView === 'staff' || ttView === 'hall')){
+    var un = M.units[sel], base = ttCost(M, X), baseH = Math.floor(base / TT_HARD), Y = ttCopy(X);
+    M.R.forEach(function(rr, r){
+      if (subj && M.se[r].own !== M.C[un.c].id && M.se[r].only) return;
+      M.starts[un.len].forEach(function(s){
+        if (subj) Y.T[un.c] = r; else Y.R[sel] = r;
+        Y.S[sel] = s;
+        var c2 = ttCost(M, Y), y = false;
+        for (var k = 0; k < un.len; k++) if (M.cav[un.c][s + k] === 1 || M.rav[r][s + k] === 1) y = true;
+        tg[r + ':' + s] = Math.floor(c2 / TT_HARD) > baseH ? 0 : y ? 1 : 2;
+      });
+      Y.T[un.c] = X.T[un.c]; Y.R[sel] = X.R[sel]; Y.S[sel] = X.S[sel];
+    });
+  }
+  function chip(o, sub){
+    var un = M.units[o.u], c = M.C[un.c], cls = 'ttc' + (o.k ? ' cont' : '') + (un.pin >= 0 && !o.k ? ' pin' : '') + (o.u === sel ? ' sel' : '') + (conf[o.u + ':' + o.k] || badCells[o.u + ':' + o.k] === 2 ? ' bad' : badCells[o.u + ':' + o.k] === 1 ? ' y1' : '');
+    var lab = c.name + (un.half >= 0 ? ' ' + 'AB'.charAt(un.half) : '');
+    return '<button type="button" class="' + cls + '" data-u="' + esc(un.key) + '" aria-pressed="' + (o.u === sel) + '" title="' + esc(ttUnitName(M, o.u) + ', ' + ttSpanTxt(M, X.S[o.u], un.len) + (un.len > 1 ? ' (Doppellektion)' : '')) + '">' + esc(lab) + (sub ? '<span class="s">' + esc(sub) + '</span>' : '') + '</button>';
+  }
+  function grid(title, meta, kind, ri, list, subOf, avail){
+    var t = '<div class="ttg"><h3>' + esc(title) + '</h3>' + (meta ? '<p class="gm">' + meta + '</p>' : '') + '<div class="ttgs"><table class="ttt"><thead><tr><th scope="col" class="wt"><span class="sr">Lektion</span></th>' + g.days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
+    g.ps.forEach(function(p, pi){
+      t += '<tr><th scope="row" class="wt">' + esc(p.from) + '</th>';
+      g.days.forEach(function(d, di){
+        var x = di * g.nP + pi, cell = g.cells[x], here = list[ri + ':' + x] || [], cls = cell.off ? 'off' : avail && avail[x] === 0 ? (subj ? 'no' : 'busy') : '';
+        var tgv = kind && tg[ri + ':' + x];
+        if (here.length) tgv = null;
+        if (tgv != null) cls += ' tg' + tgv;
+        t += '<td' + (cls ? ' class="' + cls.trim() + '"' : '') + '>' + here.map(function(o){ return chip(o, subOf ? subOf(o.u) : ''); }).join('') +
+          (tgv != null ? '<button type="button" class="ttgo" data-r="' + ri + '" data-x="' + x + '">' + esc((subj ? 'zu ' : 'in ') + M.R[ri].name + ', ' + ttCellTxt(cell)) + '</button>' : '') + '</td>';
+      });
+      t += '</tr>';
+    });
+    return t + '</tbody></table></div></div>';
+  }
+  if (ttView === 'staff' || ttView === 'hall'){
+    var rooms = ttRooms(M, X), load = M.R.map(function(){ return 0; });
+    M.units.forEach(function(un, u){ var r = pickR(u); if (r >= 0) load[r] += un.len; });
+    h = '<div class="ttgrids">' + M.R.map(function(rr, r){
+      var meta = subj ? plural(load[r], 'Lektion', 'Lektionen') + (M.pens[r] >= 0 ? (load[r] !== M.pens[r] ? ' <span class="bad">(Pensum ' + M.pens[r] + ')</span>' : ' (Pensum ' + M.pens[r] + ' ✓)') : '') + (M.rm === 'fixed' && M.roomOf[r] >= 0 ? ' · Zimmer ' + esc(tt.rooms[M.roomOf[r]].name) : '')
+        : esc(rr.type) + ' · ' + plural(load[r], 'Lektion', 'Lektionen');
+      return grid(rr.name, meta, true, r, at, subj && M.rm === 'pool' ? function(u){ return rooms[u] >= 0 ? tt.rooms[rooms[u]].name : ''; } : null, M.rav[r]);
+    }).join('') + '</div>';
+  } else if (ttView === 'room'){
+    var rms = ttRooms(M, X), atR = ttUnitAt(M, X, function(u){ return rms[u]; });
+    h = '<div class="ttgrids">' + tt.rooms.map(function(rm, k){ return grid(rm.name, '', false, k, atR, function(u){ var r = X.T[M.units[u].c]; return r >= 0 ? M.R[r].name : ''; }, null); }).join('') + '</div>';
+  } else {
+    var rmz = ttRooms(M, X);
+    h = '<div class="ttgs"><table class="ttcls"><thead><tr><th scope="col">Klasse</th>' + (subj ? '<th scope="col">Fachlehrperson</th>' : '') + '<th scope="col">Lektionen</th></tr></thead><tbody>' + M.C.map(function(c, ci){
+      var r = subj ? X.T[ci] : -1, opts = '';
+      if (subj){
+        opts = '<option value="">' + (r >= 0 ? 'automatisch (' + esc(M.R[r].name) + ')' : 'automatisch') + '</option>';
+        M.R.forEach(function(s, k){ opts += '<option value="' + esc(s.id) + '"' + (tt.pinT[c.id] === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; });
+      }
+      var times = M.cu[ci].map(function(u){
+        var un = M.units[u], s = X.S[u], rr = subj ? X.T[un.c] : X.R[u];
+        if (s < 0 || rr < 0) return '<span class="ti bad">' + (un.half >= 0 ? 'Halbklasse ' + 'AB'.charAt(un.half) + ': ' : '') + 'nicht verteilt</span>';
+        return '<span class="ti">' + (un.half >= 0 ? 'Halbklasse ' + 'AB'.charAt(un.half) + ': ' : '') + esc(ttSpanTxt(M, s, un.len)) + (!subj ? ' · ' + esc(M.R[rr].name) : rmz[u] >= 0 ? ' · ' + esc(tt.rooms[rmz[u]].name) : '') + (un.pin >= 0 ? ' 📌' : '') + '</span>';
+      }).join('');
+      return '<tr><td class="k">' + esc(c.name) + '</td>' + (subj ? '<td><select data-c="' + esc(c.id) + '" aria-label="Fachlehrperson für ' + esc(c.name) + '">' + opts + '</select></td>' : '') + '<td>' + times + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  $('#ttOut').innerHTML = h;
+  /* Auswahl */
+  var bar = $('#ttSel');
+  if (sel < 0){ bar.hidden = true; return; }
+  var u0 = M.units[sel];
+  bar.innerHTML = '<span><b>' + esc(ttUnitName(M, sel)) + '</b>' + (u0.len > 1 ? ' (Doppellektion)' : '') + ': ' + (ttView === 'staff' || ttView === 'hall' ? 'Tippe auf ein Feld, um sie dorthin zu verschieben. Grün passt, orange nur «wenn\'s sein muss», rot gibt ein Problem.' : 'Zum Verschieben zur Ansicht «' + (subj ? 'Fachlehrpersonen' : 'Räume') + '» wechseln.') + '</span><span class="sp"></span>' +
+    (u0.pin >= 0 ? '<button type="button" class="btn small" data-act="unpin">Stecknadel lösen</button>' : '') + '<button type="button" class="btn small" data-act="unsel">Fertig</button>';
+  bar.hidden = false;
+}
+
+/* ---------- alles zeichnen ---------- */
+function ttRenderData(){
+  if (!tt) return;
+  var L = ttLinks();
+  ttRenderClasses(L);
+  if (ttSubj()) ttRenderStaff(L); else ttRenderHalls();
+  ttRenderPlan(L);
+}
+function ttRenderAll(){
+  if (!tt) return;
+  var subj = ttSubj();
+  $('#ttStaff').hidden = !subj; $('#ttHalls').hidden = subj;
+  ttRenderTimes(); ttRenderSet(); ttRenderData(); ttRenderLink();
+}
+function ttRenderLink(){
+  if (!tt) return;
+  var subj = ttSubj();
+  $('#ttLink').hidden = false;
+  if (document.activeElement !== $('#ttIntro')) $('#ttIntro').value = tt.intro || '';
+  $('#ttIntro').placeholder = subj ? 'z. B. Bitte tragen Sie bis Ende Mai ein, wann Ihre Klasse ins ' + ttName() + ' kann.' : 'z. B. Bitte tragen Sie bis Ende Mai ein, wann Ihre Klasse in die Turnhalle kann.';
+  $('#ttMakeRow').hidden = !!poll.row;
+  $('#ttLinkHint').textContent = poll.row ? 'Ändern sich Schulzeiten, Klassen oder Räume, passt sich der Link von selbst an.' : subj
+    ? 'Über den Link wählen die Klassenlehrpersonen ihre Klasse und tragen ein, wann sie ins ' + ttName() + ' kann (grün, orange, rot) und ob die Halbklassen am gleichen Tag kommen sollen.' + (tt.set.staffLink ? ' Die Fachlehrpersonen tragen dort ihre Zeiten, ihr Pensum, ihre eigene Klasse und Wunsch-Stufen ein.' : '')
+    : 'Über den Link wählen die Lehrpersonen ihre Klasse, tragen ein, wann sie kann (grün, orange, rot), und geben einen Raumwunsch und Doppel- oder Einzellektionen an.';
+  if (acct.nocol.info) note($('#ttLinkMsg'), txt('warn', 'Für den Link braucht es eine Ergänzung in Supabase: Bitte das SQL aus supabase/smartslot.sql nochmals ganz ausführen und die Seite neu laden.'));
+}
+
+/* ---------- Link (Umfrage) erstellen und nachführen ---------- */
+function ttPollBody(){
+  var g = ttGeo(), subj = ttSubj(), lay = { kind: 'plan', tool: slotTool(), days: g.days, periods: g.ps.map(function(p){ return { id: p.id, from: p.from, to: p.to }; }),
+    off: Object.keys(tt.grid.off).filter(function(k){ return tt.grid.off[k] && k in g.idx; }).sort(),
+    classes: tt.classes.map(function(c){ return { id: c.id, name: c.name, grade: c.grade || '' }; }) };
+  if (subj){
+    lay.subj = ttName(); lay.halves = !!tt.set.halves; lay.lessons = tt.set.lessons;
+    if (tt.set.staffLink) lay.staff = tt.staff.map(function(s){ return { id: s.id, name: s.name }; });
+  } else lay.halls = tt.halls.map(function(h){ return { id: h.id, name: h.name, type: h.type }; });
+  return { intro: (tt.intro || '').slice(0, 2000), layout: lay, slots: ttSlots(g), allow_maybe: true };
+}
+function ttSyncSoon(){ clearTimeout(ttSyncT); if (poll.row && tt) ttSyncT = setTimeout(ttSync, 1200); }
+async function ttSync(){
+  var P = poll.row, sl = acct.slot;
+  if (!P || !tt || !isPlan() || acct.nocol.layout) return;
+  var b = ttPollBody();
+  if (ttStable(b.layout) === ttStable(P.layout) && ttStable(b.slots) === ttStable(P.slots) && b.intro === (P.intro || '')) return;
+  var r = await pdb('polls').update(b).eq('id', P.id).select(pcols());
+  if (acct.slot !== sl || poll.row !== P) return;
+  if (r.error || !r.data || !r.data.length){ poll.err = 'Der Link konnte nicht nachgeführt werden. ' + (r.error ? dbText(r.error) : ''); renderPollView(); return; }
+  poll.row = r.data[0]; renderPollView();
+}
+$('#ttMake').addEventListener('click', async function(){
+  var sl = acct.slot, b = this, msg = $('#ttLinkMsg');
+  if (!tt || poll.row) return;
+  if (acct.nocol.info || acct.nocol.layout) return note(msg, txt('err', 'Für den Link braucht es eine Ergänzung in Supabase: Bitte das SQL aus supabase/smartslot.sql nochmals ganz ausführen und die Seite neu laden.'));
+  var body = ttPollBody();
+  if (!body.slots.length) return note(msg, txt('err', 'Bitte zuerst bei 1 die Schulzeiten erfassen.'));
+  if (!tt.classes.length) return note(msg, txt('err', 'Bitte zuerst bei 2 die Klassen erfassen: Im Link wählen die Lehrpersonen ihre Klasse aus.'));
+  if (!ttSubj() && !tt.halls.length) return note(msg, txt('err', 'Bitte zuerst bei 3 die Räume erfassen.'));
+  body.title = sl.name;
+  b.disabled = true;
+  var r = await pdb('polls').insert(Object.assign({ smartslot_id: sl.id }, body)).select(pcols());
+  b.disabled = false;
+  if (acct.slot !== sl) return;
+  if (r.error || !r.data || !r.data.length) return note(msg, txt('err', 'Der Link konnte nicht erstellt werden. ' + (r.error ? dbText(r.error) : '')));
+  note(msg, null);
+  poll.row = r.data[0]; poll.resp = []; poll.at = Date.now();
+  renderSource(); renderPollView(); pollTick(); save();
+  $('#pvLink').focus();
+});
+$('#ttIntro').addEventListener('input', function(){ if (!tt) return; tt.intro = this.value.slice(0, 2000); save(); ttSyncSoon(); });
+
+/* ---------- Bearbeiten: Schulzeiten ---------- */
+function ttChanged(times){ save(); if (times) ttRenderTimes(); ttRenderData(); ttSyncSoon(); }
+$('#ttDays').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-d]');
+  if (!b || !tt) return;
+  var gr = tt.grid, d = +b.dataset.d, i = gr.days.indexOf(d);
+  if (i >= 0){ if (gr.days.length === 1) return note($('#ttTimesMsg'), txt('err', 'Mindestens ein Wochentag braucht es.')); gr.days.splice(i, 1); }
+  else { gr.days.push(d); gr.days.sort(); }
+  note($('#ttTimesMsg'), null); ttChanged(true);
+});
+$('#ttPer').addEventListener('change', function(e){
+  var inp = e.target.closest('input[data-pid]');
+  if (!inp || !tt) return;
+  var p = tt.grid.periods.filter(function(x){ return x.id === inp.dataset.pid; })[0], v = hm(inp.value);
+  if (!p || v < 0) return ttRenderTimes();
+  var from = inp.dataset.f === 'from' ? v : hm(p.from), to = inp.dataset.f === 'to' ? v : hm(p.to);
+  if (inp.dataset.f === 'from' && to <= from) to = Math.min(1439, from + (hm(p.to) - hm(p.from)));   // Beginn später: Dauer bleibt
+  if (to <= from){ note($('#ttTimesMsg'), txt('err', 'Das Ende muss nach dem Beginn sein.')); return ttRenderTimes(); }
+  p.from = hhmm(from); p.to = hhmm(to);
+  note($('#ttTimesMsg'), null); ttChanged(true);
+});
+$('#ttPer').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-del]');
+  if (!b || !tt) return;
+  var id = b.dataset.del;
+  tt.grid.periods = tt.grid.periods.filter(function(p){ return p.id !== id; });
+  Object.keys(tt.grid.off).forEach(function(k){ if (k.split('-')[1] === id) delete tt.grid.off[k]; });
+  ttChanged(true);
+});
+$('#ttPerAdd').addEventListener('click', function(){
+  if (!tt) return;
+  var ps = ttPeriods(), last = ps[ps.length - 1], a = last ? hm(last.to) + 5 : 480, len = last ? hm(last.to) - hm(last.from) : 45;
+  if (ps.length >= 16) return note($('#ttTimesMsg'), txt('err', 'Höchstens 16 Lektionen pro Tag.'));
+  if (a + len > 1439) return note($('#ttTimesMsg'), txt('err', 'Nach der letzten Lektion hat keine weitere mehr Platz.'));
+  tt.grid.periods.push({ id: rid(), from: hhmm(a), to: hhmm(a + len) });
+  note($('#ttTimesMsg'), null); ttChanged(true);
+  var ins = document.querySelectorAll('#ttPer input[data-f="from"]'); if (ins.length) ins[ins.length - 1].focus();
+});
+$('#ttPerSample').addEventListener('click', function(){
+  if (!tt) return;
+  if (tt.grid.periods.length && !confirm('Die bisherigen Lektionen durch einen üblichen Schultag ersetzen (8 Lektionen von 08:00 bis 16:00, Mittwochnachmittag frei)?')) return;
+  var d = ttNew(slotTool());
+  tt.grid.periods = d.grid.periods; tt.grid.off = d.grid.off;
+  note($('#ttTimesMsg'), null); ttChanged(true);
+});
+$('#ttOff').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-id]');
+  if (!b || !tt) return;
+  if (tt.grid.off[b.dataset.id]) delete tt.grid.off[b.dataset.id]; else tt.grid.off[b.dataset.id] = true;
+  ttChanged(true);
+});
+/* ---------- Bearbeiten: Vorgaben und Klassen ---------- */
+$('#ttSet').addEventListener('change', function(e){
+  var t = e.target, S = tt && tt.set;
+  if (!S) return;
+  if (t.id === 'ttLes') S.lessons = ttInt(t.value, 1, 8) || S.lessons;
+  else if (t.id === 'ttHalves') S.halves = t.checked;
+  else if (t.id === 'ttDbl') S.dbl = t.checked;
+  else if (t.id === 'ttForm') S.form = t.value === 'single' ? 'single' : 'double';
+  else if (t.id === 'ttSubjName'){ S.subj = clean(t.value).slice(0, 30) || 'TTG'; ttRenderLink(); }
+  ttChanged(false);
+});
+function ttAddClasses(names, grades){
+  var have = {}, added = 0, dup = 0;
+  tt.classes.forEach(function(c){ have[c.name.toLowerCase()] = true; });
+  names.forEach(function(n, i){
+    n = clean(n).slice(0, 40);
+    if (!n) return;
+    if (have[n.toLowerCase()]){ dup++; return; }
+    if (tt.classes.length >= 80) return;
+    have[n.toLowerCase()] = true; added++;
+    var gr = grades && GRADES.indexOf(grades[i]) >= 0 ? grades[i] : gradeOf(n);
+    tt.classes.push({ id: rid(), name: n, grade: gr, lessons: null, halves: null, same: null, halls: null, form: '', avail: null });
+  });
+  return { added: added, dup: dup };
+}
+$('#ttClsForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!tt) return;
+  var inp = $('#ttClsName'), r = ttAddClasses(inp.value.split(/[,;\n\t]+/));
+  if (!r.added && !r.dup){ note($('#ttClsMsg'), txt('err', 'Bitte den Namen einer Klasse eingeben, z. B. 3a.')); return inp.focus(); }
+  note($('#ttClsMsg'), r.dup ? txt('', (r.added ? '✓ ' + plural(r.added, 'Klasse', 'Klassen') + ' hinzugefügt. ' : '') + (r.dup === 1 ? 'Eine Klasse gab es schon.' : r.dup + ' Klassen gab es schon.')) : null);
+  inp.value = ''; inp.focus();
+  ttChanged(false);
+});
+$('#ttClsFileBtn').addEventListener('click', function(){ $('#ttClsFile').click(); });
+$('#ttClsFile').addEventListener('change', async function(){
+  var f = this.files && this.files[0];
+  this.value = '';
+  if (!f || !tt) return;
+  try {
+    var buf = await f.arrayBuffer(), rows;
+    if (/\.(xlsx|xlsm|xls|ods)$/i.test(f.name)){ var X = await loadXLSX(), wb = X.read(new Uint8Array(buf), { type: 'array' }); rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' }); }
+    else rows = parseDelimited(decodeText(buf));
+    rows = rows.filter(function(r){ return r.some(function(v){ return clean(v); }); });
+    if (!rows.length) throw new Error('Die Datei ist leer.');
+    var head = rows[0].map(function(v){ return clean(v).toLowerCase(); }), ci = -1, gi = -1;
+    head.forEach(function(v, i){ if (ci < 0 && /^(klasse|klassen|class|kl\.?|klassenname|klassenbezeichnung)$/.test(v)) ci = i; if (gi < 0 && /^(stufe|klassenstufe|jahrgang|schuljahr|grade)$/.test(v)) gi = i; });
+    var body = ci >= 0 || gi >= 0 ? rows.slice(1) : rows;
+    if (ci < 0) ci = 0;
+    var names = [], grades = [];
+    body.forEach(function(r){
+      var n = clean(r[ci]); if (!n || n.length > 40) return;
+      names.push(n);
+      var gv = gi >= 0 ? clean(r[gi]).replace(/\.$/, '') : '';
+      grades.push(/^(kg|kindergarten)$/i.test(gv) ? 'KG' : gv);
+    });
+    if (!names.length) throw new Error('In der Datei stehen keine Klassen.');
+    var res = ttAddClasses(names, grades);
+    note($('#ttClsMsg'), txt('ok', '✓ Aus «' + f.name + '»: ' + plural(res.added, 'Klasse', 'Klassen') + ' hinzugefügt' + (res.dup ? ', ' + res.dup + ' gab es schon' : '') + '.'));
+    ttChanged(false);
+  } catch (err){ note($('#ttClsMsg'), txt('err', 'Die Liste konnte nicht gelesen werden. ' + (err.message || err))); }
+});
+$('#ttClsList').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]'), li = b && b.closest('li[data-id]');
+  if (!li || !tt) return;
+  var id = li.dataset.id, c = tt.classes.filter(function(x){ return x.id === id; })[0];
+  if (!c) return;
+  if (b.dataset.act === 'edit') return ttDlgOpen('c', id);
+  if (b.dataset.act === 'del'){
+    var L = ttLinks();
+    if (!confirm('Klasse ' + c.name + ' entfernen?' + (L.cls[id] ? ' Ihre Antwort bleibt erhalten und lässt sich später wieder zuordnen.' : ''))) return;
+    tt.classes = tt.classes.filter(function(x){ return x.id !== id; });
+    delete tt.pinT[id];
+    Object.keys(tt.map).forEach(function(k){ if (tt.map[k] === 'c:' + id) delete tt.map[k]; });
+    ttChanged(false);
+  }
+});
+$('#ttLoose').addEventListener('change', function(e){
+  var sel = e.target.closest('select[data-resp]');
+  if (!sel || !tt || !sel.value) return;
+  var r = poll.resp.filter(function(x){ return x.id === sel.dataset.resp; })[0], v = sel.value;
+  if (!r) return;
+  if (v === 'new'){
+    var f = ttInfo(r), nm = clean(f.other) || clean(r.name).replace(/,.*/, '') || 'Neu';
+    if (f.role === 'staff'){ var sid = rid(); tt.staff.push({ id: sid, name: nm.slice(0, 80), pensum: null, own: null, only: null, grades: null, room: '', avail: null }); v = 's:' + sid; }
+    else { ttAddClasses([nm]); var nc = tt.classes[tt.classes.length - 1]; v = 'c:' + nc.id; }
+  }
+  tt.map[r.id] = v;
+  ttChanged(false);
+});
+$('#ttLoose').addEventListener('click', function(e){
+  if (!tt || !e.target.closest('button[data-act="unskip"]')) return;
+  Object.keys(tt.map).forEach(function(k){ if (tt.map[k] === 'x') delete tt.map[k]; });
+  ttChanged(false);
+});
+/* ---------- Bearbeiten: Fachlehrpersonen, Zimmer, Räume ---------- */
+$('#ttStaffForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!tt) return;
+  var n = clean($('#ttStaffName').value).slice(0, 80);
+  if (!n){ note($('#ttStaffMsg'), txt('err', 'Bitte den Namen eingeben.')); return $('#ttStaffName').focus(); }
+  if (tt.staff.length >= 30) return note($('#ttStaffMsg'), txt('err', 'Höchstens 30 Fachlehrpersonen.'));
+  tt.staff.push({ id: rid(), name: n, pensum: ttInt($('#ttStaffPens').value, 0, 40), own: null, only: null, grades: null, room: '', avail: null });
+  $('#ttStaffName').value = ''; $('#ttStaffPens').value = '';
+  note($('#ttStaffMsg'), null); $('#ttStaffName').focus();
+  ttChanged(false);
+});
+$('#ttStaffList').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]'), li = b && b.closest('li[data-id]');
+  if (!li || !tt) return;
+  var id = li.dataset.id, s = tt.staff.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  if (b.dataset.act === 'edit') return ttDlgOpen('s', id);
+  if (!confirm(s.name + ' entfernen?')) return;
+  tt.staff = tt.staff.filter(function(x){ return x.id !== id; });
+  Object.keys(tt.pinT).forEach(function(k){ if (tt.pinT[k] === id) delete tt.pinT[k]; });
+  Object.keys(tt.map).forEach(function(k){ if (tt.map[k] === 's:' + id) delete tt.map[k]; });
+  ttChanged(false);
+});
+$('#ttStaffLink').addEventListener('change', function(){ if (!tt) return; tt.set.staffLink = this.checked; ttRenderLink(); ttChanged(false); });
+$('#ttRoomMode').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-m]');
+  if (!b || !tt) return;
+  tt.roomMode = b.dataset.m;
+  ttChanged(false);
+  if (tt.roomMode !== 'none' && !tt.rooms.length) $('#ttRoomName').focus();
+});
+$('#ttRoomForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var n = clean($('#ttRoomName').value).slice(0, 60);
+  if (!n || !tt) return;
+  if (tt.rooms.length >= 20) return;
+  tt.rooms.push({ id: rid(), name: n });
+  $('#ttRoomName').value = ''; $('#ttRoomName').focus();
+  ttChanged(false);
+});
+$('#ttRoomList').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-id]');
+  if (!b || !tt) return;
+  var id = b.dataset.id;
+  tt.rooms = tt.rooms.filter(function(x){ return x.id !== id; });
+  tt.staff.forEach(function(s){ if (s.room === id) s.room = ''; });
+  ttChanged(false);
+});
+$('#ttHallType').innerHTML = HALL_TYPES.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+$('#ttHallForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!tt) return;
+  var n = clean($('#ttHallName').value).slice(0, 60);
+  if (!n){ note($('#ttHallMsg'), txt('err', 'Bitte den Namen des Raums eingeben, z. B. Turnhalle A.')); return $('#ttHallName').focus(); }
+  if (tt.halls.length >= 20) return note($('#ttHallMsg'), txt('err', 'Höchstens 20 Räume.'));
+  tt.halls.push({ id: rid(), name: n, type: $('#ttHallType').value, busy: {} });
+  $('#ttHallName').value = ''; note($('#ttHallMsg'), null); $('#ttHallName').focus();
+  ttChanged(false);
+});
+$('#ttHallList').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]'), li = b && b.closest('li[data-id]');
+  if (!li || !tt) return;
+  var id = li.dataset.id, h = tt.halls.filter(function(x){ return x.id === id; })[0];
+  if (!h) return;
+  if (b.dataset.act === 'edit') return ttDlgOpen('h', id);
+  if (!confirm(h.name + ' entfernen?')) return;
+  tt.halls = tt.halls.filter(function(x){ return x.id !== id; });
+  ttChanged(false);
+});
+
+/* ---------- Dialog: Klasse, Fachlehrperson oder Raum bearbeiten ---------- */
+function ttAvTable(vals, busy){
+  var g = ttGeo(), h = '<div class="wkscroll"><table class="ttav"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + g.days.map(function(d){ return '<th scope="col">' + WD_SHORT[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
+  g.ps.forEach(function(p, pi){
+    h += '<tr><th scope="row" class="wt">' + esc(p.from) + '<br>' + esc(p.to) + '</th>';
+    g.days.forEach(function(d, di){
+      var c = g.cells[di * g.nP + pi];
+      if (c.off){ h += '<td class="off"><span class="sr">keine Schule</span></td>'; return; }
+      var v = busy ? (vals[c.id] ? 'b' : 'f') : vals[c.id] === 0 ? 0 : vals[c.id] === 1 ? 1 : 2;
+      h += '<td><button type="button" class="tta ' + (busy ? (v === 'b' ? 'busy' : '') : 'v' + v) + '" data-cell="' + esc(c.id) + '" aria-label="' + esc(WD_NAMES[d] + ', ' + p.from + '–' + p.to + ': ' + (busy ? (v === 'b' ? 'belegt' : 'frei') : ['passt nicht', 'wenn\'s sein muss', 'passt'][v])) + '">' + (busy ? (v === 'b' ? 'belegt' : '') : ['✕', '~', '✓'][v]) + '</button></td>';
+    });
+    h += '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function ttDlgGrid(){
+  var S = ttDlgS, busy = S.kind === 'h';
+  $('#ttDlgGrid').innerHTML = (busy ? '<div class="ttlegend"><span><i class="b"></i>belegt</span><span><i class="y"></i>frei</span></div>'
+    : '<div class="ttlegend"><span><i class="y"></i>passt</span><span><i class="m"></i>wenn\'s sein muss</span><span><i class="n"></i>passt nicht</span></div>') + ttAvTable(S.vals, busy);
+}
+function ttDlgOpen(kind, id){
+  var L = ttLinks(), subj = ttSubj(), h = '', S = { kind: kind, id: id }, item, e, i;
+  function opt(v, cur, lab){ return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(lab) + '</option>'; }
+  if (kind === 'c'){
+    item = tt.classes.filter(function(x){ return x.id === id; })[0]; e = cEff(item, L);
+    var go = opt('', item.grade, 'keine Angabe'); GRADES.forEach(function(g){ go += opt(g, item.grade, gradeLabel(g)); });
+    var lo = opt('', item.lessons || '', 'wie oben (' + tt.set.lessons + ')'); for (i = 1; i <= 6; i++) lo += opt(i, item.lessons || '', i);
+    h += '<div class="row2 fld"><label>Name<input type="text" id="dName" maxlength="40" value="' + esc(item.name) + '"></label><label>Stufe<select id="dGrade">' + go + '</select></label>' +
+      '<label>' + (subj ? 'Lektionen pro Kind' : 'Lektionen pro Woche') + '<select id="dLes">' + lo + '</select></label>';
+    if (subj) h += '<label>Halbklassen<select id="dHalves">' + opt('', item.halves == null ? '' : item.halves ? '1' : '0', 'wie oben (' + (tt.set.halves ? 'ja' : 'nein') + ')') + opt('1', item.halves == null ? '' : item.halves ? '1' : '0', 'ja') + opt('0', item.halves == null ? '' : item.halves ? '1' : '0', 'nein') + '</select></label>';
+    else h += '<label>Form<select id="dForm">' + opt('', e.form, 'wie oben (' + (tt.set.form === 'double' ? 'Doppellektionen' : 'Einzellektionen') + ')') + opt('double', e.form, 'Doppellektionen') + opt('single', e.form, 'Einzellektionen') + '</select></label>';
+    h += '</div>';
+    if (subj){
+      var sv = e.same == null ? '' : e.same ? '1' : '0';
+      h += '<fieldset id="dSameBox"><legend>Halbklassen</legend><div class="chk"><label><input type="radio" name="dSame" value=""' + (sv === '' ? ' checked' : '') + '> keine Angabe</label><label><input type="radio" name="dSame" value="1"' + (sv === '1' ? ' checked' : '') + '> am liebsten am gleichen Tag, nacheinander</label><label><input type="radio" name="dSame" value="0"' + (sv === '0' ? ' checked' : '') + '> auch an verschiedenen Tagen</label></div></fieldset>';
+    } else if (tt.halls.length){
+      h += '<fieldset><legend>Raumwunsch <i>(keiner = egal)</i></legend><div class="chk">' + tt.halls.map(function(x){ return '<label><input type="checkbox" name="dHall" value="' + esc(x.id) + '"' + (e.halls.indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + esc(x.name) + '</label>'; }).join('') + '</div></fieldset>';
+    }
+    h += '<span class="wlab">Wann kann die Klasse?</span>';
+    S.vals = Object.assign({}, e.avail || {}); S.eff = ttCompact(e.avail || {}); S.resp = e.resp; S.e = e;
+  } else if (kind === 's'){
+    item = tt.staff.filter(function(x){ return x.id === id; })[0]; e = sEff(item, L);
+    var oo = opt('', e.own, 'keine'); tt.classes.forEach(function(c){ oo += opt(c.id, e.own, c.name); });
+    h += '<div class="row2 fld"><label>Name<input type="text" id="dName" maxlength="80" value="' + esc(item.name) + '"></label><label>Pensum (Lektionen)<input type="number" id="dPens" min="0" max="40" value="' + (e.pensum != null ? e.pensum : '') + '">' + (e.resp && ttInt(e.rf.pensum, 0, 40) != null && ttInt(e.rf.pensum, 0, 40) !== e.pensum ? '<small class="dh">in der Antwort: ' + ttInt(e.rf.pensum, 0, 40) + '</small>' : '') + '</label><label>Eigene Klasse<select id="dOwn">' + oo + '</select></label>';
+    if (tt.roomMode === 'fixed'){ var ro = opt('', item.room, 'kein festes Zimmer'); tt.rooms.forEach(function(x){ ro += opt(x.id, item.room, x.name); }); h += '<label>Zimmer<select id="dRoom">' + ro + '</select></label>'; }
+    h += '</div><label class="check fld"><input type="checkbox" id="dOnly"' + (e.only ? ' checked' : '') + '> unterrichtet ' + esc(ttName()) + ' nur in der eigenen Klasse</label>';
+    var gs = {}; tt.classes.forEach(function(c){ if (c.grade) gs[c.grade] = true; }); e.grades.forEach(function(g){ gs[g] = true; });
+    var gl = GRADES.filter(function(g){ return gs[g]; }); if (!gl.length) gl = ['1', '2', '3', '4', '5', '6'];
+    h += '<fieldset><legend>Wunsch-Stufen <i>(keine = alle)</i></legend><div class="chk">' + gl.map(function(g){ return '<label><input type="checkbox" name="dGr" value="' + g + '"' + (e.grades.indexOf(g) >= 0 ? ' checked' : '') + '> ' + esc(gradeLabel(g)) + '</label>'; }).join('') + '</div></fieldset>';
+    h += '<span class="wlab">Wann kann ' + esc(item.name) + ' unterrichten?</span>';
+    S.vals = Object.assign({}, e.avail || {}); S.eff = ttCompact(e.avail || {}); S.resp = e.resp; S.e = e;
+  } else {
+    item = tt.halls.filter(function(x){ return x.id === id; })[0];
+    var to = ''; HALL_TYPES.forEach(function(t){ to += opt(t, item.type, t); });
+    h += '<div class="row2 fld"><label>Name<input type="text" id="dName" maxlength="60" value="' + esc(item.name) + '"></label><label>Art<select id="dType">' + to + '</select></label></div>';
+    h += '<span class="wlab">Wann ist der Raum schon fest belegt?</span><p class="src">Antippen markiert eine Lektion als belegt, z. B. durch eine andere Schule oder einen Verein. Dann plant SmartSlots dort nichts.</p>';
+    S.vals = Object.assign({}, item.busy || {});
+  }
+  if (kind !== 'h'){
+    h += '<p class="src" id="dSrc">' + (item.avail ? 'Von Hand eingetragen.' + (S.resp ? ' <button type="button" class="linkbtn" data-act="fromresp">Angaben aus der Antwort verwenden</button>' : '') : S.resp ? 'Aus der Antwort ' + ttResp(S.resp) + '. Änderst du hier etwas, gilt deine Angabe.' : 'Noch keine Angaben. Antippen wechselt: passt → passt nicht → wenn\'s sein muss.') + '</p>';
+    h += '<p class="src"><button type="button" class="linkbtn" data-fill="2">Alle: passt</button> · <button type="button" class="linkbtn" data-fill="0">Alle: passt nicht</button></p>';
+  }
+  h += '<div id="ttDlgGrid"></div>';
+  S.useResp = false;
+  ttDlgS = S;
+  $('#ttDlgTitle').textContent = kind === 'c' ? 'Klasse ' + item.name : item.name;
+  $('#ttDlgBody').innerHTML = h;
+  note($('#ttDlgMsg'), null);
+  ttDlgGrid();
+  var dlg = $('#ttDlg');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  $('#dName').focus();
+}
+function ttDlgClose(){ var d = $('#ttDlg'); if (d.close) d.close(); else d.removeAttribute('open'); ttDlgS = null; }
+$('#ttDlgCancel').addEventListener('click', ttDlgClose);
+$('#ttDlg').addEventListener('close', function(){ ttDlgS = null; });
+$('#ttDlgBody').addEventListener('click', function(e){
+  var S = ttDlgS, b = e.target.closest('button');
+  if (!S || !b) return;
+  if (b.dataset.cell){
+    var k = b.dataset.cell;
+    if (S.kind === 'h'){ if (S.vals[k]) delete S.vals[k]; else S.vals[k] = true; }
+    else { var v = S.vals[k] === 0 ? 0 : S.vals[k] === 1 ? 1 : 2; v = v === 2 ? 0 : v === 0 ? 1 : 2; if (v === 2) delete S.vals[k]; else S.vals[k] = v; }
+    S.useResp = false;
+    ttDlgGrid();
+    var nb = document.querySelector('#ttDlgGrid button[data-cell="' + CSS.escape(k) + '"]'); if (nb) nb.focus();
+  } else if (b.dataset.fill){
+    var f = +b.dataset.fill; S.vals = {};
+    if (f !== 2) ttGeo().cells.forEach(function(c){ if (!c.off) S.vals[c.id] = f; });
+    S.useResp = false; ttDlgGrid();
+  } else if (b.dataset.act === 'fromresp' && S.resp){
+    S.vals = ttCompact(ttAns(S.resp)); S.useResp = true; ttDlgGrid();
+    $('#dSrc').textContent = 'Die Angaben aus der Antwort gelten wieder, sobald du speicherst.';
+  }
+});
+$('#ttDlgForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var S = ttDlgS;
+  if (!S || !tt) return;
+  var name = clean($('#dName').value), same = function(a, b){ return ttStable(a) === ttStable(b); };
+  if (!name){ note($('#ttDlgMsg'), txt('err', 'Bitte einen Namen eingeben.')); return $('#dName').focus(); }
+  if (S.kind === 'c'){
+    var c = tt.classes.filter(function(x){ return x.id === S.id; })[0];
+    if (!c) return ttDlgClose();
+    if (tt.classes.some(function(x){ return x !== c && x.name.toLowerCase() === name.toLowerCase(); })){ note($('#ttDlgMsg'), txt('err', 'Eine Klasse «' + name + '» gibt es schon.')); return $('#dName').focus(); }
+    c.name = name.slice(0, 40); c.grade = $('#dGrade').value; c.lessons = ttInt($('#dLes').value, 1, 8);
+    if (ttSubj()){
+      var hv = $('#dHalves').value; c.halves = hv === '' ? null : hv === '1';
+      var sr = document.querySelector('input[name="dSame"]:checked'), sv = sr && sr.value !== '' ? sr.value === '1' : null, rs = typeof S.e.rf.same === 'boolean' ? S.e.rf.same : null;
+      c.same = c.same == null && sv === rs ? null : sv;
+    } else {
+      var fv = $('#dForm').value, rf = S.e.rf.form === 'double' || S.e.rf.form === 'single' ? S.e.rf.form : '';
+      c.form = !c.form && fv === rf ? '' : fv;
+      var hl = [].map.call(document.querySelectorAll('input[name="dHall"]:checked'), function(x){ return x.value; }), rh = Array.isArray(S.e.rf.halls) ? S.e.rf.halls.map(String) : [];
+      if (document.querySelector('input[name="dHall"]')) c.halls = c.halls == null && same(hl.slice().sort(), rh.slice().sort()) ? null : hl;
+    }
+    var nv = ttCompact(S.vals);
+    c.avail = S.useResp ? null : c.avail == null && same(nv, S.eff) ? null : nv;
+  } else if (S.kind === 's'){
+    var s = tt.staff.filter(function(x){ return x.id === S.id; })[0];
+    if (!s) return ttDlgClose();
+    var f = S.e.rf, pv = ttInt($('#dPens').value, 0, 40), ov = $('#dOwn').value, onv = $('#dOnly').checked, gv = [].map.call(document.querySelectorAll('input[name="dGr"]:checked'), function(x){ return x.value; });
+    if (onv && !ov){ note($('#ttDlgMsg'), txt('err', 'Für «nur in der eigenen Klasse» bitte die eigene Klasse wählen.')); return $('#dOwn').focus(); }
+    s.name = name.slice(0, 80);
+    s.pensum = s.pensum == null && pv === ttInt(f.pensum, 0, 40) ? null : pv;
+    s.own = s.own == null && ov === (f.own ? String(f.own) : '') ? null : ov;
+    s.only = s.only == null && onv === !!f.only ? null : onv;
+    var rg = Array.isArray(f.grades) ? f.grades.slice().sort() : [];
+    s.grades = s.grades == null && same(gv.slice().sort(), rg) ? null : gv;
+    if ($('#dRoom')) s.room = $('#dRoom').value;
+    var sv2 = ttCompact(S.vals);
+    s.avail = S.useResp ? null : s.avail == null && same(sv2, S.eff) ? null : sv2;
+  } else {
+    var h = tt.halls.filter(function(x){ return x.id === S.id; })[0];
+    if (!h) return ttDlgClose();
+    h.name = name.slice(0, 60); h.type = $('#dType').value; h.busy = {};
+    Object.keys(S.vals).forEach(function(k){ if (S.vals[k]) h.busy[k] = true; });
+  }
+  ttDlgClose();
+  ttChanged(false);
+});
+
+/* ---------- Berechnen ---------- */
+function ttStop(){ if (ttJob){ ttJob.stop = true; ttJob = null; } }
+$('#ttRun').addEventListener('click', function(){
+  if (!tt || ttJob) return;
+  var M = ttModel(ttLinks());
+  if (!M.units.length || !M.R.length || !M.starts[1].length) return;
+  var sl = acct.slot, runs = 3, iters = Math.max(30000, Math.min(160000, 20000 + 2000 * M.units.length)), seed = (tt.res && tt.res.seed || 0) + 1 + Math.floor(Math.random() * 1e6);
+  var job = { stop: false }, k = 0, best = null, S = null, prev = ttCurX(M);
+  ttJob = job; ttSel = null;
+  $('#ttRun').disabled = true;
+  $('#ttProg').textContent = 'Wird berechnet … 0 %';
+  function next(){
+    if (job.stop || acct.slot !== sl || !tt) return;
+    if (!S){
+      /* ein Durchgang beginnt beim bisherigen Plan (falls vorhanden), die anderen neu */
+      var start = k === 0 && prev && !prev.miss ? prev : null;
+      S = ttSearch(M, seed + k * 7919, iters, start);
+    }
+    var t0 = Date.now(), done = false;
+    while (!done && Date.now() - t0 < 30) done = S.step(1500);
+    var p = Math.round(100 * (k + S.prog()) / runs);
+    $('#ttProg').textContent = 'Wird berechnet … ' + p + ' %';
+    if (done){
+      var b = S.best();
+      if (!best || b.cost < best.cost) best = b;
+      S = null; k++;
+      if (k >= runs || best.cost < 1){ return finish(); }
+    }
+    setTimeout(next, 0);
+  }
+  function finish(){
+    ttJob = null;
+    ttStore(M, best.X, best.cost);
+    tt.res.seed = seed;
+    save();
+    $('#ttProg').textContent = '';
+    ttRenderPlan();
+    $('#ttStatus').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  setTimeout(next, 20);
+});
+/* ---------- Ergebnis von Hand anpassen ---------- */
+function ttApply(fn){
+  var M = ttModel(ttLinks()), X = ttCurX(M);
+  if (!X) return;
+  fn(M, X);
+  var cost = ttCost(M, X), keepSig = tt.res.sig, seed = tt.res.seed;
+  ttStore(M, X, cost);
+  tt.res.sig = keepSig; tt.res.seed = seed;
+  save(); ttRenderPlan();
+}
+$('#ttView').addEventListener('click', function(e){ var b = e.target.closest('button[data-v]'); if (!b) return; ttView = b.dataset.v; ttRenderPlan(); });
+$('#ttOut').addEventListener('click', function(e){
+  var c = e.target.closest('button.ttc'), go = e.target.closest('button.ttgo');
+  if (go && ttSel){
+    var key = ttSel, r = +go.dataset.r, x = +go.dataset.x;
+    var M0 = ttModel(ttLinks()), ui = M0.units.map(function(u){ return u.key; }).indexOf(key);
+    if (ui < 0) return;
+    var un = M0.units[ui], cls = M0.C[un.c];
+    if (M0.subj){
+      var X0 = ttCurX(M0);
+      if (X0 && X0.T[un.c] !== r && !confirm('Alle Lektionen der ' + cls.name + ' gehen dann zu ' + M0.R[r].name + '. Einverstanden?')) return;
+      tt.pinT[cls.id] = M0.R[r].id;
+    }
+    tt.pins[key] = { cell: M0.g.cells[x].id, r: M0.R[r].id };
+    ttApply(function(M, X){ var u = M.units.map(function(v){ return v.key; }).indexOf(key); M.units[u].pin = x; X.S[u] = x; if (M.subj) X.T[M.units[u].c] = r; else X.R[u] = r; });
+    var nb = document.querySelector('#ttOut button.ttc[data-u="' + CSS.escape(key) + '"]'); if (nb) nb.focus();
+    return;
+  }
+  if (c){ ttSel = ttSel === c.dataset.u ? null : c.dataset.u; ttRenderPlan(); var nb2 = document.querySelector('#ttOut button.ttc[data-u="' + CSS.escape(c.dataset.u) + '"]'); if (nb2) nb2.focus(); }
+});
+$('#ttOut').addEventListener('change', function(e){
+  var s = e.target.closest('select[data-c]');
+  if (!s || !tt) return;
+  var cid = s.dataset.c, v = s.value;
+  if (v) tt.pinT[cid] = v; else delete tt.pinT[cid];
+  ttApply(function(M, X){ var ci = M.cidx[cid]; if (v && v in M.ridx) X.T[ci] = M.ridx[v]; });
+});
+$('#ttSel').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]');
+  if (!b || !tt) return;
+  if (b.dataset.act === 'unpin' && ttSel){ delete tt.pins[ttSel]; save(); }
+  ttSel = null; ttRenderPlan();
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && ttSel && !ttDlgS){ ttSel = null; ttRenderPlan(); } });
+$('#ttCsv').addEventListener('click', function(){
+  var M = ttModel(ttLinks()), X = ttCurX(M);
+  if (!X) return;
+  var subj = M.subj, rooms = ttRooms(M, X), rows = [subj ? ['Fachlehrperson', 'Klasse', 'Halbklasse', 'Tag', 'Beginn', 'Ende', 'Zimmer'] : ['Raum', 'Klasse', 'Tag', 'Beginn', 'Ende']], list = [];
+  M.units.forEach(function(un, u){
+    var s = X.S[u], r = subj ? X.T[un.c] : X.R[u]; if (s < 0 || r < 0) return;
+    var a = M.g.cells[s], b = M.g.cells[s + un.len - 1];
+    list.push({ r: r, s: s, row: subj ? [M.R[r].name, M.C[un.c].name, un.half >= 0 ? 'AB'.charAt(un.half) : '', WD_NAMES[a.d], a.p.from, b.p.to, rooms[u] >= 0 ? tt.rooms[rooms[u]].name : ''] : [M.R[r].name, M.C[un.c].name, WD_NAMES[a.d], a.p.from, b.p.to] });
+  });
+  list.sort(function(a, b){ return a.r - b.r || a.s - b.s; });
+  list.forEach(function(x){ rows.push(x.row); });
+  downloadText(fileBase() + '.csv', '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
+});
+$('#ttPrint').addEventListener('click', function(){ window.print(); });
 
 /* Wochenplan: es geht um Lektionen statt Familien */
 function isWk(){ return !!(state && state.kind === 'week'); }
@@ -2477,10 +3928,10 @@ var TOOLS = [
   { k: 'therapy', name: 'Therapie-Stundenplan', neu: 'Neuer Therapie-Stundenplan', ph: 'Name, z. B. Logopädie 2027/28',
     desc: 'DaZ, Logopädie, PMT …: Du gibst deine Lektionen an, die Lehrpersonen, was für ihre Klasse passt. SmartSlots teilt zu.',
     icon: svgI('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5 1.3 0 2.5.4 3.4 1.2"/><circle cx="17.5" cy="16" r="3.6"/><path d="M17.5 14.2v1.9l1.2.8"/>') },
-  { k: 'subject', name: 'Fachlehrpersonen-Stundenplan', soon: true,
+  { k: 'subject', name: 'Fachlehrpersonen-Stundenplan', neu: 'Neuer Fachlehrpersonen-Stundenplan', ph: 'Name, z. B. TTG 2027/28',
     desc: 'z. B. TTG: alle Klassen auf die Fachlehrpersonen und Tage verteilen, passend zu den Pensen und Zimmern.',
     icon: svgI('<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19.5c.5-3 2.7-4.8 5.5-4.8s5 1.8 5.5 4.8M14.5 14.4c.6-.3 1.3-.4 2-.4 2.4 0 4.2 1.5 4.6 4"/>') },
-  { k: 'room', name: 'Raum- und Hallenplan', soon: true,
+  { k: 'room', name: 'Raum- und Hallenplan', neu: 'Neuer Raum- und Hallenplan', ph: 'Name, z. B. Turnhallen 2027/28',
     desc: 'Turnhalle, Bibliothek, Singsaal …: die Belegung nach den Wünschen der Lehrpersonen planen.',
     icon: svgI('<path d="M4 20V7l8-3.5L20 7v13M2.5 20h19M9.5 20v-5h5v5M8 10.5h2M14 10.5h2"/>') }
 ];
@@ -2773,6 +4224,13 @@ function slotMeta(x){
     if (m.final) parts.push('<b class="good">Festgelegt: ' + esc(m.final) + '</b>');
     else if (m.best) parts.push('am besten: ' + esc(m.best));
     else if (!pl) parts.push(m.draft ? '<span class="pbadge closed">Umfrage im Entwurf</span>' : 'noch keine Umfrage');
+  } else if (tool === 'subject' || tool === 'room'){
+    var pp = [];
+    if (m.classes) pp.push(plural(m.classes, 'Klasse', 'Klassen'));
+    if (m.staff) pp.push(plural(m.staff, 'Fachlehrperson', 'Fachlehrpersonen'));
+    if (m.halls) pp.push(plural(m.halls, 'Raum', 'Räume'));
+    if (m.planned) pp.push(m.hard ? '<span class="warn">Plan mit ' + plural(m.hard, 'Problem', 'Problemen') + '</span>' : '<b class="good">Plan berechnet</b>');
+    parts.push(pp.length ? pp.join(' · ') : 'noch leer');
   } else if (fam) parts.push(plural(fam, wk ? 'Lektion' : 'Familie', wk ? 'Lektionen' : 'Familien'), miss ? '<span class="warn">' + miss + (wk ? ' ohne Platz' : ' ohne Termin') + '</span>' : wk ? 'alle eingeplant' : 'alle mit Termin');
   else if (!pl && m.draft) parts.push('<span class="pbadge closed">Umfrage im Entwurf</span>');
   else if (!pl) parts.push('noch keine Antworten');
@@ -2968,6 +4426,14 @@ async function openSlot(id){
   acct.draft0 = row.data && row.data.draft || null;
   acct.slot = { id: row.id, name: row.name, version: row.version, tool: guessTool(row.data) };
   $('#slotTool').textContent = toolDef(acct.slot.tool).name;
+  ttStop(); ttSel = null; ttView = ''; ttSigResp = '';
+  tt = isPlan() ? ttRestore(row.data && row.data.plan, acct.slot.tool) : null;
+  if (tt && !acct.infoProbe){
+    /* fehlt in Supabase die Spalte für die Zusatzangaben? (SQL noch nicht nachgeführt) */
+    acct.infoProbe = true;
+    var sl0 = acct.slot;
+    retryCols(function(){ return pdb('poll_responses').select(rcols()).eq('poll_id', '00000000-0000-0000-0000-000000000000'); }).then(function(){ if (acct.slot === sl0) ttRenderLink(); });
+  }
   acct.dirty = false; acct.problem = '';
   state = restore(saved); last = null;
   setStatus('', ''); hardMsg(''); $('#hardBox').open = false;
@@ -2982,6 +4448,8 @@ async function openSlot(id){
 function dropSlot(){
   clearTimeout(acct.timer); clearTimeout(acct.retry);
   acct.timer = acct.retry = 0; acct.slot = null; acct.dirty = false; acct.problem = ''; acct.manual = false;
+  ttStop(); clearTimeout(ttSyncT); tt = null; ttSel = null;
+  if (ttDlgS) ttDlgClose();
   pollReset();
   state = null; last = null; setStatus('', ''); hardMsg(''); renderAll(); saveUI();
 }
@@ -3004,6 +4472,10 @@ function pack(st){
   if (sp.length) meta.staff = sp.map(function(p){ return { n: p.name, r: p.role || '' }; });
   var out = { v: 1, meta: meta, state: st, draft: dr };
   if (slotTool()) out.tool = slotTool();
+  if (isPlan() && tt){
+    out.plan = tt; out.state = null; out.draft = null;
+    out.meta = { classes: tt.classes.length, staff: ttSubj() ? tt.staff.length : 0, halls: ttSubj() ? 0 : tt.halls.length, planned: !!tt.res, hard: tt.res ? tt.res.hard || 0 : 0, poll: poll.row ? { open: poll.row.open, n: poll.resp.length } : null };
+  }
   return out;
 }
 function save(){
@@ -3195,12 +4667,12 @@ var POLL_EVERY = 20000;
 /* Spalte «location» gibt es erst mit dem neuen SQL; bis dahin geht alles andere weiter */
 function pcols(){ return 'id,token,title,intro,' + (acct.nocol.location ? '' : 'location,') + (acct.nocol.layout ? '' : 'layout,') + 'slots,allow_maybe,open,updated_at'; }
 var RESP_COLS = 'id,name,answers,comment,created_at,updated_at';
-function rcols(){ return RESP_COLS + (acct.nocol.need ? '' : ',need') + (acct.nocol.kids ? '' : ',kids'); }
+function rcols(){ return RESP_COLS + (acct.nocol.need ? '' : ',need') + (acct.nocol.kids ? '' : ',kids') + (acct.nocol.info ? '' : ',info'); }
 /* welche der später dazugekommenen Spalten fehlt? (SQL noch nicht nachgeführt) */
 function colMissing(e){
   var m = e && e.message || '';
   if (!/does not exist|could not find/i.test(m)) return '';
-  return ['location', 'layout', 'need', 'kids'].filter(function(c){ return new RegExp('\\b' + c + '\\b').test(m) && !acct.nocol[c]; })[0] || '';
+  return ['location', 'layout', 'need', 'kids', 'info'].filter(function(c){ return new RegExp('\\b' + c + '\\b').test(m) && !acct.nocol[c]; })[0] || '';
 }
 async function retryCols(q){ var r = await q(), c; while (r.error && (c = colMissing(r.error))){ acct.nocol[c] = true; r = await q(); } return r; }
 function pdb(t){ return acct.client.from(t); }
@@ -3209,6 +4681,19 @@ function pollMode(){ return !!(acct.slot && poll.row); }
 
 /* Schritt 1: Datei oder eigene Umfrage */
 function renderSource(){
+  $('#stepLoad .num').textContent = isPlan() ? '4' : '1';
+  $('#ttLink').hidden = true;
+  if (isPlan() && tt){
+    ['#srcSeg', '#srcFile', '#pollGuest', '#pollForm', '#addSlot', '#resetBtn'].forEach(function(id){ $(id).hidden = true; });
+    $('#srcPoll').hidden = poll.loading;
+    $('#pollView').hidden = !poll.row;
+    $('#hLoad').textContent = 'Link für die Lehrpersonen';
+    $('#loadSub').textContent = poll.row ? 'Jede Antwort erscheint automatisch oben bei den Klassen' + (ttSubj() && tt.set.staffLink ? ' und Fachlehrpersonen.' : '.') : ttSubj()
+      ? 'Die Klassenlehrpersonen tragen über den Link ein, wann ihre Klasse ins ' + ttName() + ' kann. Du kannst auch alles selbst eintragen und diesen Schritt auslassen.'
+      : 'Die Lehrpersonen tragen über den Link ein, wann ihre Klasse kann und welchen Raum sie sich wünschen. Du kannst auch alles selbst eintragen und diesen Schritt auslassen.';
+    if (!poll.loading) ttRenderLink();
+    return;
+  }
   var tabs = acct.on && !pollMode() && !poll.loading, src = pollMode() ? 'poll' : !acct.on ? 'file' : poll.src || (acct.slot && !state ? 'poll' : 'file');
   $('#resetBtn').textContent = pollMode() ? 'Einstellungen zurücksetzen' : acct.slot ? 'Antworten in diesem SmartSlot löschen' : 'Alles löschen';
   $('#srcSeg').hidden = !tabs;
@@ -3853,17 +5338,19 @@ function renderPollView(){
   var url = pollUrl();
   $('#pvLink').value = url;
   $('#pvOpen').href = url;
-  $('#pvMail').href = 'mailto:?subject=' + encodeURIComponent(P.title) + '&body=' + encodeURIComponent((P.intro ? P.intro + '\n\n' : '') + (P.location ? 'Ort: ' + P.location + '\n\n' : '') + (pollWeek() ? 'Bitte tragen Sie hier ein, welche Lektionen passen und wie viele es braucht:\n' : 'Bitte tragen Sie hier ein, welche Termine für Sie passen:\n') + url);
-  $('#pvToggle').textContent = P.open ? 'Umfrage schliessen' : 'Umfrage wieder öffnen';
+  $('#pvMail').href = 'mailto:?subject=' + encodeURIComponent(P.title) + '&body=' + encodeURIComponent(isPlan() ? (P.intro ? P.intro + '\n\n' : '') + (ttSubj() ? 'Bitte tragen Sie hier ein, wann Ihre Klasse ins ' + ttName() + ' kann:\n' : 'Bitte tragen Sie hier ein, wann Ihre Klasse kann und welchen Raum Sie sich wünschen:\n') + url : (P.intro ? P.intro + '\n\n' : '') + (P.location ? 'Ort: ' + P.location + '\n\n' : '') + (pollWeek() ? 'Bitte tragen Sie hier ein, welche Lektionen passen und wie viele es braucht:\n' : 'Bitte tragen Sie hier ein, welche Termine für Sie passen:\n') + url);
+  $('#pvToggle').textContent = isPlan() ? (P.open ? 'Link schliessen' : 'Link wieder öffnen') : P.open ? 'Umfrage schliessen' : 'Umfrage wieder öffnen';
   var cm = poll.resp.filter(function(r){ return clean(r.comment); });
   $('#pvComments').hidden = !cm.length;
   $('#pvCcount').textContent = cm.length;
   var fp = {};
   if (state) state.people.forEach(function(p){ if (p.staff && p.resp) fp[p.resp] = true; });
-  $('#pvComments summary').firstChild.textContent = cm.some(function(r){ return fp[r.id]; }) ? 'Bemerkungen ' : 'Bemerkungen der Eltern ';
+  $('#pvComments summary').firstChild.textContent = isPlan() || cm.some(function(r){ return fp[r.id]; }) ? 'Bemerkungen ' : 'Bemerkungen der Eltern ';
   $('#pvClist').innerHTML = cm.map(function(r){ return '<li><b>' + esc(r.name) + (fp[r.id] ? ' (Fachperson)' : '') + ':</b> ' + esc(r.comment) + '</li>'; }).join('');
-  $('#pvStaffHint').hidden = pollWeek() || isFind();
-  $('#pvHint').textContent = isFind() ? 'Diesen Link allen schicken, die mitmachen. Jede neue Antwort erscheint automatisch unten in der Auswertung.' : 'Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.';
+  $('#pvStaffHint').hidden = pollWeek() || isFind() || isPlan();
+  $('#pvEdit').hidden = isPlan();
+  $('#pvHint').textContent = isPlan() ? (ttSubj() ? 'Diesen Link allen Klassenlehrpersonen schicken' + (tt && tt.set.staffLink ? ' und den Fachlehrpersonen' : '') + '. Wer für zwei Klassen antwortet, füllt den Link zweimal aus.' : 'Diesen Link allen Lehrpersonen schicken, die einen der Räume brauchen. Wer für zwei Klassen antwortet, füllt den Link zweimal aus.')
+    : isFind() ? 'Diesen Link allen schicken, die mitmachen. Jede neue Antwort erscheint automatisch unten in der Auswertung.' : 'Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.';
 }
 $('#pvCopy').addEventListener('click', function(){ var b = this; copyText($('#pvLink').value).then(function(){ flash(b, '✓ Kopiert'); }, function(){ $('#pvLink').select(); flash(b, 'Bitte von Hand kopieren'); }); });
 $('#pvLink').addEventListener('focus', function(){ this.select(); });
@@ -3872,7 +5359,7 @@ $('#pvRefresh').addEventListener('click', function(){ refreshPoll(true); });
 $('#pvStaffBtn').addEventListener('click', function(){ var b = $('#staffBox'); b.open = true; b.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function(){ ($('#staffConv').hidden ? $('#sName') : $('#sConv')).focus({ preventScroll: true }); }, 350); });
 $('#pvToggle').addEventListener('click', async function(){
   var P = poll.row, b = this;
-  if (P.open && !confirm('Umfrage schliessen? Danach können die Eltern nicht mehr antworten. Du kannst sie später wieder öffnen.')) return;
+  if (P.open && !confirm(isPlan() ? 'Link schliessen? Danach kann niemand mehr antworten. Du kannst ihn später wieder öffnen.' : 'Umfrage schliessen? Danach können die Eltern nicht mehr antworten. Du kannst sie später wieder öffnen.')) return;
   b.disabled = true;
   var r = await pdb('polls').update({ open: !P.open }).eq('id', P.id).select(pcols());
   b.disabled = false;
@@ -3903,6 +5390,7 @@ function pollData(){
 function pollSig(){ return poll.row.id + '|' + poll.row.updated_at + '|' + poll.resp.map(function(r){ return r.id + '@' + r.updated_at; }).join(','); }
 function applyPoll(){
   var sig = pollSig();
+  if (isPlan()){ if (!tt || ttSigResp === sig) return false; ttSigResp = sig; ttRenderData(); return true; }
   if (state && state.sig === sig) return false;
   poll.applying = true;
   try { setData(pollData(), { source: 'Umfrage', keep: true, pollId: poll.row.id, sig: sig }); }

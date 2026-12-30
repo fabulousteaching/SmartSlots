@@ -91,6 +91,8 @@ alter table public.polls add column if not exists layout jsonb check (layout is 
 alter table public.poll_responses add column if not exists need int check (need is null or need between 1 and 20);
 -- Wochenplan: die Kinder einer Klasse, je mit Namen und (bei eigenen Stundenplänen) eigenen Antworten
 alter table public.poll_responses add column if not exists kids jsonb check (kids is null or jsonb_typeof(kids) = 'array');
+-- Stundenpläne für Fachlehrpersonen und Räume: Zusatzangaben einer Antwort (Klasse, Wünsche, Pensum …), kam später dazu
+alter table public.poll_responses add column if not exists info jsonb check (info is null or (jsonb_typeof(info) = 'object' and octet_length(info::text) <= 4000));
 -- Aufräumen: eigene Links für Fachpersonen gab es nur kurz (Dezember 2026); Fachpersonen antworten über den normalen Link
 alter table public.poll_responses drop column if exists staff;
 alter table public.polls drop column if exists staff;
@@ -101,7 +103,7 @@ revoke all on public.polls from anon, authenticated;
 revoke all on public.poll_responses from anon, authenticated;
 grant select, insert, update, delete on public.polls to authenticated;
 -- Die Lehrperson liest die Antworten (ohne den Schlüssel, mit dem Eltern ihre Antwort ändern) und kann sie löschen
-grant select (id, poll_id, name, answers, comment, need, kids, created_at, updated_at) on public.poll_responses to authenticated;
+grant select (id, poll_id, name, answers, comment, need, kids, info, created_at, updated_at) on public.poll_responses to authenticated;
 grant delete on public.poll_responses to authenticated;
 -- Den Namen darf die Lehrperson anpassen (die Eltern sehen dann den neuen Namen), sonst nichts
 grant update (name) on public.poll_responses to authenticated;
@@ -193,11 +195,14 @@ revoke all on function public.poll_clean(jsonb, jsonb, boolean) from public;
 
 -- Für die Eltern: antworten, oder mit p_id und p_edit die eigene Antwort ändern.
 -- Beim Wochenplan nennt p_kids die Kinder (Name, bei eigenen Stundenplänen auch Antworten); p_need gilt nur für ältere Seiten.
+-- Bei Stundenplänen für Fachlehrpersonen und Räume (layout.kind = 'plan') stehen in p_info die Zusatzangaben.
 drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid);
 drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid, int);
 drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb, text);
+drop function if exists public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb);
 create or replace function public.poll_answer(p_token text, p_name text, p_answers jsonb,
-  p_comment text default '', p_id uuid default null, p_edit uuid default null, p_need int default null, p_kids jsonb default null) returns jsonb
+  p_comment text default '', p_id uuid default null, p_edit uuid default null, p_need int default null, p_kids jsonb default null,
+  p_info jsonb default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   v_poll public.polls;
@@ -208,6 +213,7 @@ declare
   v_kids jsonb := null;
   v_kid jsonb;
   v_kname text;
+  v_info jsonb := null;
 begin
   select * into v_poll from public.polls where token = p_token;
   if not found then raise exception 'poll_not_found'; end if;
@@ -234,16 +240,20 @@ begin
       v_need := p_need;
     end if;
   end if;
+  if v_poll.layout ->> 'kind' = 'plan' and p_info is not null then
+    if jsonb_typeof(p_info) <> 'object' or octet_length(p_info::text) > 4000 then raise exception 'bad_info'; end if;
+    v_info := p_info;
+  end if;
   if p_id is not null then
     update public.poll_responses
-      set name = v_name, answers = v_ans, comment = left(coalesce(p_comment, ''), 1000), need = v_need, kids = v_kids, updated_at = now()
+      set name = v_name, answers = v_ans, comment = left(coalesce(p_comment, ''), 1000), need = v_need, kids = v_kids, info = v_info, updated_at = now()
       where id = p_id and poll_id = v_poll.id and edit_token = p_edit
       returning * into v_row;
     if not found then raise exception 'not_found'; end if;
   else
     if (select count(*) from public.poll_responses where poll_id = v_poll.id) >= 1000 then raise exception 'too_many'; end if;
-    insert into public.poll_responses (poll_id, name, answers, comment, need, kids)
-      values (v_poll.id, v_name, v_ans, left(coalesce(p_comment, ''), 1000), v_need, v_kids)
+    insert into public.poll_responses (poll_id, name, answers, comment, need, kids, info)
+      values (v_poll.id, v_name, v_ans, left(coalesce(p_comment, ''), 1000), v_need, v_kids, v_info)
       returning * into v_row;
   end if;
   return jsonb_build_object('id', v_row.id, 'edit', v_row.edit_token);
@@ -253,16 +263,16 @@ $$;
 -- Für die Eltern: die eigene Antwort wieder laden, um sie zu ändern
 create or replace function public.poll_mine(p_token text, p_id uuid, p_edit uuid) returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('name', r.name, 'answers', r.answers, 'comment', r.comment, 'need', r.need, 'kids', r.kids)
+  select jsonb_build_object('name', r.name, 'answers', r.answers, 'comment', r.comment, 'need', r.need, 'kids', r.kids, 'info', r.info)
   from public.poll_responses r join public.polls p on p.id = r.poll_id
   where p.token = p_token and r.id = p_id and r.edit_token = p_edit;
 $$;
 
 revoke all on function public.poll_get(text) from public;
-revoke all on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb) from public;
+revoke all on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb, jsonb) from public;
 revoke all on function public.poll_mine(text, uuid, uuid) from public;
 grant execute on function public.poll_get(text) to anon, authenticated;
-grant execute on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb) to anon, authenticated;
+grant execute on function public.poll_answer(text, text, jsonb, text, uuid, uuid, int, jsonb, jsonb) to anon, authenticated;
 grant execute on function public.poll_mine(text, uuid, uuid) to anon, authenticated;
 
 -- Supabase sofort über die neuen Tabellen und Funktionen informieren

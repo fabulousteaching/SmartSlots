@@ -142,6 +142,13 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
 .minfo.ok b{color:inherit}
 .privacy{margin:14px 0 0;text-align:center;font-size:.84rem;color:var(--ink-3)}
 .sum{margin:14px 0 0;padding-left:1.2em}
+.plchk{display:flex;flex-wrap:wrap;gap:0 8px}
+.plchk .rad{flex:0 0 auto;margin-bottom:8px}
+.rad i{font-style:normal;color:var(--ink-3)}
+input.num{width:8em;min-height:46px;padding:.55em .8em;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font-size:1rem;font-weight:400;color:var(--ink)}
+input.num:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lnk{border:0;background:none;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-weight:600}
+#more{margin-left:8px}
 .sum li{margin:.3em 0}
 .sum .m{color:var(--maybe);font-weight:600}
 .loading{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
@@ -174,6 +181,26 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   <p class="intro" id="intro" hidden></p>
   <div class="msg ok" id="finalBox" hidden></div>
   <div class="msg" id="again" hidden>Sie haben schon geantwortet. Hier können Sie Ihre Antwort ändern.</div>
+  <div id="planBox" hidden>
+    <fieldset class="fld kmode" id="plRoleRow" hidden tabindex="-1"><legend>Sie antworten als …</legend>
+      <label class="rad"><input type="radio" name="plRole" value="class"><span>Klassenlehrperson</span></label>
+      <label class="rad"><input type="radio" name="plRole" value="staff"><span id="plStaffLab">Fachlehrperson</span></label>
+    </fieldset>
+    <div id="plClassBox">
+      <label class="fld"><span>Klasse</span><select id="plClass"></select></label>
+      <label class="fld" id="plOtherRow" hidden><span>Welche Klasse?</span><input type="text" id="plOther" maxlength="40" autocomplete="off" placeholder="z. B. 3c"></label>
+    </div>
+    <div id="plStaffBox" hidden>
+      <label class="fld"><span>Ihr Name</span><select id="plStaff"></select></label>
+      <label class="fld"><span>Ihr Pensum: Lektionen pro Woche</span><input type="number" id="plPens" min="0" max="40" inputmode="numeric" class="num"></label>
+      <label class="fld"><span>Ihre eigene Klasse</span><select id="plOwn"></select></label>
+      <fieldset class="fld kmode" id="plOnlyRow" hidden tabindex="-1"><legend id="plOnlyLeg">In der eigenen Klasse</legend>
+        <label class="rad"><input type="radio" name="plOnly" value="0"><span>Ich unterrichte meine eigene Klasse und weitere Klassen</span></label>
+        <label class="rad"><input type="radio" name="plOnly" value="1"><span>Ich unterrichte nur meine eigene Klasse</span></label>
+      </fieldset>
+      <fieldset class="fld kmode"><legend>Am liebsten unterrichte ich <i>(keine Auswahl = alle Stufen)</i></legend><div class="plchk" id="plGr"></div></fieldset>
+    </div>
+  </div>
   <div class="whohead" id="whoHead"><b id="whoTitle">Angaben Erziehungsberechtigte</b><span id="whoHint">Bitte Ihren eigenen Namen eintragen, nicht den Namen des Kindes.</span></div>
   <div class="names" id="names" role="group" aria-labelledby="whoTitle" aria-describedby="whoHint">
     <label class="fld" id="firstRow"><span>Vorname</span><input type="text" id="first" maxlength="50" autocomplete="given-name" placeholder="z. B. Anna"></label>
@@ -186,6 +213,18 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
       <label class="rad"><input type="radio" name="kmode" value="one"><span>Ein gemeinsamer Stundenplan für alle Kinder</span></label>
     </fieldset>
     <div class="fld" id="kidNames" hidden></div>
+  </div>
+  <div id="planBox2" hidden>
+    <fieldset class="fld kmode" id="plSameRow" hidden tabindex="-1"><legend id="plSameLeg">Halbklassen</legend>
+      <label class="rad"><input type="radio" name="plSame" value="1"><span>Am liebsten alle am gleichen Tag, nacheinander</span></label>
+      <label class="rad"><input type="radio" name="plSame" value="0"><span>Die Halbklassen können auch an verschiedenen Tagen kommen</span></label>
+    </fieldset>
+    <fieldset class="fld kmode" id="plHallRow" hidden tabindex="-1"><legend id="plHallLeg">Raumwunsch</legend><div id="plHalls"></div></fieldset>
+    <fieldset class="fld kmode" id="plFormRow" hidden tabindex="-1"><legend>Lieber Doppel- oder Einzellektionen?</legend>
+      <label class="rad"><input type="radio" name="plForm" value="double"><span>Doppellektionen</span></label>
+      <label class="rad"><input type="radio" name="plForm" value="single"><span>Einzellektionen</span></label>
+      <label class="rad"><input type="radio" name="plForm" value=""><span>Spielt keine Rolle</span></label>
+    </fieldset>
   </div>
   <p class="how" id="how">Bitte geben Sie bei jedem Termin an, ob er für Sie passt.</p>
   <div id="days"></div>
@@ -200,6 +239,7 @@ select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--
   <div class="thanks" role="status"><span class="ck" aria-hidden="true">✓</span><div><h1>Vielen Dank fürs Ausfüllen</h1><p class="intro" id="doneText"></p></div></div>
   <ul class="sum" id="sum"></ul>
   <button class="btn" type="button" id="change">Antwort ändern</button>
+  <button class="btn" type="button" id="more" hidden>Für eine weitere Klasse antworten</button>
 </section>
 </main>
 <footer class="foot">© <span id="footYear">2026</span> SmartSlots · Termine effizient organisieren</footer>
@@ -358,6 +398,7 @@ function render(){
   $('#place').hidden = !poll.location;
   $('#intro').textContent = poll.intro || '';
   $('#intro').hidden = !poll.intro;
+  if (isPlanP()) return planRender();
   var week = isWeek(), find = isFind(), ft = finalText();
   $('#finalBox').innerHTML = ft ? '<b>Der Termin steht fest:</b> ' + esc(ft) : '';
   $('#finalBox').hidden = !ft;
@@ -406,6 +447,7 @@ function answers(){
 }
 function summary(a){
   var yes = [], maybe = [];
+  if (isPlanP()) return planSummary();
   if (isWeek()){
     wkFromMine();
     var T = wkCount() || 1, lines = [];
@@ -436,6 +478,7 @@ $('#days').addEventListener('change', function(e){ var sl = e.target.closest('.s
 function allSet(){ var m = $('#msg'); if (m.dataset.k === 'open' && !document.querySelector('.slot.missing, .wc.missing')){ m.hidden = true; m.dataset.k = ''; } minUpdate(); }
 /* Wochenplan: Feld antippen wechselt passt → wenn's sein muss → passt nicht → passt */
 $('#days').addEventListener('click', function(e){
+  if (isPlanP()) return planClick(e);
   var b = e.target.closest('.wc'), f = e.target.closest('button[data-fill]');
   if (b){
     var v = b.dataset.v === '' ? null : +b.dataset.v, nv = v == null ? 2 : v === 2 ? (poll.allow_maybe ? 1 : 0) : v === 1 ? 0 : 2;
@@ -468,6 +511,7 @@ $('#kidNames').addEventListener('input', function(e){
 });
 $('#form').addEventListener('submit', async function(e){
   e.preventDefault();
+  if (isPlanP()) return planSubmit();
   var week = isWeek(), first = noComma($('#first').value), last = week ? clean($('#name').value) : noComma($('#name').value), a = answers(), msg = $('#msg');
   msg.hidden = true;
   var need = wk.n, T = wkCount(), name = week ? last : nameJoin(first, last);
@@ -521,6 +565,228 @@ $('#form').addEventListener('submit', async function(e){
   show('#done');
 });
 $('#change').addEventListener('click', function(){ render(); show('#form'); });
+/* ---------- Stundenplan für Fachlehrpersonen oder Räume: Klasse (oder Fachlehrperson) wählen, Zeiten und Wünsche angeben ----------
+   Wer für mehrere Klassen antwortet, füllt den Link mehrmals aus; dieser Browser merkt sich alle eigenen Antworten. */
+function isPlanP(){ return !!(poll && poll.layout && poll.layout.kind === 'plan' && Array.isArray(poll.layout.days) && Array.isArray(poll.layout.periods) && Array.isArray(poll.layout.classes)); }
+var pl = { ans: {} }, planCur = null, PKEY = KEY + ':plan';
+function planList(){ try { var v = JSON.parse(localStorage.getItem(PKEY) || '[]'); return Array.isArray(v) ? v.filter(function(x){ return x && x.id && x.edit; }) : []; } catch (e){ return []; } }
+function planSave(list){ try { localStorage.setItem(PKEY, JSON.stringify(list.slice(-30))); } catch (e){} }
+function planPut(v){ var l = planList().filter(function(x){ return x.id !== v.id; }); l.push(v); planSave(l); }
+function planDrop(v){ planSave(planList().filter(function(x){ return !v || x.id !== v.id; })); }
+function plSubj(){ return poll.layout.tool === 'subject'; }
+function plName(){ return clean(poll.layout.subj) || 'TTG'; }
+function plStaffOn(){ return plSubj() && Array.isArray(poll.layout.staff) && poll.layout.staff.length > 0; }
+function plHalls(){ return !plSubj() && Array.isArray(poll.layout.halls) ? poll.layout.halls : []; }
+function plGym(){ var h = plHalls(); return h.length && h.every(function(x){ return x.type === 'Turnhalle'; }); }
+function plRole(){ if (!plStaffOn()) return 'class'; var r = document.querySelector('input[name="plRole"]:checked'); return r ? r.value : ''; }
+function plFind(list, id){ return (list || []).filter(function(x){ return x.id === id; })[0] || null; }
+function plGradeLab(g){ return g === 'KG' ? 'Kindergarten' : g + '. Klasse'; }
+function plRadio(name, v){ [].forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function(r){ r.checked = v != null && r.value === String(v); }); }
+function plVal(name){ var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : null; }
+function plLabel(info){
+  var L = poll.layout, f = info || {};
+  if (f.role === 'staff'){ var s = plFind(L.staff, f.ref); return s ? s.name : clean(f.other) || 'Fachlehrperson'; }
+  var c = plFind(L.classes, f.ref);
+  return 'Klasse ' + (c ? c.name : clean(f.other) || '?');
+}
+function planRender(){
+  var L = poll.layout, subj = plSubj(), f = mine && mine.info || {}, staffOn = plStaffOn();
+  $('#finalBox').hidden = true; $('#kidsBox').hidden = true;
+  $('#planBox').hidden = $('#planBox2').hidden = false;
+  /* Rolle */
+  $('#plRoleRow').hidden = !staffOn;
+  $('#plStaffLab').textContent = 'Fachlehrperson ' + plName();
+  plRadio('plRole', staffOn ? (mine ? f.role === 'staff' ? 'staff' : 'class' : null) : 'class');
+  /* Klasse */
+  $('#plClass').innerHTML = '<option value="">bitte wählen</option>' + L.classes.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('') + '<option value="-">Meine Klasse fehlt in der Liste</option>';
+  var cref = f.role !== 'staff' && mine ? (plFind(L.classes, f.ref) ? f.ref : '-') : '';
+  $('#plClass').value = cref;
+  $('#plOther').value = f.role !== 'staff' && cref === '-' ? clean(f.other) : '';
+  /* Fachlehrperson */
+  if (staffOn){
+    $('#plStaff').innerHTML = '<option value="">bitte wählen</option>' + L.staff.map(function(s){ return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('') + '<option value="-">Mein Name fehlt in der Liste</option>';
+    $('#plStaff').value = f.role === 'staff' ? (plFind(L.staff, f.ref) ? f.ref : '-') : '';
+    $('#plPens').value = f.role === 'staff' && f.pensum != null ? f.pensum : '';
+    $('#plOwn').innerHTML = '<option value="">keine eigene Klasse</option>' + L.classes.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>'; }).join('');
+    $('#plOwn').value = f.role === 'staff' && plFind(L.classes, f.own) ? f.own : '';
+    $('#plOnlyLeg').textContent = plName() + ' in der eigenen Klasse';
+    plRadio('plOnly', f.role === 'staff' && f.own ? (f.only ? '1' : '0') : null);
+    var gs = {}; L.classes.forEach(function(c){ if (c.grade) gs[c.grade] = true; });
+    var gl = ['KG', '1', '2', '3', '4', '5', '6', '7', '8', '9'].filter(function(g){ return gs[g]; });
+    if (!gl.length) gl = ['1', '2', '3', '4', '5', '6'];
+    var mg = f.role === 'staff' && Array.isArray(f.grades) ? f.grades : [];
+    $('#plGr').innerHTML = gl.map(function(g){ return '<label class="rad"><input type="checkbox" name="plGr" value="' + g + '"' + (mg.indexOf(g) >= 0 ? ' checked' : '') + '><span>' + esc(plGradeLab(g)) + '</span></label>'; }).join('');
+  }
+  /* Wünsche der Klasse */
+  $('#plSameLeg').textContent = 'Halbklassen im ' + plName();
+  plRadio('plSame', f.role !== 'staff' && typeof f.same === 'boolean' ? (f.same ? '1' : '0') : null);
+  var hs = plHalls(), mh = f.role !== 'staff' && Array.isArray(f.halls) ? f.halls : null;
+  $('#plHalls').innerHTML = hs.map(function(h){ return '<label class="rad"><input type="checkbox" name="plHall" value="' + esc(h.id) + '"' + (mh && mh.indexOf(h.id) >= 0 ? ' checked' : '') + '><span>' + esc(h.name) + (h.type && h.type !== 'Turnhalle' && h.type !== 'anderer Raum' ? ' <i>(' + esc(h.type) + ')</i>' : '') + '</span></label>'; }).join('') +
+    '<label class="rad"><input type="checkbox" name="plHall" value=""' + (mh && !mh.length ? ' checked' : '') + '><span>' + (plGym() ? 'Die Halle spielt mir keine Rolle' : 'Der Raum spielt mir keine Rolle') + '</span></label>';
+  $('#plHallLeg').innerHTML = (plGym() ? 'Hallenwunsch' : 'Raumwunsch') + ' <i>(mehrere möglich; geht es nicht auf, wird anders verteilt)</i>';
+  plRadio('plForm', f.role !== 'staff' && mine ? (f.form || '') : null);
+  /* Raster: alles grün vorausgefüllt */
+  pl.ans = {};
+  var have = {}, a = mine && mine.answers || {};
+  poll.slots.forEach(function(s){ have[s.id] = true; pl.ans[s.id] = mine ? (a[s.id] === 0 ? 0 : a[s.id] === 1 ? 1 : 2) : 2; });
+  /* Name */
+  if (mine){
+    var nm = nameSplit(mine.name);
+    $('#name').value = nm.last; $('#first').value = nm.first; $('#comment').value = mine.comment || '';
+  }
+  $('#whoTitle').textContent = 'Ihr Name';
+  $('#whoHint').textContent = 'Damit klar ist, wer geantwortet hat.';
+  var others = planList().filter(function(x){ return !planCur || x.id !== planCur.id; });
+  $('#again').innerHTML = mine ? 'Sie haben schon geantwortet' + (f.role ? ' (' + esc(plLabel(f)) + ')' : '') + '. Hier können Sie die Angaben ändern. <button type="button" class="lnk" data-act="new">Für eine weitere Klasse antworten</button>' +
+    (others.length ? '<br>Ihre anderen Antworten: ' + others.map(function(x){ return '<button type="button" class="lnk" data-act="load" data-id="' + esc(x.id) + '">' + esc(x.label || 'Antwort') + '</button>'; }).join(', ') : '') : '';
+  $('#again').hidden = !mine;
+  if (!mine && others.length){
+    $('#again').innerHTML = 'Sie haben schon geantwortet für: ' + others.map(function(x){ return '<button type="button" class="lnk" data-act="load" data-id="' + esc(x.id) + '">' + esc(x.label || 'Antwort') + '</button>'; }).join(', ') + '. Hier können Sie für eine weitere Klasse antworten.';
+    $('#again').hidden = false;
+  }
+  $('#send').textContent = mine ? 'Änderung speichern' : 'Angaben senden';
+  planRole();
+}
+/* je nach Rolle andere Felder */
+function planRole(){
+  var role = plRole(), subj = plSubj(), staff = role === 'staff', L = poll.layout, known = staff && $('#plStaff').value && $('#plStaff').value !== '-';
+  $('#plClassBox').hidden = staff || !role;
+  $('#plOtherRow').hidden = staff || $('#plClass').value !== '-';
+  $('#plStaffBox').hidden = !staff;
+  $('#plOnlyRow').hidden = !staff || !$('#plOwn').value;
+  $('#whoHead').hidden = $('#names').hidden = !role || known;
+  $('#plSameRow').hidden = !subj || staff || !role || !L.halves;
+  $('#plHallRow').hidden = subj || !role || plHalls().length < 2;
+  $('#plFormRow').hidden = subj || !role;
+  $('#how').hidden = !role;
+  if (!role){ $('#days').innerHTML = '<p class="how">Bitte zuerst wählen, ob Sie als Klassenlehrperson oder als Fachlehrperson antworten.</p>'; return; }
+  var c = plFind(L.classes, $('#plClass').value), cn = c ? 'die ' + c.name : 'Ihre Klasse';
+  $('#how').textContent = (staff ? 'Wann können Sie ' + plName() + ' unterrichten?' : subj ? 'Wann kann ' + cn + ' ins ' + plName() + '?' + (L.lessons ? ' (' + L.lessons + (L.lessons === 1 ? ' Lektion' : ' Lektionen') + ' pro Woche' + (L.halves ? ', in Halbklassen' : '') + ')' : '') : 'Wann kann ' + cn + ' in ' + (plGym() ? 'die Halle' : 'den Raum') + '?') +
+    ' Alles ist grün vorausgefüllt (passt). Tippen Sie auf die Lektionen, die nicht passen: einmal = rot (passt nicht), nochmals = orange (wenn\'s sein muss). Grau = keine Schule.';
+  planGrid();
+}
+function planGrid(){
+  var L = poll.layout, have = {};
+  poll.slots.forEach(function(s){ have[s.id] = true; });
+  var h = '<div class="wkhelp" aria-hidden="true"><span class="lg"><i class="y">✓</i>passt</span><span class="lg"><i class="m">~</i>wenn\'s sein muss</span><span class="lg"><i class="n">✕</i>passt nicht</span></div>' +
+    '<table class="week"><thead><tr><th scope="col"><span class="sr">Lektion</span></th>' + L.days.map(function(d){ return '<th scope="col" title="' + esc(WD_NAMES[d] || '') + '">' + esc(WD_SHORT[d] || '') + '</th>'; }).join('') + '</tr></thead><tbody>';
+  L.periods.forEach(function(p){
+    h += '<tr><th scope="row" class="wt">' + esc(p.from) + '<br>' + esc(p.to) + '</th>' + L.days.map(function(d){
+      var id = d + '-' + p.id;
+      if (!have[id]) return '<td class="na"><span class="sr">keine Schule</span></td>';
+      return '<td><button type="button" class="wc" data-p="1" data-id="' + esc(id) + '" data-label="' + esc((WD_NAMES[d] || '') + ', ' + p.from + '–' + p.to) + '"></button></td>';
+    }).join('') + '</tr>';
+  });
+  h += '</tbody></table><p class="wkfill">Alle Lektionen: <button type="button" data-pfill="2">passt</button> · <button type="button" data-pfill="0">passt nicht</button></p>';
+  $('#days').innerHTML = h;
+  [].forEach.call(document.querySelectorAll('.wc[data-p]'), function(b){ cellSet(b, pl.ans[b.dataset.id]); });
+}
+function planClick(e){
+  var b = e.target.closest('.wc[data-p]'), f = e.target.closest('button[data-pfill]');
+  if (b){ var v = pl.ans[b.dataset.id], nv = v === 2 ? 0 : v === 0 ? 1 : 2; pl.ans[b.dataset.id] = nv; cellSet(b, nv); }
+  else if (f) [].forEach.call(document.querySelectorAll('.wc[data-p]'), function(x){ pl.ans[x.dataset.id] = +f.dataset.pfill; cellSet(x, +f.dataset.pfill); });
+}
+function planCount(a){ var n = [0, 0, 0]; poll.slots.forEach(function(s){ var v = a && a[s.id]; n[v === 0 ? 0 : v === 1 ? 1 : 2]++; }); return n; }
+function planSummary(){
+  var f = mine && mine.info || {}, L = poll.layout, n = planCount(mine && mine.answers), out = [];
+  out.push((f.role === 'staff' ? 'Unterrichten: ' : 'Zeiten: ') + n[2] + (n[2] === 1 ? ' Lektion passt' : ' Lektionen passen') + (n[1] ? ', ' + n[1] + ' wenn\'s sein muss' : '') + (n[0] ? ', ' + n[0] + ' passen nicht' : ''));
+  if (f.role === 'staff'){
+    if (f.pensum != null) out.push('Pensum: ' + f.pensum + (f.pensum === 1 ? ' Lektion' : ' Lektionen'));
+    var oc = plFind(L.classes, f.own);
+    out.push(oc ? 'Eigene Klasse: ' + oc.name + (f.only ? ' (' + plName() + ' nur in der eigenen Klasse)' : ' (und weitere Klassen)') : 'Keine eigene Klasse');
+    if (Array.isArray(f.grades) && f.grades.length) out.push('Am liebsten: ' + f.grades.map(plGradeLab).join(', '));
+  } else {
+    if (typeof f.same === 'boolean') out.push(f.same ? 'Halbklassen: am liebsten am gleichen Tag' : 'Halbklassen: auch an verschiedenen Tagen');
+    if (Array.isArray(f.halls) && plHalls().length > 1) out.push((plGym() ? 'Hallenwunsch: ' : 'Raumwunsch: ') + (f.halls.length ? f.halls.map(function(id){ var h = plFind(L.halls, id); return h ? h.name : ''; }).filter(Boolean).join(', ') : 'spielt keine Rolle'));
+    if (!plSubj()) out.push(f.form === 'double' ? 'Am liebsten Doppellektionen' : f.form === 'single' ? 'Am liebsten Einzellektionen' : 'Doppel- oder Einzellektionen: spielt keine Rolle');
+  }
+  $('#sum').innerHTML = out.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+  $('#doneText').textContent = 'Ihre Angaben ' + (f.role === 'staff' ? '' : 'für die ' + plLabel(f) + ' ') + 'sind gespeichert. Den fertigen Stundenplan erhalten Sie von der Person, die den Link verschickt hat.';
+  $('#more').hidden = !poll.open;
+}
+async function planSubmit(){
+  var L = poll.layout, msg = $('#msg'), role = plRole(), staff = role === 'staff', info = { role: role || 'class' }, first = noComma($('#first').value), last = noComma($('#name').value), name = '';
+  msg.hidden = true;
+  function stop(text, el){ msg.textContent = text; msg.hidden = false; msg.dataset.k = ''; if (el){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); } }
+  if (!role) return stop('Bitte wählen Sie, ob Sie als Klassenlehrperson oder als Fachlehrperson antworten.', $('#plRoleRow'));
+  if (staff){
+    var sv = $('#plStaff').value;
+    if (!sv) return stop('Bitte wählen Sie Ihren Namen.', $('#plStaff'));
+    if (sv === '-'){
+      if (!first) return stop('Bitte geben Sie Ihren Vornamen ein.', $('#first'));
+      if (!last) return stop('Bitte geben Sie Ihren Nachnamen ein.', $('#name'));
+      info.ref = ''; info.other = (first + ' ' + last).slice(0, 80); name = nameJoin(first, last);
+    } else { info.ref = sv; name = plFind(L.staff, sv).name; }
+    var pv = $('#plPens').value.trim(), pn = Math.round(+pv);
+    if (pv === '' || isNaN(pn) || pn < 0 || pn > 40) return stop('Bitte geben Sie Ihr Pensum für ' + plName() + ' in Lektionen pro Woche an (0 bis 40).', $('#plPens'));
+    info.pensum = pn;
+    info.own = $('#plOwn').value || '';
+    if (info.own){
+      var ov = plVal('plOnly');
+      if (ov == null) return stop('Bitte wählen Sie, ob Sie ' + plName() + ' nur in Ihrer eigenen Klasse unterrichten.', $('#plOnlyRow'));
+      info.only = ov === '1';
+    } else info.only = false;
+    info.grades = [].map.call(document.querySelectorAll('input[name="plGr"]:checked'), function(x){ return x.value; });
+  } else {
+    var cv = $('#plClass').value;
+    if (!cv) return stop('Bitte wählen Sie Ihre Klasse.', $('#plClass'));
+    if (cv === '-'){ var ot = clean($('#plOther').value).slice(0, 40); if (!ot) return stop('Bitte geben Sie den Namen Ihrer Klasse ein.', $('#plOther')); info.ref = ''; info.other = ot; }
+    else info.ref = cv;
+    if (!first) return stop('Bitte geben Sie Ihren Vornamen ein.', $('#first'));
+    if (!last) return stop('Bitte geben Sie Ihren Nachnamen ein.', $('#name'));
+    name = nameJoin(first, last);
+    if (!$('#plSameRow').hidden){ var sm = plVal('plSame'); if (sm == null) return stop('Bitte wählen Sie, ob die Halbklassen am liebsten am gleichen Tag ins ' + plName() + ' kommen.', $('#plSameRow')); info.same = sm === '1'; }
+    if (!$('#plHallRow').hidden){
+      var hv = [].map.call(document.querySelectorAll('input[name="plHall"]:checked'), function(x){ return x.value; });
+      if (!hv.length) return stop('Bitte wählen Sie einen ' + (plGym() ? 'Hallenwunsch' : 'Raumwunsch') + ' oder «' + (plGym() ? 'Die Halle' : 'Der Raum') + ' spielt mir keine Rolle».', $('#plHallRow'));
+      info.halls = hv.indexOf('') >= 0 ? [] : hv;
+    }
+    if (!$('#plFormRow').hidden){ var fm = plVal('plForm'); if (fm == null) return stop('Bitte wählen Sie, ob Doppel- oder Einzellektionen besser passen.', $('#plFormRow')); info.form = fm; }
+  }
+  var n = planCount(pl.ans);
+  if (!n[2] && !n[1] && !confirm('Sie haben keine Lektion als passend markiert. Trotzdem senden?')) return;
+  var btn = $('#send'), a = {};
+  poll.slots.forEach(function(s){ a[s.id] = pl.ans[s.id] === 0 ? 0 : pl.ans[s.id] === 1 ? 1 : 2; });
+  btn.disabled = true;
+  var r = await client.rpc('poll_answer', { p_token: token, p_name: name.slice(0, 120), p_answers: a, p_comment: $('#comment').value.slice(0, 1000), p_id: mine && planCur ? planCur.id : null, p_edit: mine && planCur ? planCur.edit : null, p_info: info });
+  btn.disabled = false;
+  if (r.error){ stop(/PGRST202|p_info|schema cache/.test((r.error.code || '') + ' ' + (r.error.message || '')) ? 'Dieser Link ist noch nicht ganz eingerichtet. Bitte melden Sie es der Person, die ihn verschickt hat.' : errText(r.error)); return; }
+  planCur = { id: r.data.id, edit: r.data.edit, label: plLabel(info) };
+  planPut(planCur);
+  mine = { name: name, answers: a, comment: $('#comment').value, info: info };
+  planSummary();
+  show('#done');
+}
+async function planLoad(id){
+  var v = plFind(planList(), id);
+  if (!v) return;
+  var m = await client.rpc('poll_mine', { p_token: token, p_id: v.id, p_edit: v.edit });
+  if (m.error){ $('#msg').textContent = errText(m.error); $('#msg').hidden = false; return; }
+  if (!m.data){ planDrop(v); planCur = null; mine = null; }
+  else { planCur = v; mine = m.data; }
+  render(); show('#form');
+}
+$('#again').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]');
+  if (!b || !isPlanP()) return;
+  if (b.dataset.act === 'new'){ planCur = null; mine = null; $('#comment').value = ''; render(); show('#form'); }
+  else planLoad(b.dataset.id);
+});
+$('#more').addEventListener('click', function(){ planCur = null; mine = null; $('#comment').value = ''; render(); show('#form'); });
+$('#planBox').addEventListener('change', function(e){
+  if (e.target.name === 'plRole' || e.target.id === 'plClass' || e.target.id === 'plStaff' || e.target.id === 'plOwn'){
+    if (e.target.id === 'plOwn' && !e.target.value) plRadio('plOnly', null);
+    planRole();
+    if (e.target.id === 'plClass' && e.target.value === '-') $('#plOther').focus();
+  }
+});
+$('#planBox2').addEventListener('change', function(e){
+  if (e.target.name !== 'plHall') return;
+  /* «spielt keine Rolle» schliesst die anderen aus */
+  var none = e.target.value === '';
+  if (e.target.checked) [].forEach.call(document.querySelectorAll('input[name="plHall"]'), function(x){ if (x !== e.target && (none || x.value === '')) x.checked = false; });
+});
+
 
 async function start(){
   var cfg = window.SMARTSLOT_CONFIG || {};
@@ -535,16 +801,17 @@ async function start(){
   if (!r.data) return fail('Umfrage nicht gefunden', 'Diese Umfrage gibt es nicht (mehr). Bitte fragen Sie beim Administrator nach.');
   poll = r.data;
   poll.slots = Array.isArray(poll.slots) ? poll.slots : [];
-  var me = stored();
+  var plan = isPlanP(), me = plan ? planList().pop() || null : stored();
   if (me){
     var m = await client.rpc('poll_mine', { p_token: token, p_id: me.id, p_edit: me.edit });
-    if (!m.error && m.data) mine = m.data;
-    else if (!m.error) store(null);   // Antwort gibt es nicht mehr
+    if (!m.error && m.data){ mine = m.data; if (plan) planCur = me; }
+    else if (!m.error){ if (plan) planDrop(me); else store(null); }   // Antwort gibt es nicht mehr
   }
-  document.title = (poll.title || (isWeek() ? 'Stundenplan' : 'Terminumfrage')) + ' – SmartSlots';
+  document.title = (poll.title || (isWeek() || plan ? 'Stundenplan' : 'Terminumfrage')) + ' – SmartSlots';
   if (!poll.open){
     var ftc = finalText();
-    if (mine){ summary(mine.answers || {}); $('#doneText').textContent = (ftc ? 'Der Termin steht fest: ' + ftc + '. ' : '') + 'Diese Umfrage ist geschlossen. Ihre Antwort:'; $('#change').hidden = true; show('#done'); }
+    if (mine){ summary(mine.answers || {}); $('#doneText').textContent = plan ? 'Dieser Link ist geschlossen. Ihre Angaben:' : (ftc ? 'Der Termin steht fest: ' + ftc + '. ' : '') + 'Diese Umfrage ist geschlossen. Ihre Antwort:'; $('#change').hidden = true; $('#more').hidden = true; show('#done'); }
+    else if (plan) fail(poll.title || 'Stundenplan', 'Dieser Link ist geschlossen. Angaben sind nicht mehr möglich.');
     else fail(poll.title || 'Terminumfrage', ftc ? 'Der Termin steht fest: ' + ftc + '. Die Umfrage ist geschlossen.' : 'Diese Umfrage ist geschlossen. Antworten sind nicht mehr möglich.');
     return;
   }
