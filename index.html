@@ -727,6 +727,16 @@ input[type=date],input[type=time]{font:inherit}
 .pmove .pstep{height:36px}
 .pmove .btn{min-height:34px}
 .pday .pn{font-size:.82rem;color:var(--ink-3);font-weight:500}
+.peye{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--ink-3);cursor:pointer}
+.peye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.peye:hover{background:var(--surface-3);color:var(--ink)}
+.peye[aria-pressed="true"]{color:var(--warn)}
+.prow.phid .pt{color:var(--ink-3);text-decoration:line-through}
+.phidt{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;background:var(--surface-3);color:var(--ink-2);font-size:.76rem;font-weight:600}
+.pday.phid{background:var(--surface-2)}
+.pday.phid h3{color:var(--ink-3)}
+.wb.ed.hid{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,var(--surface-3) 6px 12px);border-color:var(--line-2);border-left-color:var(--ink-3);color:var(--ink-3)}
+.wb.ed.hid .wbt{text-decoration:line-through}
 .ptimes{display:flex;flex-wrap:wrap;gap:6px}
 .ptime{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;padding:2px 0 2px 10px;font-size:.86rem;font-variant-numeric:tabular-nums;background:var(--surface)}
 .pempty{margin:0 0 12px;color:var(--ink-3);font-size:.9rem}
@@ -951,6 +961,7 @@ input[type=date],input[type=time]{font:inherit}
           </div>
         </div>
         <div id="pList"></div>
+        <p class="hint" id="pHideHint" hidden>Etwas dazwischengekommen? Mit dem Auge neben einem Termin (oder «Tag ausblenden») verschwindet er aus der Umfrage. Die Antworten bleiben gespeichert, und du kannst ihn jederzeit wieder einblenden.</p>
         <div class="padd">
           <div class="pgrp"><label for="pDate">Datum</label>
             <div class="pdrow"><span class="pdate"><span class="pdtxt empty" id="pDateTxt">Datum wählen</span><svg class="pcal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="pDate"></span>
@@ -1974,7 +1985,7 @@ function findStats(s){
 /* festgelegter Termin: bei einer Umfrage in polls.layout.final (sehen auch die Teilnehmenden), sonst im SmartSlot */
 function findFinal(s){
   if (poll.row && !acct.nocol.layout){
-    var id = poll.row.layout && poll.row.layout.final, k = id ? (poll.row.slots || []).map(function(x){ return x.id; }).indexOf(id) : -1;
+    var id = poll.row.layout && poll.row.layout.final, k = id ? pollSlots().map(function(x){ return x.id; }).indexOf(id) : -1;
     return k >= 0 && k < s.slots.length ? k : -1;
   }
   return s.final ? s.slots.map(okey).indexOf(s.final) : -1;
@@ -2040,7 +2051,9 @@ $('#stepFind').addEventListener('click', async function(e){
   var j = act === 'ffix' ? +b.dataset.j : -1;
   if (poll.row && !acct.nocol.layout){
     var P = poll.row, lay = Object.assign({ kind: 'find' }, P.layout || {});
-    if (j >= 0) lay.final = P.slots[j].id; else delete lay.final;
+    var vis = pollSlots(P);
+    if (j >= 0 && !vis[j]) return;
+    if (j >= 0) lay.final = vis[j].id; else delete lay.final;
     b.disabled = true;
     var r = await pdb('polls').update({ layout: lay }).eq('id', P.id).select(pcols());
     b.disabled = false;
@@ -4727,7 +4740,7 @@ function hhmm(n){ return (n < 600 ? '0' : '') + Math.floor(n / 60) + ':' + (n % 
 function dayText(iso){ return fmt(new Date(iso + 'T12:00:00'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
 function edStart(){
   var P = poll.row, days = {}, all = P ? P.slots.filter(function(x){ return x.date; }) : [];
-  all.forEach(function(x){ (days[x.date] = days[x.date] || []).push({ id: x.id, from: x.from, to: x.to }); });
+  all.forEach(function(x){ (days[x.date] = days[x.date] || []).push(x.hidden ? { id: x.id, from: x.from, to: x.to, hidden: true } : { id: x.id, from: x.from, to: x.to }); });
   poll.ed = { days: days, pause: 0, move: null };
   /* weiter, wo die Umfrage aufhört: gleiche Dauer und Pause wie zuletzt */
   var sorted = edSlots(), lastS = sorted[sorted.length - 1], prev = sorted[sorted.length - 2], len = 20, pause = 0;
@@ -4767,7 +4780,7 @@ function cleanDays(days){
   var out = {};
   Object.keys(days || {}).forEach(function(d){
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !Array.isArray(days[d])) return;
-    var list = days[d].filter(function(t){ return t && hm(t.from) >= 0 && hm(t.to) > hm(t.from); }).map(function(t){ return { id: String(t.id || rid()).slice(0, 20), from: hhmm(hm(t.from)), to: hhmm(hm(t.to)) }; });
+    var list = days[d].filter(function(t){ return t && hm(t.from) >= 0 && hm(t.to) > hm(t.from); }).map(function(t){ var o = { id: String(t.id || rid()).slice(0, 20), from: hhmm(hm(t.from)), to: hhmm(hm(t.to)) }; if (t.hidden === true) o.hidden = true; return o; });
     if (list.length) out[d] = list;
   });
   return out;
@@ -4787,38 +4800,44 @@ function edSlots(){
   var days = poll.ed.days, out = [];
   Object.keys(days).sort().forEach(function(d){
     days[d].slice().sort(function(a, b){ return hm(a.from) - hm(b.from); }).forEach(function(t){
-      out.push({ id: t.id, date: d, from: t.from, to: t.to, day: dayText(d), time: t.from + '–' + t.to });
+      var o = { id: t.id, date: d, from: t.from, to: t.to, day: dayText(d), time: t.from + '–' + t.to };
+      if (t.hidden) o.hidden = true;   // ausgeblendet: bleibt mit seinen Antworten in der Umfrage, die Teilnehmenden sehen ihn nicht
+      out.push(o);
     });
   });
   return out;
 }
 function edRender(){
   var days = poll.ed.days, keys = Object.keys(days).sort();
+  $('#pHideHint').hidden = !poll.row || !keys.length || poll.ed.view === 'week';
   $('#pList').innerHTML = !keys.length ? '<p class="pempty">Noch keine Termine. Datum, Beginn und Dauer wählen, dann «+ Hinzufügen».</p>' : keys.map(function(d){
     var ts = days[d].slice().sort(function(a, b){ return hm(a.from) - hm(b.from); });
-    var dd = ' data-d="' + esc(d) + '"', moving = poll.ed.move === d, dup = poll.ed.dup === d;
+    var dd = ' data-d="' + esc(d) + '"', moving = poll.ed.move === d, dup = poll.ed.dup === d, live = !!poll.row;
+    var nHid = ts.filter(function(t){ return t.hidden; }).length, allHid = nHid === ts.length;
     var head = moving
       ? '<div class="pdrow pmove"><span class="pdate"><span class="pdtxt">' + esc(dateShort(d)) + '</span>' + CAL_ICON + '<input type="date" class="pmd" value="' + esc(d) + '"' + dd + ' aria-label="Neues Datum für diesen Tag"></span>' +
         '<span class="pstep"><button type="button" data-act="pmup"' + dd + ' aria-label="Nächster freier Tag" title="Nächster freier Tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg></button>' +
         '<button type="button" data-act="pmdown"' + dd + ' aria-label="Vorheriger freier Tag" title="Vorheriger freier Tag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></span>' +
         '<button type="button" class="btn small" data-act="pmdone"' + dd + '>Fertig</button></div>'
-      : '<h3>' + esc(dayText(d)) + ' <span class="pn">' + plural(ts.length, 'Termin', 'Termine') + '</span></h3>';
+      : '<h3>' + esc(dayText(d)) + ' <span class="pn">' + plural(ts.length, 'Termin', 'Termine') + (nHid ? nHid === ts.length ? ', alle ausgeblendet' : ', ' + nHid + ' ausgeblendet' : '') + '</span></h3>';
     /* Duplizieren: gleich den Tag wählen, auf den die Termine kommen */
     var dupRow = dup ? '<div class="pdup"><span>Gleiche Termine an diesem Tag:</span><span class="pdate"><span class="pdtxt empty">Datum wählen</span>' + CAL_ICON +
       '<input type="date" class="pdd"' + dd + ' aria-label="Tag für die gleichen Termine wie am ' + esc(dayText(d)) + '"></span>' +
       '<button type="button" class="btn small" data-act="pdupx"' + dd + '>Abbrechen</button></div>' : '';
-    return '<div class="pday' + (moving || dup ? ' moving' : '') + '"><header>' + head + '<span class="pacts">' +
+    return '<div class="pday' + (moving || dup ? ' moving' : '') + (live && allHid ? ' phid' : '') + '"><header>' + head + '<span class="pacts">' +
+      (live ? '<button type="button" class="linkbtn" data-act="phideday"' + dd + '>' + (allHid ? 'Tag einblenden' : 'Tag ausblenden') + '</button>' : '') +
       (moving ? '' : '<button type="button" class="linkbtn" data-act="pmove"' + dd + '>Datum ändern</button>') +
       '<button type="button" class="linkbtn" data-act="pdup"' + dd + '>Duplizieren</button>' +
       '<button type="button" class="linkbtn" data-act="pdelday"' + dd + '>Tag entfernen</button></span></header>' + dupRow + '<ul class="prows">' + ts.map(function(t, k){
         var gap = k ? hm(t.from) - hm(ts[k - 1].to) : 0, di = dd + ' data-id="' + esc(t.id) + '"', more = k < ts.length - 1 ? ', spätere Termine rücken mit' : '';
         /* zwischen zwei Terminen: «+» zum Einfügen (erscheint beim Darüberfahren) */
         var ins = k ? '<li class="pins"><span class="pinz"><button type="button" class="pinsb" data-act="pins"' + dd + ' data-id="' + esc(ts[k - 1].id) + '" aria-label="Termin zwischen ' + esc(ts[k - 1].from) + ' und ' + esc(t.from) + ' einfügen" title="Hier einen Termin einfügen">+ Termin einfügen</button></span></li>' : '';
-        return ins + '<li class="prow' + (poll.ed.flash === t.id ? ' pnew' : '') + '"><span class="pt">' + esc(t.from + '–' + t.to) + '</span>' +
+        return ins + '<li class="prow' + (poll.ed.flash === t.id ? ' pnew' : '') + (t.hidden ? ' phid' : '') + '"><span class="pt">' + esc(t.from + '–' + t.to) + '</span>' +
           '<span class="pstep pts"><button type="button" data-act="ptup"' + di + ' aria-label="' + esc(t.from) + ': 5 Minuten später' + more + '" title="5 Minuten später' + more + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg></button>' +
           '<button type="button" data-act="ptdown"' + di + ' aria-label="' + esc(t.from) + ': 5 Minuten früher' + more + '" title="5 Minuten früher' + more + '"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></span>' +
           '<span class="pl">' + (hm(t.to) - hm(t.from)) + ' Min.' +
-          (gap > 0 ? ' <span class="pg">· ' + gap + ' Min. Pause davor</span>' : '') + '</span>' +
+          (gap > 0 ? ' <span class="pg">· ' + gap + ' Min. Pause davor</span>' : '') + (t.hidden ? ' <span class="phidt">ausgeblendet</span>' : '') + '</span>' +
+          (live ? '<button type="button" class="peye" data-act="phide"' + di + ' aria-pressed="' + !!t.hidden + '" aria-label="' + esc(t.from + '–' + t.to + (t.hidden ? ' wieder einblenden' : ' ausblenden')) + '" title="' + (t.hidden ? 'Wieder einblenden' : 'Ausblenden: Die Teilnehmenden sehen den Termin nicht mehr, die Antworten bleiben') + '">' + (t.hidden ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.4-2.4 3.7M6.5 6.6C4.6 7.9 3.2 9.9 2.5 12c1 2.5 4.5 7 9.5 7 1.8 0 3.4-.6 4.8-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C3.5 9.5 7 5 12 5s8.5 4.5 9.5 7c-1 2.5-4.5 7-9.5 7s-8.5-4.5-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>') + '</button>' : '') +
           '<button type="button" class="hx" data-act="pdeltime" data-d="' + esc(d) + '" data-id="' + esc(t.id) + '" aria-label="' + esc(t.from) + ' entfernen" title="entfernen">×</button></li>';
       }).join('') + '</ul></div>';
   }).join('');
@@ -4929,10 +4948,22 @@ $('#pList').addEventListener('click', function(e){
   if (act === 'pdupx'){ poll.ed.dup = null; edRender(); return; }
   if (act === 'ptup' || act === 'ptdown'){ edShift(d, b.dataset.id, act === 'ptup' ? 5 : -5); return; }
   if (act === 'pins'){ edInsert(d, b.dataset.id); return; }
+  if (act === 'phide' || act === 'phideday'){ edHide(d, act === 'phide' ? b.dataset.id : null); return; }
   if (act === 'pdelday'){ delete days[d]; if (poll.ed.move === d) poll.ed.move = null; if (poll.ed.dup === d) poll.ed.dup = null; }
   else { days[d] = days[d].filter(function(t){ return t.id !== b.dataset.id; }); if (!days[d].length) delete days[d]; }
   edRender(); edDirty();
 });
+/* Termin oder ganzen Tag aus- bzw. wieder einblenden (nur bei einer bestehenden Umfrage) */
+function edHide(d, id){
+  var ts = poll.ed.days[d] || [], list = id ? ts.filter(function(t){ return t.id === id; }) : ts;
+  if (!list.length) return;
+  var on = !list.every(function(t){ return t.hidden; });
+  list.forEach(function(t){ if (on) t.hidden = true; else delete t.hidden; });
+  note($('#pMsg'), txt(on ? '' : 'ok', on ? (id ? 'Ausgeblendet' : 'Der ' + dayText(d) + ' ist ausgeblendet') + ': Nach «Änderungen speichern» sehen die Teilnehmenden ' + (id ? 'den Termin' : 'diese Termine') + ' nicht mehr. Die Antworten bleiben gespeichert; einblenden geht jederzeit.' : '✓ Wieder eingeblendet (nach «Änderungen speichern»).'));
+  edRender(); edDirty();
+  var bt = $('#pList button[data-act="' + (id ? 'phide' : 'phideday') + '"][' + (id ? 'data-id="' + CSS.escape(id) : 'data-d="' + CSS.escape(d)) + '"]');
+  if (bt) bt.focus();
+}
 /* einen Termin 5 Minuten früher oder später; alle späteren Termine an diesem Tag rücken gleich weit mit */
 function edShift(d, id, delta){
   var ts = (poll.ed.days[d] || []).slice().sort(function(a, b){ return hm(a.from) - hm(b.from); }), k = -1;
@@ -5007,6 +5038,7 @@ function edViewUI(){
   var w = poll.ed.view === 'week';
   [].forEach.call(document.querySelectorAll('#pView button'), function(b){ b.setAttribute('aria-pressed', String((b.dataset.v === 'week') === w)); });
   $('#pWk').hidden = !w; $('#pList').hidden = w; $('#pAddHint').hidden = w;
+  $('#pHideHint').hidden = w || !poll.row || !Object.keys(poll.ed.days).length;
   document.querySelector('#pDates .padd').hidden = w; document.querySelector('#pDates .ppause').hidden = w;
   note($('#pWkMsg'), null);
   edRender();
@@ -5039,7 +5071,7 @@ function wkRender(){
       items: ts.map(function(t){
         var a = hm(t.from), b = hm(t.to);
         lo = Math.min(lo, a); hi = Math.max(hi, b); first = Math.min(first, a); n++;
-        return { a: a, b: b, cls: 'ed', lines: [['wbt', t.from + '–' + t.to], ['wbl', (b - a) + ' Min.']], title: dateShort(iso) + ', ' + t.from + '–' + t.to,
+        return { a: a, b: b, cls: 'ed' + (t.hidden ? ' hid' : ''), lines: [['wbt', t.from + '–' + t.to], ['wbl', t.hidden ? 'ausgeblendet' : (b - a) + ' Min.']], title: dateShort(iso) + ', ' + t.from + '–' + t.to + (t.hidden ? ' (ausgeblendet)' : ''),
           extra: '<button type="button" class="wbx" data-act="wkdel" data-d="' + iso + '" data-id="' + esc(t.id) + '" aria-label="Termin ' + esc(dateShort(iso) + ', ' + t.from) + ' entfernen" title="Termin entfernen">×</button>' };
       }) });
   }
@@ -5282,7 +5314,10 @@ $('#pollForm').addEventListener('submit', async function(e){
   if (week && !poll.ed.week.periods.length) return note($('#pMsg'), txt('err', 'Bitte zuerst die Lektionen eintragen: Beginn und Dauer wählen, dann «+ Lektion», oder den üblichen Schultag einsetzen.'));
   if (week && !slots.length) return note($('#pMsg'), txt('err', 'Alle Lektionen sind gesperrt. Bitte mindestens eine Lektion freigeben.'));
   if (!slots.length) return note($('#pMsg'), txt('err', 'Bitte zuerst Termine hinzufügen: Datum, Beginn und Dauer wählen, dann «+ Hinzufügen».'));
+  var shown = slots.filter(function(x){ return !x.hidden; });
+  if (!shown.length) return note($('#pMsg'), txt('err', 'Alle Termine sind ausgeblendet. Bitte mindestens einen Termin einblenden. Sollen keine Antworten mehr kommen: «Umfrage schliessen».'));
   var min = +$('#pMin').value || 0;
+  if (min > shown.length && shown.length < slots.length) return note($('#pMsg'), txt('err', 'Es sind nur ' + plural(shown.length, 'Termin', 'Termine') + ' eingeblendet. Bitte bei «Mindestens passende Termine» höchstens ' + shown.length + ' wählen.'));
   if (min > slots.length){ note($('#pMsg'), txt('err', week ? 'Es sind nur ' + plural(slots.length, 'Lektion', 'Lektionen') + ' frei. Bitte bei «Mindestens passende Lektionen» höchstens ' + slots.length + ' wählen.' : 'Die Umfrage hat nur ' + plural(slots.length, 'Termin', 'Termine') + '. Bitte bei «Mindestens passende Termine» höchstens ' + slots.length + ' wählen.')); $('#pMin').focus(); return; }
   if (min && acct.nocol.layout) return note($('#pMsg'), txt('err', 'Für die Mindestanzahl braucht es eine Ergänzung in Supabase: Bitte das SQL aus supabase/smartslot.sql nochmals ganz ausführen und die Seite neu laden.'));
   if (!P && state && state.people.length && !confirm('In diesem SmartSlot sind schon Antworten aus einer Datei. Sie werden durch die Antworten der Umfrage ersetzt. Weiter?')) return;
@@ -5299,10 +5334,18 @@ $('#pollForm').addEventListener('submit', async function(e){
       slots.forEach(function(x){ if (was[x.id] && was[x.id] !== x.day + ' ' + x.time) was[x.id] = 'moved'; else delete was[x.id]; });
       poll.resp.forEach(function(r){ if (Object.keys(r.answers || {}).some(function(k){ return was[k] === 'moved' && r.answers[k] > 0; })) moved++; });
       if (moved && !confirm((moved === 1 ? 'Eine Familie hat bei einem verschobenen Termin zugesagt' : moved + ' Familien haben bei verschobenen Terminen zugesagt') + '. Die Zusage gilt dann für die neue Zeit. Trotzdem speichern?')) return;
+      /* neu ausgeblendet: wer dort zugesagt hat, bekommt einen anderen Termin */
+      var hidNow = {}, hidN = 0;
+      (P.slots || []).forEach(function(x){ if (x.hidden) hidNow[x.id] = 'old'; });
+      slots.forEach(function(x){ if (x.hidden && !hidNow[x.id]) hidNow[x.id] = 'new'; });
+      poll.resp.forEach(function(r){ if (Object.keys(r.answers || {}).some(function(k){ return hidNow[k] === 'new' && r.answers[k] > 0; })) hidN++; });
+      if (hidN && !confirm(isFind() ? (hidN === 1 ? 'Eine Person hat' : hidN + ' Personen haben') + ' bei einem ausgeblendeten Termin zugesagt. Der Termin zählt dann in der Auswertung nicht mehr. Ausblenden?'
+        : (hidN === 1 ? 'Eine Familie hat' : hidN + ' Familien haben') + ' bei einem ausgeblendeten Termin zugesagt. Die Verteilung nimmt dann andere Termine. Wer schon eine Nachricht mit seinem Termin bekommen hat, braucht eine neue. Ausblenden?')) return;
     }
   }
   var body = { title: title, location: place, intro: $('#pIntro').value.slice(0, 2000), slots: slots, allow_maybe: $('#pMaybe').checked };
-  var fin = isFind() && P && P.layout && P.layout.final, finOk = fin && slots.some(function(x){ return x.id === fin; });
+  var fin = isFind() && P && P.layout && P.layout.final, finOk = fin && shown.some(function(x){ return x.id === fin; });
+  if (fin && !finOk && slots.some(function(x){ return x.id === fin; }) && !confirm('Der festgelegte Termin ist ausgeblendet. Die Festlegung wird dann aufgehoben. Weiter?')) return;
   if (!acct.nocol.layout) body.layout = week ? Object.assign(weekLayout(), min ? { min: min } : {}) : isFind() ? Object.assign({ kind: 'find' }, min ? { min: min } : {}, finOk ? { final: fin } : {}) : min ? { min: min } : null;
   var btn = $('#pSave'); btn.disabled = true;
   var r = P ? await pdb('polls').update(body).eq('id', P.id).select(pcols())
@@ -5327,6 +5370,8 @@ function renderPollView(){
   var n = poll.resp.length, lastR = poll.resp.reduce(function(a, r){ return !a || r.updated_at > a.updated_at ? r : a; }, null);
   var bits = ['<span class="pdot" aria-hidden="true"></span><b>' + (P.open ? 'Offen' : 'Geschlossen') + '</b>', plural(n, 'Antwort', 'Antworten')];
   if (pollWeek()) bits.push('Wochenplan');
+  var nHid = (P.slots || []).length - pollSlots(P).length;
+  if (nHid) bits.push(plural(nHid, 'Termin', 'Termine') + ' ausgeblendet');
   if (P.location) bits.push('Ort: ' + esc(P.location));
   if (pollMin(P)) bits.push('mind. ' + plural(pollMin(P), pollWeek() ? 'passende Lektion' : 'passender Termin', pollWeek() ? 'passende Lektionen' : 'passende Termine'));
   if (lastR) bits.push('zuletzt: ' + esc(lastR.name) + ', ' + esc(when(lastR.updated_at)));
@@ -5370,9 +5415,11 @@ $('#pvToggle').addEventListener('click', async function(){
 
 /* ---------- Antworten holen und einarbeiten ---------- */
 function pollWeek(){ var L = poll.row && poll.row.layout; return !!(L && L.kind === 'week'); }
+/* Termine der Umfrage ohne die ausgeblendeten: nur sie zählen für die Verteilung und die Auswertung */
+function pollSlots(P){ P = P || poll.row; return (P && P.slots || []).filter(function(x){ return !x.hidden; }); }
 function pollData(){
-  var P = poll.row, week = pollWeek(), people = [];
-  function toAns(a){ return P.slots.map(function(x){ var v = a && a[x.id]; return v === 2 ? Y : v === 1 && P.allow_maybe ? M : N; }); }
+  var P = poll.row, week = pollWeek(), people = [], shown = pollSlots(P);
+  function toAns(a){ return shown.map(function(x){ var v = a && a[x.id]; return v === 2 ? Y : v === 1 && P.allow_maybe ? M : N; }); }
   poll.resp.forEach(function(r){
     var base = clean(r.name) || 'Ohne Namen', ans = toAns(r.answers);
     if (!week) return people.push({ name: base, key: 'r:' + r.id, resp: r.id, ans: ans });
@@ -5385,7 +5432,7 @@ function pollData(){
     var n = Math.max(1, Math.min(20, Math.round(+r.need || 1)));
     for (var k = 1; k <= n; k++) people.push({ name: n > 1 ? base + ' (' + k + ')' : base, key: 'r:' + r.id + ':' + k, resp: r.id, part: k, ans: ans.slice() });
   });
-  return { title: P.title, kind: week ? 'week' : '', slots: P.slots.map(function(x){ return { day: x.day, time: x.time }; }), people: people };
+  return { title: P.title, kind: week ? 'week' : '', slots: shown.map(function(x){ return { day: x.day, time: x.time }; }), people: people };
 }
 function pollSig(){ return poll.row.id + '|' + poll.row.updated_at + '|' + poll.resp.map(function(r){ return r.id + '@' + r.updated_at; }).join(','); }
 function applyPoll(){

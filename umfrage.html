@@ -549,6 +549,7 @@ $('#form').addEventListener('submit', async function(e){
   if (!Object.keys(a).some(function(k){ return a[k] > 0; }) && !confirm(week ? 'Sie haben keine Lektion als passend markiert. Trotzdem senden?' : 'Sie haben keinen Termin als passend markiert. Trotzdem senden?')) return;
   var me = stored(), btn = $('#send');
   btn.disabled = true;
+  if (!week && mine && mine.answers) poll.hiddenSlots.forEach(function(x){ var v = mine.answers[x.id]; if (v === 0 || v === 1 || v === 2) a[x.id] = v; });
   var args = { p_token: token, p_name: name, p_answers: a, p_comment: $('#comment').value.slice(0, 1000), p_id: mine && me ? me.id : null, p_edit: mine && me ? me.edit : null };
   /* nur beim Wochenplan, damit Termin-Umfragen auch mit älterem SQL gehen */
   if (week){
@@ -801,6 +802,9 @@ async function start(){
   if (!r.data) return fail('Umfrage nicht gefunden', 'Diese Umfrage gibt es nicht (mehr). Bitte fragen Sie beim Administrator nach.');
   poll = r.data;
   poll.slots = Array.isArray(poll.slots) ? poll.slots : [];
+  /* ausgeblendete Termine (dem Administrator ist etwas dazwischengekommen) nicht zeigen; eine frühere Antwort dazu bleibt */
+  poll.hiddenSlots = poll.slots.filter(function(x){ return x && x.hidden; });
+  poll.slots = poll.slots.filter(function(x){ return x && !x.hidden; });
   var plan = isPlanP(), me = plan ? planList().pop() || null : stored();
   if (me){
     var m = await client.rpc('poll_mine', { p_token: token, p_id: me.id, p_edit: me.edit });
@@ -815,7 +819,7 @@ async function start(){
     else fail(poll.title || 'Terminumfrage', ftc ? 'Der Termin steht fest: ' + ftc + '. Die Umfrage ist geschlossen.' : 'Diese Umfrage ist geschlossen. Antworten sind nicht mehr möglich.');
     return;
   }
-  if (!poll.slots.length) return fail(poll.title || 'Terminumfrage', 'In dieser Umfrage gibt es noch keine Termine.');
+  if (!poll.slots.length) return fail(poll.title || 'Terminumfrage', poll.hiddenSlots.length ? 'Zurzeit sind in dieser Umfrage keine Termine offen. Bitte fragen Sie beim Administrator nach.' : 'In dieser Umfrage gibt es noch keine Termine.');
   render();
   show('#form');
 }
