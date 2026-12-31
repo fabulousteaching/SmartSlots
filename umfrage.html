@@ -82,14 +82,19 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);bo
 .allyes,.allno{border:0;background:none;padding:0;color:var(--ink-3);text-decoration:underline;cursor:pointer;font-size:.86rem;font-weight:500}
 .slot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
 .slot .time{font-variant-numeric:tabular-nums;font-weight:600}
-.opts{display:inline-flex;padding:3px;border-radius:11px;background:var(--surface-3);gap:2px}
+.opts{display:inline-flex;gap:8px}
 .o{position:relative;display:inline-flex}
 .o input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.o span{display:inline-flex;align-items:center;justify-content:center;min-width:3.6em;min-height:38px;padding:0 .8em;border-radius:9px;font-size:.9rem;font-weight:600;color:var(--ink-2);cursor:pointer}
+.o span{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 .9em 0 .7em;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font-size:.9rem;font-weight:600;color:var(--ink-2);cursor:pointer;user-select:none}
+.o span::before{content:'';flex:none;width:18px;height:18px;border:2px solid var(--line-2);border-radius:5px;background:var(--surface) no-repeat center/12px 12px}
+.o.m span{font-weight:500}
 .o input:focus-visible + span{outline:2px solid var(--accent);outline-offset:1px}
-.o.y input:checked + span{background:var(--yes-bg);color:var(--yes);box-shadow:var(--shadow-sm)}
-.o.m input:checked + span{background:var(--maybe-bg);color:var(--maybe);box-shadow:var(--shadow-sm)}
-.o.n input:checked + span{background:var(--no-bg);color:var(--no);box-shadow:var(--shadow-sm)}
+.o.y input:checked + span{border-color:var(--yes);background:var(--yes-bg);color:var(--yes)}
+.o.m input:checked + span{border-color:var(--maybe);background:var(--maybe-bg);color:var(--maybe)}
+.o input:checked + span::before{border-color:currentColor;background-color:currentColor;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.3 4.8 8.8 9.8 3.2' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.slot .time{cursor:pointer}
+.slot.on{border-color:var(--yes);background:linear-gradient(90deg,var(--yes-bg),transparent 70%)}
+.slot.mb{border-color:var(--maybe);background:linear-gradient(90deg,var(--maybe-bg),transparent 70%)}
 .slot.missing{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-bg)}
 /* Wochenplan: Stundenplan als Tabelle, ein Tipp wechselt passt / wenn's sein muss / passt nicht */
 .wkhelp{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:.86rem;color:var(--ink-2)}
@@ -165,7 +170,7 @@ input.num:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var
   .slot{flex-direction:column;align-items:stretch}
   .opts{display:flex}
   .o{flex:1}
-  .o span{width:100%;min-width:0;padding:0 .4em}
+  .o span{width:100%;min-width:0;padding:0 .5em}
 }
 </style>
 </head>
@@ -231,7 +236,7 @@ input.num:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var
       <label class="rad"><input type="radio" name="plForm" value=""><span>Spielt keine Rolle</span></label>
     </fieldset>
   </div>
-  <p class="how" id="how">Bitte geben Sie bei jedem Termin an, ob er für Sie passt.</p>
+  <p class="how" id="how">Haken Sie alle Termine an, die für Sie passen.</p>
   <div id="days"></div>
   <p class="minfo" id="minInfo" aria-live="polite" hidden></p>
   <label class="fld"><span>Bemerkung <i>(freiwillig)</i></span><textarea id="comment" maxlength="1000" rows="3"></textarea></label>
@@ -377,7 +382,7 @@ function groups(){
 /* Mindestanzahl passender Termine (Ja oder Wenn nötig) bzw. Lektionen pro Stundenplan; ohne Vorgabe 0 */
 function minN(){ var m = poll && poll.layout && Math.floor(+poll.layout.min); return m >= 1 ? Math.min(m, poll.slots.length) : 0; }
 function nOf(n, one, many){ return n + ' ' + (n === 1 ? one : many); }
-function fitWay(){ return isWeek() ? (poll.allow_maybe ? 'grün oder orange' : 'grün') : (poll.allow_maybe ? '«Ja» oder «Wenn nötig»' : '«Ja»'); }
+function fitWay(){ return isWeek() ? (poll.allow_maybe ? 'grün oder orange' : 'grün') : (poll.allow_maybe ? '«Passt» oder «Wenn nötig»' : '«Passt»'); }
 function fits(a){ var c = 0; poll.slots.forEach(function(x){ if (a && a[x.id] > 0) c++; }); return c; }
 function fitCounts(){
   if (!isWeek()) return [fits(answers())];
@@ -419,11 +424,11 @@ function render(){
   $('#name').setAttribute('autocomplete', week ? 'off' : 'family-name');
   $('#kidsBox').hidden = !week;
   $('#how').textContent = week
-    ? 'Tippen Sie auf jede Lektion, bis die Farbe stimmt: grün = passt' + (poll.allow_maybe ? ', orange = wenn\'s sein muss' : '') + ', rot = passt nicht. Grau ist nicht verfügbar.'
-    : poll.allow_maybe ? 'Bitte geben Sie bei jedem Termin an, ob er für Sie passt. «Wenn nötig» heisst: Termin ist machbar, aber nicht erste Wahl.' : 'Bitte geben Sie bei jedem Termin an, ob er für Sie passt.';
+    ? 'Tippen Sie auf die Lektionen, die passen: grün = passt' + (poll.allow_maybe ? ', nochmals tippen = orange (wenn\'s sein muss)' : '') + '. Leere Felder gelten als «passt nicht». Grau ist nicht verfügbar.'
+    : 'Haken Sie alle Termine an, die für Sie passen' + (poll.allow_maybe ? ' («Wenn nötig» heisst: machbar, aber nicht erste Wahl)' : '') + '. Termine ohne Haken gelten als «passt nicht».';
   var mn = minN();
   if (mn) $('#how').textContent += week ? ' Pro Stundenplan ' + (mn === 1 ? 'muss mindestens 1 Lektion' : 'müssen mindestens ' + mn + ' Lektionen') + ' passen (' + fitWay() + ').'
-    : ' Mindestens ' + (mn === 1 ? '1 Termin muss' : mn + ' Termine müssen') + ' für Sie passen (' + fitWay() + ').';
+    : ' Mindestens ' + (mn === 1 ? '1 Termin muss' : mn + ' Termine müssen') + ' angehakt sein (' + fitWay() + ').';
   if (mine){
     var nm = week ? { last: mine.name || '', first: '' } : nameSplit(mine.name);
     $('#name').value = nm.last; $('#first').value = nm.first; $('#comment').value = mine.comment || '';
@@ -433,12 +438,12 @@ function render(){
   if (week){ wkFromMine(); $('#need').value = wk.n ? String(wk.n) : ''; return renderKids(); }
   var ans = mine && mine.answers || {};
   $('#days').innerHTML = groups().map(function(g, k){
-    return '<fieldset class="day"><legend><span>' + esc(g.day || 'Termine') + '</span><span class="dayacts"><button type="button" class="allyes" data-g="' + k + '">alle Ja</button><button type="button" class="allno" data-g="' + k + '">alle Nein</button></span></legend>' + g.slots.map(function(s){
-      /* neue Antwort: nichts vorgewählt; eigene Antwort ändern: bisherige Wahl */
-      var v = !mine ? -1 : ans[s.id] === 2 ? 2 : ans[s.id] === 1 && poll.allow_maybe ? 1 : 0, n = 's_' + esc(s.id);
-      function opt(val, cls, label){ return '<label class="o ' + cls + '"><input type="radio" name="' + n + '" value="' + val + '"' + (v === val ? ' checked' : '') + '><span>' + label + '</span></label>'; }
-      return '<div class="slot" role="radiogroup" aria-label="' + esc((g.day ? g.day + ', ' : '') + s.time) + '" data-g="' + k + '"><span class="time">' + esc(s.time) + '</span><span class="opts">' +
-        opt(2, 'y', 'Ja') + (poll.allow_maybe ? opt(1, 'm', 'Wenn nötig') : '') + opt(0, 'n', 'Nein') + '</span></div>';
+    return '<fieldset class="day"><legend><span>' + esc(g.day || 'Termine') + '</span><span class="dayacts"><button type="button" class="allyes" data-g="' + k + '">alle anhaken</button><button type="button" class="allno" data-g="' + k + '">keine</button></span></legend>' + g.slots.map(function(s){
+      /* neue Antwort: nichts angehakt (= passt nicht); eigene Antwort ändern: bisherige Wahl */
+      var v = !mine ? 0 : ans[s.id] === 2 ? 2 : ans[s.id] === 1 && poll.allow_maybe ? 1 : 0, n = 's_' + esc(s.id), lab = esc((g.day ? g.day + ', ' : '') + s.time);
+      function opt(val, cls, label){ return '<label class="o ' + cls + '"><input type="checkbox" name="' + n + '" value="' + val + '"' + (v === val ? ' checked' : '') + ' aria-label="' + lab + ': ' + label + '"><span>' + label + '</span></label>'; }
+      return '<div class="slot' + (v === 2 ? ' on' : v === 1 ? ' mb' : '') + '" role="group" aria-label="' + lab + '" data-g="' + k + '"><span class="time">' + esc(s.time) + '</span><span class="opts">' +
+        opt(2, 'y', 'Passt') + (poll.allow_maybe ? opt(1, 'm', 'Wenn nötig') : '') + '</span></div>';
     }).join('') + '</fieldset>';
   }).join('');
   minUpdate();
@@ -448,7 +453,7 @@ function answers(){
   if (isWeek()) return wk.tables[0] || {};
   poll.slots.forEach(function(s){
     var c = document.querySelector('input[name="s_' + CSS.escape(s.id) + '"]:checked');
-    out[s.id] = c ? +c.value : null;
+    out[s.id] = c ? +c.value : 0;   // ohne Haken: passt nicht
   });
   return out;
 }
@@ -470,17 +475,36 @@ function summary(a){
   poll.slots.forEach(function(s){ var t = (s.day ? s.day + ', ' : '') + s.time; if (a[s.id] === 2) yes.push(t); else if (a[s.id] === 1) maybe.push(t); });
   $('#sum').innerHTML = yes.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + maybe.map(function(t){ return '<li>' + esc(t) + ' <span class="m">(wenn nötig)</span></li>'; }).join('');
   if (isFind()){ var ft = finalText(); $('#doneText').textContent = ft ? 'Ihre Antwort ist gespeichert. Der Termin steht fest: ' + ft + '. Ihre Angaben:' : 'Ihre Antwort ist gespeichert. Sobald der Termin feststeht, sehen Sie ihn über denselben Link. Ihre Angaben:'; return; }
-  $('#doneText').textContent = yes.length || maybe.length ? 'Ihre Antwort ist gespeichert. Der Administrator teilt Ihnen einen dieser Termine zu:' : 'Ihre Antwort ist gespeichert. Sie haben keinen Termin als passend markiert; der Administrator meldet sich bei Ihnen.';
+  $('#doneText').textContent = yes.length || maybe.length ? 'Ihre Antwort ist gespeichert. Der Administrator teilt Ihnen einen dieser Termine zu:' : 'Ihre Antwort ist gespeichert. Sie haben keinen Termin angehakt; der Administrator meldet sich bei Ihnen.';
 }
 
+function slotMark(sl){
+  var y = sl.querySelector('input[value="2"]'), m = sl.querySelector('input[value="1"]');
+  sl.classList.toggle('on', y.checked); sl.classList.toggle('mb', !!(m && m.checked));
+}
 $('#days').addEventListener('click', function(e){
   var b = e.target.closest('.allyes, .allno');
-  if (!b) return;
-  [].forEach.call(document.querySelectorAll('.slot[data-g="' + b.dataset.g + '"] input[value="' + (b.classList.contains('allyes') ? 2 : 0) + '"]'), function(i){ i.checked = true; });
-  [].forEach.call(document.querySelectorAll('.slot[data-g="' + b.dataset.g + '"]'), function(x){ x.classList.remove('missing'); });
+  if (b){
+    var on = b.classList.contains('allyes');
+    [].forEach.call(document.querySelectorAll('.slot[data-g="' + b.dataset.g + '"]'), function(sl){
+      [].forEach.call(sl.querySelectorAll('input'), function(i){ i.checked = on && i.value === '2'; });
+      slotMark(sl);
+    });
+    allSet();
+    return;
+  }
+  /* auf die Zeit tippen = «Passt» an/aus */
+  var t = e.target.closest('.slot .time');
+  if (t){ var y = t.parentNode.querySelector('input[value="2"]'); y.checked = !y.checked; y.dispatchEvent(new Event('change', { bubbles: true })); }
+});
+/* «Passt» und «Wenn nötig» schliessen sich aus; ohne Haken = passt nicht */
+$('#days').addEventListener('change', function(e){
+  var sl = e.target.closest('.slot');
+  if (!sl) return;
+  if (e.target.checked) [].forEach.call(sl.querySelectorAll('input'), function(i){ if (i !== e.target) i.checked = false; });
+  slotMark(sl);
   allSet();
 });
-$('#days').addEventListener('change', function(e){ var sl = e.target.closest('.slot'); if (sl){ sl.classList.remove('missing'); allSet(); } });
 /* Hinweis «fehlt noch die Antwort» verschwindet, sobald alles beantwortet ist */
 function allSet(){ var m = $('#msg'); if (m.dataset.k === 'open' && !document.querySelector('.slot.missing, .wc.missing')){ m.hidden = true; m.dataset.k = ''; } minUpdate(); }
 /* Wochenplan: Feld antippen wechselt passt → wenn's sein muss → passt nicht → passt */
@@ -543,9 +567,8 @@ $('#form').addEventListener('submit', async function(e){
     var noName = [];
     [].forEach.call(document.querySelectorAll('#kidNames input'), function(inp, i){ var bad = !clean(wk.names[i]); inp.classList.toggle('missing', bad); if (bad) noName.push(inp); });
     if (noName.length) return stop(need > 1 ? 'Bitte geben Sie die Namen aller Kinder an.' : 'Bitte geben Sie den Namen des Kindes an.', noName[0]);
-    var openN = 0;
-    [].forEach.call(document.querySelectorAll('.wc'), function(b){ var bad = b.dataset.v === ''; b.classList.toggle('missing', bad); if (bad) openN++; });
-    if (openN){ stop((openN === 1 ? 'Eine Lektion ist' : openN + ' Lektionen sind') + ' noch offen (rot umrandet). Bitte antippen, oder «Alle offenen Felder» nutzen.', document.querySelector('.wc.missing')); msg.dataset.k = 'open'; return; }
+    /* leere Felder gelten als «passt nicht» */
+    [].forEach.call(document.querySelectorAll('.wc'), function(b){ var tb = wk.tables[+b.dataset.t]; if (tb && !(b.dataset.id in tb)) tb[b.dataset.id] = 0; });
     var mw = minN();
     for (var tm = 0; mw && tm < T; tm++){
       var cw = fits(wk.tables[tm]);
@@ -554,18 +577,9 @@ $('#form').addEventListener('submit', async function(e){
     a = {};
     for (var t = 0; t < T; t++) Object.keys(wk.tables[t]).forEach(function(k){ a[k] = Math.max(a[k] || 0, wk.tables[t][k]); });
   }
-  /* jeder Termin braucht eine Antwort */
-  var open = week ? [] : poll.slots.filter(function(x){ return a[x.id] === null; });
-  if (!week) [].forEach.call(document.querySelectorAll('.slot'), function(x, k){ x.classList.toggle('missing', a[poll.slots[k].id] === null); });
-  if (open.length){
-    msg.textContent = (open.length === 1 ? 'Bei einem Termin fehlt' : 'Bei ' + open.length + ' Terminen fehlt') + ' noch die Antwort (Ja' + (poll.allow_maybe ? ', Wenn nötig' : '') + ' oder Nein). ' + (open.length === 1 ? 'Der Termin ist' : 'Die Termine sind') + ' rot umrandet.';
-    msg.hidden = false; msg.dataset.k = 'open';
-    document.querySelector('.slot.missing').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return;
-  }
   var md = week ? 0 : minN(), cd = fits(a);
-  if (md && cd < md){ stop('Bitte wählen Sie bei mindestens ' + (md === 1 ? '1 Termin' : md + ' Terminen') + ' ' + fitWay() + '. Bisher ' + (cd === 1 ? 'passt 1 Termin' : 'passen ' + cd + ' Termine') + '.', $('#minInfo')); msg.dataset.k = 'min'; return; }
-  if (!Object.keys(a).some(function(k){ return a[k] > 0; }) && !confirm(week ? 'Sie haben keine Lektion als passend markiert. Trotzdem senden?' : 'Sie haben keinen Termin als passend markiert. Trotzdem senden?')) return;
+  if (md && cd < md){ stop('Bitte haken Sie mindestens ' + (md === 1 ? '1 Termin' : md + ' Termine') + ' an (' + fitWay() + '). Bisher ' + (cd === 1 ? 'passt 1 Termin' : 'passen ' + cd + ' Termine') + '.', $('#minInfo')); msg.dataset.k = 'min'; return; }
+  if (!Object.keys(a).some(function(k){ return a[k] > 0; }) && !confirm(week ? 'Sie haben keine Lektion als passend markiert. Trotzdem senden?' : 'Sie haben keinen Termin angehakt. Trotzdem senden?')) return;
   var me = stored(), btn = $('#send');
   btn.disabled = true;
   if (!week && mine && mine.answers) poll.hiddenSlots.forEach(function(x){ var v = mine.answers[x.id]; if (v === 0 || v === 1 || v === 2) a[x.id] = v; });

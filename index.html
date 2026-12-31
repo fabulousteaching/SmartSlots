@@ -3974,7 +3974,7 @@ function gridPin(i, j){
     changed('#grid .c[data-p="' + i + '"][data-s="' + j + '"]');
     return note(msg, txt('ok', '✓ Festlegung für ' + nm + ' gelöst.'));
   }
-  if (p.ans[j] === N) return note(msg, txt('', nm + ' hat für ' + slotLabel(x) + ' «Nein» angegeben. Festlegen geht nur bei Ja oder Wenn nötig.' + (p.manual && !p.resp ? ' Die Antwort änderst du mit «✎ Antworten».' : '')));
+  if (p.ans[j] === N) return note(msg, txt('', 'Für ' + nm + ' passt ' + slotLabel(x) + ' nicht («Nein» bzw. nicht angehakt). Festlegen geht nur bei Ja oder Wenn nötig.' + (p.manual && !p.resp ? ' Die Antwort änderst du mit «✎ Antworten».' : '')));
   var before = last;
   mem.forEach(function(k){ s.pins[s.people[k].id] = x.id; });
   changed('#grid .c[data-p="' + i + '"][data-s="' + j + '"]');
@@ -5508,10 +5508,10 @@ function minUI(set){
 }
 function minHint(){
   var week = poll.ed && poll.ed.kind === 'week', m = +$('#pMin').value || 0, mb = $('#pMaybe').checked;
-  var how = week ? (mb ? 'grün oder orange' : 'grün') : (mb ? '«Ja» oder «Wenn nötig»' : '«Ja»');
-  $('#pMinHint').textContent = !m ? 'Die Teilnehmenden können senden, sobald sie alles beantwortet haben, auch wenn nichts passt.'
+  var how = week ? (mb ? 'grün oder orange' : 'grün') : (mb ? '«Passt» oder «Wenn nötig»' : '«Passt»');
+  $('#pMinHint').textContent = !m ? 'Die Teilnehmenden haken an, was passt; alles andere gilt als «passt nicht». Senden geht auch, wenn nichts passt.'
     : 'Gesendet werden kann erst, wenn ' + (week ? 'in jedem Stundenplan mindestens ' + plural(m, 'Lektion', 'Lektionen') + ' als ' + how + ' markiert ' + (m === 1 ? 'ist' : 'sind')
-      : 'mindestens ' + plural(m, 'Termin', 'Termine') + ' mit ' + how + ' beantwortet ' + (m === 1 ? 'ist' : 'sind')) + '.' + (poll.row ? ' Bisherige Antworten bleiben gültig; die Regel gilt für neue und geänderte Antworten.' : '');
+      : 'mindestens ' + plural(m, 'Termin', 'Termine') + ' angehakt ' + (m === 1 ? 'ist' : 'sind') + ' (' + how + ')') + '.' + (poll.row ? ' Bisherige Antworten bleiben gültig; die Regel gilt für neue und geänderte Antworten.' : '');
 }
 $('#pMin').addEventListener('change', function(){ minHint(); if (/Mindestens passende/.test($('#pMsg').textContent)) note($('#pMsg'), null); });
 $('#pMaybe').addEventListener('change', minHint);
