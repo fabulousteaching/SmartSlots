@@ -116,6 +116,10 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);bo
 #kidNames .kn{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}
 #kidNames .kn span{font-size:.86rem;font-weight:600;color:var(--ink-2)}
 #kidNames input.missing{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-bg)}
+.req{font-style:normal;color:var(--warn);font-weight:700}
+.names input.missing{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-bg)}
+.fielderr{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:.9rem;font-weight:600}
+.reqnote{margin:6px 0 0;font-size:.8rem;color:var(--ink-3)}
 .wtab{margin:22px 0 0}
 .wtab h2{margin:0;font-size:1.05rem;font-weight:650}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -203,9 +207,10 @@ input.num:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var
   </div>
   <div class="whohead" id="whoHead"><b id="whoTitle">Angaben Erziehungsberechtigte</b><span id="whoHint">Bitte Ihren eigenen Namen eintragen, nicht den Namen des Kindes.</span></div>
   <div class="names" id="names" role="group" aria-labelledby="whoTitle" aria-describedby="whoHint">
-    <label class="fld" id="firstRow"><span>Vorname</span><input type="text" id="first" maxlength="50" autocomplete="given-name" placeholder="z. B. Anna"></label>
-    <label class="fld"><span id="nameLab">Nachname</span><input type="text" id="name" maxlength="60" autocomplete="family-name" placeholder="z. B. Meier"></label>
+    <label class="fld" id="firstRow"><span>Vorname <i class="req" aria-hidden="true">*</i></span><input type="text" id="first" maxlength="50" autocomplete="given-name" placeholder="z. B. Anna" aria-required="true"></label>
+    <label class="fld"><span><span id="nameLab">Nachname</span> <i class="req" aria-hidden="true">*</i></span><input type="text" id="name" maxlength="60" autocomplete="family-name" placeholder="z. B. Meier" aria-required="true"></label>
   </div>
+  <p class="fielderr" id="nameErr" hidden></p><p class="reqnote" id="reqNote"><i class="req" aria-hidden="true">*</i> Pflichtfeld</p>
   <div id="kidsBox" hidden>
     <label class="fld"><span>Für wie viele Kinder der Klasse wird eine Lektion gesucht?</span><select id="need"><option value="">bitte wählen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
     <fieldset class="fld kmode" id="modeRow" hidden><legend>Wie sollen die Stundenpläne ausgefüllt werden?</legend>
@@ -393,6 +398,8 @@ function minUpdate(){
   if (ok && msg.dataset.k === 'min'){ msg.hidden = true; msg.dataset.k = ''; }
 }
 function render(){
+  [].forEach.call(document.querySelectorAll('.names input.missing'), function(el){ el.classList.remove('missing'); el.removeAttribute('aria-invalid'); });
+  $('#nameErr').hidden = true;
   $('#title').textContent = poll.title || 'Terminumfrage';
   $('#placeTxt').textContent = poll.location || '';
   $('#place').hidden = !poll.location;
@@ -509,6 +516,18 @@ $('#kidNames').addEventListener('input', function(e){
   inp.classList.remove('missing');
   wkTitles(); minUpdate();
 });
+/* Pflichtfelder Vorname / Nachname: rot umranden, Hinweis direkt darunter und beim Senden-Knopf */
+function reqMissing(el, what, stop){
+  el.classList.add('missing'); el.setAttribute('aria-invalid', 'true');
+  var e = $('#nameErr'); e.textContent = 'Pflichtfeld: Bitte ' + what + ' eingeben.'; e.hidden = false;
+  return stop('Ein Pflichtfeld ist nicht ausgefüllt: ' + (el.id === 'first' ? 'Vorname' : $('#nameLab').textContent) + '. Ohne ' + (el.id === 'first' ? 'Vornamen' : $('#nameLab').textContent === 'Nachname' ? 'Nachnamen' : 'diese Angabe') + ' lässt sich die Antwort nicht senden.', el);
+}
+function reqClear(){
+  ['#first', '#name'].forEach(function(id){ var el = $(id); if (clean(el.value)){ el.classList.remove('missing'); el.removeAttribute('aria-invalid'); } });
+  if (!document.querySelector('.names input.missing')) $('#nameErr').hidden = true;
+}
+$('#first').addEventListener('input', reqClear);
+$('#name').addEventListener('input', reqClear);
 $('#form').addEventListener('submit', async function(e){
   e.preventDefault();
   if (isPlanP()) return planSubmit();
@@ -516,8 +535,8 @@ $('#form').addEventListener('submit', async function(e){
   msg.hidden = true;
   var need = wk.n, T = wkCount(), name = week ? last : nameJoin(first, last);
   function stop(text, el){ msg.textContent = text; msg.hidden = false; msg.dataset.k = ''; if (el){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus({ preventScroll: true }); } }
-  if (!week && !first) return stop('Bitte geben Sie Ihren Vornamen ein.', $('#first'));
-  if (!last) return stop(week ? 'Bitte geben Sie Klasse und Lehrperson an.' : 'Bitte geben Sie Ihren Nachnamen ein.', $('#name'));
+  if (!week && !first) return reqMissing($('#first'), 'Ihren Vornamen', stop);
+  if (!last) return reqMissing($('#name'), week ? 'Klasse und Lehrperson' : 'Ihren Nachnamen', stop);
   if (week){
     if (!(need >= 1)) return stop('Bitte wählen Sie, für wie viele Kinder eine Lektion gesucht wird.', $('#need'));
     if (!T) return stop('Bitte wählen Sie, ob jedes Kind einen eigenen Stundenplan bekommt oder ob ein gemeinsamer reicht.', $('#modeRow'));
@@ -656,6 +675,7 @@ function planRole(){
   $('#plStaffBox').hidden = !staff;
   $('#plOnlyRow').hidden = !staff || !$('#plOwn').value;
   $('#whoHead').hidden = $('#names').hidden = !role || known;
+  $('#reqNote').hidden = $('#names').hidden; if ($('#names').hidden) $('#nameErr').hidden = true;
   $('#plSameRow').hidden = !subj || staff || !role || !L.halves;
   $('#plHallRow').hidden = subj || !role || plHalls().length < 2;
   $('#plFormRow').hidden = true;   // Doppel- und Einzellektionen legt die Planende fest
@@ -713,8 +733,8 @@ async function planSubmit(){
     var sv = $('#plStaff').value;
     if (!sv) return stop('Bitte wählen Sie Ihren Namen.', $('#plStaff'));
     if (sv === '-'){
-      if (!first) return stop('Bitte geben Sie Ihren Vornamen ein.', $('#first'));
-      if (!last) return stop('Bitte geben Sie Ihren Nachnamen ein.', $('#name'));
+      if (!first) return reqMissing($('#first'), 'Ihren Vornamen', stop);
+      if (!last) return reqMissing($('#name'), 'Ihren Nachnamen', stop);
       info.ref = ''; info.other = (first + ' ' + last).slice(0, 80); name = nameJoin(first, last);
     } else { info.ref = sv; name = plFind(L.staff, sv).name; }
     var pv = $('#plPens').value.trim(), pn = Math.round(+pv);
@@ -732,8 +752,8 @@ async function planSubmit(){
     if (!cv) return stop('Bitte wählen Sie Ihre Klasse.', $('#plClass'));
     if (cv === '-'){ var ot = clean($('#plOther').value).slice(0, 40); if (!ot) return stop('Bitte geben Sie den Namen Ihrer Klasse ein.', $('#plOther')); info.ref = ''; info.other = ot; }
     else info.ref = cv;
-    if (!first) return stop('Bitte geben Sie Ihren Vornamen ein.', $('#first'));
-    if (!last) return stop('Bitte geben Sie Ihren Nachnamen ein.', $('#name'));
+    if (!first) return reqMissing($('#first'), 'Ihren Vornamen', stop);
+    if (!last) return reqMissing($('#name'), 'Ihren Nachnamen', stop);
     name = nameJoin(first, last);
     if (!$('#plSameRow').hidden){ var sm = plVal('plSame'); if (sm == null) return stop('Bitte wählen Sie, ob die Halbklassen am liebsten am gleichen Tag ins ' + plName() + ' kommen.', $('#plSameRow')); info.same = sm === '1'; }
     if (!$('#plHallRow').hidden){
