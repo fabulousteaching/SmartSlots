@@ -1526,6 +1526,7 @@ function testHook(){
   window.__eg.demo = function(){ useLocal(demoData, 'Beispiel'); };
   window.__eg.rows = function(rows, name){ useLocal(function(){ return fromRows(rows); }, name || 'Tabelle'); };
   window.__eg.pollNow = function(){ return refreshPoll(true); };
+  window.__eg.pollWait = function(ms){ POLL_WAIT = ms; };
   window.__eg.state = function(){ return state; };
   window.__eg.ed = function(){ return poll.ed; };
   window.__eg.tt = function(){ return tt; };
@@ -3863,7 +3864,11 @@ function renderMeta(){
   bits.push(plural(s.people.length - nS, W1(), WN()));
   if (nS) bits.push(plural(nS, 'Fachperson', 'Fachpersonen'));
   bits.push(plural(s.slots.length, 'Termin', 'Termine'));
-  if (s.loaded) bits.push((s.pollId ? 'aktualisiert ' : 'eingelesen ') + fmt(new Date(s.loaded), { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }));
+  var dt = { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }, live = s.pollId && poll.row && poll.row.id === s.pollId;
+  /* bei der eigenen Umfrage: wann zuletzt nachgeschaut wurde (nicht, wann sich zuletzt etwas geändert hat) */
+  if (live && poll.err) bits.push('<span class="perr">Aktualisieren ging nicht' + (poll.at ? ' (zuletzt ' + fmt(new Date(poll.at), dt) + ')' : '') + '</span>');
+  else if (live && poll.at) bits.push('aktualisiert ' + fmt(new Date(poll.at), dt));
+  else if (s.loaded) bits.push((s.pollId ? 'aktualisiert ' : 'eingelesen ') + fmt(new Date(s.loaded), dt));
   $('#meta').innerHTML = bits.map(function(b){ return '<span class="chip">' + b + '</span>'; }).join('');
   var seen = {}, d = [];
   s.people.forEach(function(p){ if (p.staff) return; var k = pkey({ name: p.name }); seen[k] = (seen[k] || 0) + 1; if (seen[k] === 2) d.push(p.name); });
@@ -5757,21 +5762,28 @@ function applyPoll(){
 }
 /* nicht mitten in eine Eingabe oder ein Ziehen hinein neu zeichnen */
 function pollBusyUI(){ var a = document.activeElement; return !!drag || !!(a && a.matches && a.matches('#grid input, #stepPlan input')); }
+/* eine Abfrage, die nicht zurückkommt (z. B. iPhone im Hintergrund), darf das Aktualisieren nicht blockieren */
+var POLL_WAIT = 15000;
+function noHang(p, ms){ return Promise.race([p, new Promise(function(res){ setTimeout(function(){ res({ data: null, error: { message: 'Der Server antwortet nicht. Bitte nochmals versuchen.' } }); }, ms); })]); }
+function pollMeta(){ if (state && !isPlan() && state.pollId && poll.row && state.pollId === poll.row.id) renderMeta(); }
 async function refreshPoll(manual){
   var sl = acct.slot, P = poll.row;
   if (!sl || !P || poll.busy) return;
   if (!manual && (document.hidden || pollBusyUI())) return;
+  if (!manual && poll.at && !poll.err && Date.now() - poll.at < 3000) return;   // gerade eben schon
   poll.busy = true;
-  var r = await retryCols(function(){ return pdb('poll_responses').select(rcols()).eq('poll_id', P.id).order('created_at', { ascending: true }); });
-  poll.busy = false;
+  var r;
+  try { r = await noHang(retryCols(function(){ return pdb('poll_responses').select(rcols()).eq('poll_id', P.id).order('created_at', { ascending: true }); }), POLL_WAIT); }
+  catch (e){ r = { data: null, error: { message: e && e.message || String(e) } }; }
+  finally { poll.busy = false; }
   if (acct.slot !== sl || poll.row !== P) return;
-  if (r.error){ poll.err = dbText(r.error); renderPollView(); return; }
+  if (r.error){ poll.err = dbText(r.error); renderPollView(); pollMeta(); return; }
   var old = {};
   poll.resp.forEach(function(x){ old[x.id] = true; });
   if (poll.at) poll.news = poll.news.concat(r.data.filter(function(x){ return !old[x.id]; }).map(function(x){ return x.name; }));
   poll.resp = r.data; poll.at = Date.now(); poll.err = '';
   if (applyPoll() && poll.news.length) setTimeout(function(){ poll.news = []; renderPollView(); }, 15000);
-  renderPollView();
+  renderPollView(); pollMeta();
 }
 function pollTick(){
   clearTimeout(poll.timer);
@@ -5820,6 +5832,9 @@ async function pollDelete(p){
   applyPoll(); renderPollView();
 }
 document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && poll.row) refreshPoll(false); });
+window.addEventListener('focus', function(){ if (poll.row) refreshPoll(false); });
+window.addEventListener('pageshow', function(e){ if (e.persisted && poll.row) refreshPoll(false); });
+window.addEventListener('online', function(){ if (poll.row) refreshPoll(false); });
 
 /* ---------- Fachpersonen am Gespräch ----------
    Fachpersonen (SHP, Logopädie, DaZ …) füllen dieselbe Umfrage aus wie die Eltern; die Lehrperson übernimmt ihre Antwort

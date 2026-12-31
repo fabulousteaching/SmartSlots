@@ -590,9 +590,13 @@ $('#form').addEventListener('submit', async function(e){
     args.p_answers = T > 1 ? {} : wk.tables[0];
     args.p_need = need; args.p_kids = kids;
   }
-  var r = await client.rpc('poll_answer', args);
-  btn.disabled = false;
-  if (r.error){ msg.textContent = errText(r.error); msg.hidden = false; return; }
+  /* beim Senden deutlich zeigen, dass etwas passiert; ohne Antwort vom Server nicht stumm hängen bleiben */
+  var lab0 = btn.textContent, r;
+  btn.textContent = 'Wird gesendet …';
+  try { r = await Promise.race([client.rpc('poll_answer', args), new Promise(function(res){ setTimeout(function(){ res({ error: { message: 'timeout' } }); }, 20000); })]); }
+  catch (ex){ r = { error: { message: ex && ex.message || String(ex) } }; }
+  btn.disabled = false; btn.textContent = lab0;
+  if (r.error){ msg.textContent = r.error.message === 'timeout' ? 'Die Antwort konnte nicht gesendet werden (keine Verbindung). Bitte nochmals auf «' + lab0 + '» tippen.' : errText(r.error); msg.hidden = false; msg.dataset.k = ''; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   store({ id: r.data.id, edit: r.data.edit });
   mine = { name: name, answers: week ? args.p_answers : a, comment: $('#comment').value, need: week ? need : null, kids: week ? args.p_kids : null };
   summary(a);
