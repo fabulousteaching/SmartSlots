@@ -397,6 +397,16 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .grid .c.n{color:var(--line-2)}
 .grid .c.pick{box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
 .grid .c.pick::after{content:'★';font-size:.72em;color:var(--accent)}
+.grid .c{position:relative}
+.grid .c.pin{box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
+.grid .c.pin::after{content:'📌';font-size:.7em}
+.grid .c.pin.bad{box-shadow:inset 0 0 0 2px var(--warn);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgb(220 38 38 / .14) 5px 8px)}
+.grid tr.edit .c{outline:1px dashed var(--accent);outline-offset:-2px}
+.grid tr.edit th.who{background:var(--accent-soft)}
+.grid .edb{flex:none;min-height:26px;padding:0 8px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:.74rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.grid .edb[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.legend i.p.pn{min-width:2.6em}
+#gridMsg .btn{margin-left:8px}
 .grid td.off .c,.grid tr.off .c{opacity:.35}
 .grid tfoot th,.grid tfoot td{background:var(--surface-2);color:var(--ink-3);font-size:.78rem;padding:6px 4px;position:sticky;bottom:0;border-bottom:0}
 .grid tfoot .who{z-index:3;font-weight:600}
@@ -1172,16 +1182,18 @@ input[type=date],input[type=time]{font:inherit}
 </section>
 
 <section class="card" id="stepGrid" aria-labelledby="hGrid" hidden>
-  <div class="card-head"><span class="num" aria-hidden="true">3</span><div><h2 id="hGrid">Antworten prüfen und anpassen</h2>
-    <p class="sub">Ein Feld antippen ändert die Antwort (Nein → Ja → Wenn nötig). Gemeinsame Termine und den Schwierigkeitsgrad legst du oben bei «Gespräche einteilen» fest.</p></div></div>
+  <div class="card-head"><span class="num" aria-hidden="true">3</span><div><h2 id="hGrid">Antworten und feste Termine</h2>
+    <p class="sub" id="gridSub">Die Antworten lassen sich hier nicht ändern. Ein Feld mit Ja oder Wenn nötig antippen legt diesen Termin fest (📌): SmartSlots verteilt die anderen darum herum und sagt, wenn es nicht aufgeht. Nochmals antippen löst die Festlegung.</p></div></div>
   <div class="meta" id="meta"></div>
   <p class="warnline" id="dupes" hidden></p>
   <div class="opts">
     <label class="check"><input type="checkbox" id="useMaybe" checked> «Wenn nötig»-Antworten verwenden</label>
   </div>
   <div class="legend" aria-hidden="true">
-    <span><i class="y">✓</i> Ja</span><span><i class="m">(✓)</i> Wenn nötig</span><span><i class="n">·</i> Nein</span><span><i class="p">✓★</i> zugeteilt</span>
+    <span><i class="y">✓</i> Ja</span><span><i class="m">(✓)</i> Wenn nötig</span><span><i class="n">·</i> Nein</span><span><i class="p">✓★</i> zugeteilt</span><span><i class="p pn">✓📌</i> fest</span>
   </div>
+  <div class="amsg" id="gridMsg" role="status" aria-live="polite" hidden></div>
+  <p class="warnline" id="pinWarn" hidden></p>
   <div class="gridwrap"><table class="grid" id="grid"></table></div>
   <div class="add">
     <form id="addPerson"><label class="sr" for="newPerson">Familie hinzufügen</label><input id="newPerson" type="text" placeholder="Familie hinzufügen (z. B. Antwort per Telefon)"><button class="btn small" type="submit">+ Familie</button></form>
@@ -1524,6 +1536,7 @@ function setData(d, info){
   /* Bei einer eigenen Umfrage (keep) bleibt immer alles, was von Hand gemacht wurde */
   if (old && (info.keep || samePoll(old, s))){ carryOver(old, s); normalizeDays(s.slots); tidyGroups(s); }
   if (info.pollId){ s.pollId = info.pollId; s.sig = info.sig; }
+  if (!(old && (info.keep || samePoll(old, s)))) gridEdit = null;
   state = s;
   changed();
 }
@@ -3905,27 +3918,73 @@ function renderGrid(r){
     var badges = u && u.staff.length ? u.staff.map(function(f){ var q = s.people[r.staff[f].i]; return '<span class="sb" title="mit ' + esc(staffName(q)) + '">' + esc(q.role || q.name.split(' ').map(function(w){ return w.charAt(0); }).join('').toUpperCase()) + '</span>'; }).join('') : '';
     var del = p.staff ? (p.manual ? '<button type="button" class="del" data-act="sdel" data-i="' + i + '" aria-label="Fachperson ' + esc(p.name) + ' entfernen" title="Fachperson entfernen">🗑</button>' : '')
       : p.manual || p.resp ? '<button type="button" class="del" data-act="delp" data-p="' + i + '" aria-label="' + esc(p.name) + ' entfernen" title="' + (p.resp ? 'Antwort löschen' : 'Familie entfernen') + '">🗑</button>' : '';
-    h += '<tr class="' + (p.on ? '' : 'off') + (miss ? ' miss' : '') + (row.inGroup ? ' ing' : '') + (p.staff ? ' srow' : '') + '" data-row="' + i + '"><th class="who" scope="row"><div class="whoin">' +
+    /* selbst erfasst (z. B. Antwort per Telefon): Antworten mit ✎ änderbar; Antworten aus dem Link oder der Datei nicht */
+    var own = !!p.manual && !p.resp, editing = own && gridEdit === p.id, pinId = state.pins[p.id];
+    h += '<tr class="' + (p.on ? '' : 'off') + (miss ? ' miss' : '') + (row.inGroup ? ' ing' : '') + (p.staff ? ' srow' : '') + (editing ? ' edit' : '') + '" data-row="' + i + '"><th class="who" scope="row"><div class="whoin">' +
       '<input class="nm" type="text" data-act="name" data-p="' + i + '" value="' + esc(p.name) + '" aria-label="Name">' +
       (p.staff && p.role ? '<span class="srl">' + esc(p.role) + '</span>' : '') + badges +
-      (p.hard ? '<span class="hdot" title="anspruchsvoll" aria-label="anspruchsvoll"></span>' : '') + del +
+      (p.hard ? '<span class="hdot" title="anspruchsvoll" aria-label="anspruchsvoll"></span>' : '') +
+      (own ? '<button type="button" class="edb" data-act="editrow" data-p="' + i + '" aria-pressed="' + editing + '" title="' + (editing ? 'Fertig mit Ändern' : 'Antworten ändern (selbst erfasst)') + '">' + (editing ? 'Fertig' : '✎ Antworten') + '</button>' : '') + del +
       '</div></th>' + order.map(function(j){
         var v = p.ans[j], cls = (v === Y ? 'y' : v === M ? 'm' : 'n') + (p.fix && okey(s.slots[j]) in p.fix ? ' fx' : ''), pick = r.slotOf[i] === j;
+        var pinHere = !p.staff && pinId != null && pinId === s.slots[j].id;
+        if (pinHere) cls += ' pin' + (pick ? '' : ' bad');
         /* die Familie könnte, aber eine Fachperson nicht */
         var sx = u && u.sAns && v > N && u.sAns[j] === N;
         var word = v === Y ? 'Ja' : v === M ? 'Wenn nötig' : 'Nein';
-        return '<td' + fc(j, s.slots[j].on ? '' : 'off') + '><button type="button" class="c ' + cls + (pick ? ' pick' : '') + (sx ? ' sx' : '') + '" data-act="cell" data-p="' + i + '" data-s="' + j + '"' + (sx ? ' title="Die Fachperson kann hier nicht"' : '') + ' aria-label="' +
-          esc(p.name + ', ' + slotLabel(s.slots[j]) + ': ' + word + (pick ? ', zugeteilt' : '') + (sx ? ', die Fachperson kann nicht' : '')) + '">' + (v === Y ? '✓' : v === M ? '(✓)' : '·') + '</button></td>';
+        return '<td' + fc(j, s.slots[j].on ? '' : 'off') + '><button type="button" class="c ' + cls + (pick && !pinHere ? ' pick' : '') + (sx ? ' sx' : '') + '" data-act="' + (editing ? 'cell' : 'pinc') + '" data-p="' + i + '" data-s="' + j + '"' +
+          (pinHere ? ' aria-pressed="true" title="' + (pick ? 'Fest – antippen zum Lösen' : 'Fest, geht aber nicht – antippen zum Lösen') + '"' : sx ? ' title="Die Fachperson kann hier nicht"' : '') + ' aria-label="' +
+          esc(p.name + ', ' + slotLabel(s.slots[j]) + ': ' + word + (pinHere ? pick ? ', fest' : ', fest, geht aber nicht' : pick ? ', zugeteilt' : '') + (sx ? ', die Fachperson kann nicht' : '')) + '">' + (v === Y ? '✓' : v === M ? '(✓)' : '·') + '</button></td>';
       }).join('') + '</tr>';
   });
   if (!s.people.some(function(p){ return !p.staff; })) h += '<tr><th class="who" scope="row" style="padding:10px;color:var(--ink-3)">Noch keine ' + WN() + '</th>' + order.map(function(j){ return '<td' + fc(j) + '></td>'; }).join('') + '</tr>';
   h += '</tbody><tfoot><tr><th class="who" scope="row">Zusagen</th>' + order.map(function(j){ return '<td' + fc(j) + '>' + counts[j] + '</td>'; }).join('') + '</tr></tfoot>';
   var g = $('#grid');
   g.innerHTML = h;
+  /* festgelegte Termine, die nicht aufgehen */
+  var bad = s.people.map(function(p, i){ var j = slotIdx(s, s.pins[p.id]); return !p.staff && p.on && j >= 0 && r.slotOf[i] !== j ? esc(p.name) + ' (' + esc(slotLabel(s.slots[j])) + ')' : ''; }).filter(Boolean);
+  $('#pinWarn').hidden = !bad.length;
+  $('#pinWarn').innerHTML = bad.length ? 'Fest, geht aber nicht: ' + bad.join(', ') + '. Antippen löst die Festlegung.' : '';
   var dh = g.querySelector('.dayh');
   g.style.setProperty('--dayh', dh ? dh.offsetHeight + 'px' : '0px');
 }
 
+var gridEdit = null;   // selbst erfasste Zeile, deren Antworten gerade geändert werden
+function slotIdx(s, id){ if (id == null) return -1; for (var j = 0; j < s.slots.length; j++) if (s.slots[j].id === id) return j; return -1; }
+/* einen Termin für eine Familie festlegen oder lösen; danach sagen, ob es aufgeht */
+function gridPin(i, j){
+  var s = state, p = s.people[i], x = s.slots[j], nm = p.name, hn = esc(p.name), msg = $('#gridMsg');
+  if (p.staff) return note(msg, txt('', 'Fachpersonen kommen mit ihren Gesprächen; einen festen Termin legst du bei der Familie fest.'));
+  if (!p.on) return note(msg, txt('', nm + ' ist nicht eingeplant. Einschalten geht oben bei «' + (isWk() ? 'Lektionen' : 'Gespräche') + ' einteilen».'));
+  var ux = last ? last.unitOf[i] : -1, mem = ux >= 0 ? last.units[ux].members : [i];
+  if (s.pins[p.id] === x.id){
+    mem.forEach(function(k){ delete s.pins[s.people[k].id]; });
+    changed('#grid .c[data-p="' + i + '"][data-s="' + j + '"]');
+    return note(msg, txt('ok', '✓ Festlegung für ' + nm + ' gelöst.'));
+  }
+  if (p.ans[j] === N) return note(msg, txt('', nm + ' hat für ' + slotLabel(x) + ' «Nein» angegeben. Festlegen geht nur bei Ja oder Wenn nötig.' + (p.manual && !p.resp ? ' Die Antwort änderst du mit «✎ Antworten».' : '')));
+  var before = last;
+  mem.forEach(function(k){ s.pins[s.people[k].id] = x.id; });
+  changed('#grid .c[data-p="' + i + '"][data-s="' + j + '"]');
+  var r = last, undo = ' <button type="button" class="btn small" data-act="unpin" data-p="' + i + '" data-s="' + j + '">Festlegung lösen</button>';
+  if (r.slotOf[i] !== j){
+    /* warum nicht? */
+    var why = !x.on ? 'Der Termin ist weggelassen.'
+      : (function(){ var o = r.holdersU[j].filter(function(y){ return r.uPinned[y]; })[0]; return o != null ? 'Diesen Termin hat schon ' + esc(unitName(r, o)) + ' fest.' : ''; })()
+      || (ux >= 0 && r.units[ux].sAns && r.units[ux].sAns[j] === N ? 'Die Fachperson kann zu dieser Zeit nicht.' : mem.length > 1 ? 'Er passt nicht für die ganze Gruppe.' : 'Er passt nicht.');
+    return note(msg, { kind: 'err', html: '<p>' + hn + ' kann ' + esc(slotLabel(x)) + ' nicht fest bekommen. ' + why + undo + '</p>' });
+  }
+  /* geht auf? Mit und ohne Festlegung vergleichen */
+  var pins0 = Object.assign({}, s.pins); mem.forEach(function(k){ delete pins0[s.people[k].id]; });
+  var r0 = solveNow(Object.assign({}, s, { pins: pins0 }));
+  function missing(rr){ var o = {}; s.people.forEach(function(q, k){ if (q.on && !q.staff && rr.slotOf[k] < 0) o[k] = true; }); return o; }
+  function days(rr){ var o = {}; rr.slotOf.forEach(function(jj){ if (jj >= 0) o[dayKey(s.slots[jj])] = s.slots[jj].day || ''; }); return o; }
+  var m0 = missing(r0), m1 = missing(r), lost = Object.keys(m1).filter(function(k){ return !m0[k]; }).map(function(k){ return esc(s.people[k].name); });
+  var d0 = days(r0), d1 = days(r), extra = Object.keys(d1).filter(function(k){ return !(k in d0); }).map(function(k){ return esc(d1[k] || k); });
+  if (lost.length || extra.length) return note(msg, { kind: 'warn', html: '<p>' + hn + ' bekommt ' + esc(slotLabel(x)) + ' fest. ' +
+    (lost.length ? 'Dafür findet SmartSlots für ' + lost.join(', ') + ' keinen Termin mehr. ' : '') + (extra.length ? 'Es braucht dafür ' + (extra.length === 1 ? 'einen zusätzlichen Tag: ' : 'zusätzliche Tage: ') + extra.join(', ') + '. ' : '') + undo + '</p>' });
+  note(msg, txt('ok', '✓ ' + nm + ' bekommt ' + slotLabel(x) + ' fest. Die anderen sind darum herum verteilt, es geht auf.'));
+}
 function changed(focusSel, keepGrid){
   save();
   if (keepGrid && state){
@@ -4667,7 +4726,7 @@ async function openSlot(id){
     retryCols(function(){ return pdb('poll_responses').select(rcols()).eq('poll_id', '00000000-0000-0000-0000-000000000000'); }).then(function(){ if (acct.slot === sl0) ttRenderLink(); });
   }
   acct.dirty = false; acct.problem = '';
-  state = restore(saved); last = null;
+  state = restore(saved); last = null; gridEdit = null;
   setStatus('', ''); hardMsg(''); $('#hardBox').open = false;
   if (saved && !state) setStatus('err', '<p>Die gespeicherten Antworten konnten nicht gelesen werden. Bitte die Datei nochmals einlesen.</p>');
   pollReset(); poll.loading = true;
@@ -4683,7 +4742,7 @@ function dropSlot(){
   ttStop(); clearTimeout(ttSyncT); tt = null; ttSel = null;
   if (ttDlgS) ttDlgClose();
   pollReset();
-  state = null; last = null; setStatus('', ''); hardMsg(''); renderAll(); saveUI();
+  state = null; last = null; gridEdit = null; setStatus('', ''); hardMsg(''); renderAll(); saveUI();
 }
 /* Vor dem Schliessen: noch Ungespeichertes speichern; geht das nicht, nachfragen */
 async function leaveSlot(){
@@ -5811,8 +5870,9 @@ function staffAdd(name, role){
   if (role) p.role = role;
   state.people.push(p);
   rememberStaff(name, role);
+  gridEdit = p.id;   // ihre Zeiten gleich in der Tabelle eintragen
   changed();
-  staffMsg('✓ Erfasst: ' + staffName(p) + '. Jetzt bei «Dabei bei» die Gespräche antippen und unten in der Tabelle eintragen, wann die Fachperson kann.');
+  staffMsg('✓ Erfasst: ' + staffName(p) + '. Jetzt bei «Dabei bei» die Gespräche antippen und unten in der Tabelle (✎ Antworten) eintragen, wann die Fachperson kann.');
 }
 /* eine Antwort (aus der Umfrage oder der Datei) gilt ab jetzt als Fachperson */
 function staffConvert(p, role){
@@ -5967,7 +6027,17 @@ $('#grid').addEventListener('click', function(e){
   var b = e.target.closest('button[data-act]');
   if (!b) return;
   var i = +b.dataset.p, j = +b.dataset.s, act = b.dataset.act;
+  if (act === 'pinc'){ gridPin(i, j); return; }
+  if (act === 'editrow'){
+    var pe = state.people[i];
+    gridEdit = gridEdit === pe.id ? null : pe.id;
+    note($('#gridMsg'), gridEdit != null ? txt('', 'Antworten für ' + pe.name + ' ändern: ein Feld antippen wechselt Nein → Ja → Wenn nötig. Danach «Fertig».') : null);
+    renderGrid(last);
+    var eb = document.querySelector('#grid button[data-act="editrow"][data-p="' + i + '"]'); if (eb) eb.focus();
+    return;
+  }
   if (act === 'cell'){
+    if (!state.people[i] || state.people[i].id !== gridEdit) return;   // Antworten aus dem Link oder der Datei bleiben, wie sie sind
     var p = state.people[i];
     p.ans[j] = p.ans[j] === N ? Y : p.ans[j] === Y ? M : N;
     (p.fix = p.fix || {})[okey(state.slots[j])] = p.ans[j];
@@ -6113,10 +6183,18 @@ $('#plan').addEventListener('click', function(e){
 });
 
 
+$('#gridMsg').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act="unpin"]');
+  if (!b || !state) return;
+  var i = +b.dataset.p, j = +b.dataset.s, p = state.people[i];
+  if (p && state.slots[j] && state.pins[p.id] === state.slots[j].id) gridPin(i, j);
+});
 $('#addPerson').addEventListener('submit', function(e){
   e.preventDefault();
   var v = clean($('#newPerson').value);
   if (!v) return;
+  gridEdit = state.nextId;   // die neue Familie gleich bearbeiten
+  note($('#gridMsg'), txt('', 'Antworten für ' + v + ' eintragen: ein Feld antippen wechselt Nein → Ja → Wenn nötig. Danach «Fertig».'));
   state.people.push({ id: state.nextId++, name: v, orig: v, on: true, manual: true, ans: state.slots.map(function(){ return N; }) });
   $('#newPerson').value = '';
   changed('#newPerson');
