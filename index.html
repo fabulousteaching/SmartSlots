@@ -793,6 +793,16 @@ input[type=date],input[type=time]{font:inherit}
 .wa.off{border-color:var(--line-2);color:var(--ink-3);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--surface-3) 6px 12px)}
 #wAvail{overflow-x:auto}
 .pstate{font-size:.93rem;color:var(--ink-2)}
+.pvtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.pvtop .pstate{flex:1 1 260px;min-width:0}
+.pvref{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px 10px}
+#pvRefresh .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pvRefresh.busy .i{animation:spin .8s linear infinite}
+.pvnote{font-size:.84rem;color:var(--ink-3)}
+.pvnote.ok{color:var(--good);font-weight:600}
+.pvnote.err{color:var(--warn);font-weight:600}
+@media (prefers-reduced-motion:reduce){#pvRefresh.busy .i{animation:none}}
+@media (max-width:560px){.pvref{justify-content:flex-start;flex:1 1 100%}}
 .pstate b{color:var(--ink)}
 .pdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:7px;vertical-align:1px}
 .pstate.closed .pdot{background:var(--ink-3)}
@@ -1064,14 +1074,16 @@ input[type=date],input[type=time]{font:inherit}
       <div class="pbtns"><button class="btn primary" type="submit" id="pSave">Umfrage erstellen</button><button type="button" class="btn" id="pCancel" hidden>Abbrechen</button></div>
     </form>
     <div id="pollView" hidden>
-      <div class="pstate" id="pvState"></div>
+      <div class="pvtop"><div class="pstate" id="pvState"></div>
+        <div class="pvref"><button type="button" class="btn small" id="pvRefresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg><span>Antworten aktualisieren</span></button>
+        <span class="pvnote" id="pvRefNote" role="status" aria-live="polite"></span></div></div>
       <div class="plink"><label class="sr" for="pvLink">Link für die Eltern</label><input type="text" id="pvLink" readonly>
         <button type="button" class="btn small primary" id="pvCopy"><span>Link kopieren</span></button>
         <a class="btn small" id="pvMail" href="#">Per E-Mail</a>
         <a class="btn small" id="pvOpen" href="#" target="_blank" rel="noopener">Ansehen</a></div>
       <p class="hint" id="pvHint">Diesen Link den Teilnehmenden schicken. Jede neue Antwort erscheint hier automatisch, und die Verteilung passt sich an. Was du einstellst (Gruppen, Schwierigkeitsgrad, Stecknadeln, weggelassene Tage), bleibt dabei erhalten.</p>
       <p class="hint" id="pvStaffHint">Sind Fachpersonen (SHP, Logopädie, DaZ …) bei einzelnen Gesprächen dabei? Schick ihnen denselben Link. Hat eine geantwortet, wählst du sie unter <button type="button" class="linkbtn" id="pvStaffBtn">Fachpersonen am Gespräch</button> aus.</p>
-      <div class="pbtns"><button type="button" class="btn small" id="pvEdit">Umfrage bearbeiten</button><button type="button" class="btn small" id="pvToggle">Umfrage schliessen</button><button type="button" class="btn small quiet" id="pvRefresh">Aktualisieren</button></div>
+      <div class="pbtns"><button type="button" class="btn small" id="pvEdit">Umfrage bearbeiten</button><button type="button" class="btn small" id="pvToggle">Umfrage schliessen</button></div>
       <details class="hardbox pcomments" id="pvComments" hidden><summary>Bemerkungen der Eltern <span class="hcount" id="pvCcount"></span></summary><ul id="pvClist"></ul></details>
     </div>
   </div>
@@ -5678,7 +5690,28 @@ function renderPollView(){
 $('#pvCopy').addEventListener('click', function(){ var b = this; copyText($('#pvLink').value).then(function(){ flash(b, '✓ Kopiert'); }, function(){ $('#pvLink').select(); flash(b, 'Bitte von Hand kopieren'); }); });
 $('#pvLink').addEventListener('focus', function(){ this.select(); });
 $('#pvEdit').addEventListener('click', function(){ poll.editing = true; poll.ed = null; renderSource(); $('#pTitle').focus(); });
-$('#pvRefresh').addEventListener('click', function(){ refreshPoll(true); });
+/* von Hand aktualisieren: neue und geänderte Antworten nennen */
+$('#pvRefresh').addEventListener('click', async function(){
+  var b = this, nt = $('#pvRefNote'), lab = b.querySelector('span'), P = poll.row;
+  if (!P || b.classList.contains('busy')) return;
+  var before = {};
+  poll.resp.forEach(function(x){ before[x.id] = x.updated_at; });
+  b.classList.add('busy'); b.setAttribute('aria-busy', 'true'); lab.textContent = 'Wird aktualisiert …';
+  nt.className = 'pvnote'; nt.textContent = '';
+  var t0 = Date.now();
+  while (poll.busy) await new Promise(function(r){ setTimeout(r, 100); });   // läuft gerade die automatische Aktualisierung
+  await refreshPoll(true);
+  var wait = 450 - (Date.now() - t0); if (wait > 0) await new Promise(function(r){ setTimeout(r, wait); });
+  b.classList.remove('busy'); b.removeAttribute('aria-busy'); lab.textContent = 'Antworten aktualisieren';
+  if (poll.row !== P) return;
+  if (poll.err){ nt.className = 'pvnote err'; nt.textContent = 'Aktualisieren ging nicht. Bitte nochmals versuchen.'; return; }
+  var neu = poll.resp.filter(function(x){ return !(x.id in before); }), chg = poll.resp.filter(function(x){ return x.id in before && before[x.id] !== x.updated_at; });
+  var tm = fmt(new Date(), { hour: '2-digit', minute: '2-digit' }), bits = [];
+  if (neu.length) bits.push(neu.length === 1 ? '1 neue Antwort (' + clean(neu[0].name) + ')' : neu.length + ' neue Antworten');
+  if (chg.length) bits.push(chg.length === 1 ? '1 Antwort geändert (' + clean(chg[0].name) + ')' : chg.length + ' Antworten geändert');
+  nt.className = 'pvnote ok';
+  nt.textContent = '✓ ' + (bits.length ? bits.join(', ') : 'Keine neuen Antworten') + ' · ' + tm;
+});
 $('#pvStaffBtn').addEventListener('click', function(){ var b = $('#staffBox'); b.open = true; b.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function(){ ($('#staffConv').hidden ? $('#sName') : $('#sConv')).focus({ preventScroll: true }); }, 350); });
 $('#pvToggle').addEventListener('click', async function(){
   var P = poll.row, b = this;
@@ -5765,7 +5798,7 @@ async function pollLoad(sl){
   await refreshPoll(true);
   pollTick();
 }
-function pollReset(){ clearTimeout(poll.timer); poll.row = null; poll.resp = []; poll.src = ''; poll.at = 0; poll.err = ''; poll.news = []; poll.ed = null; poll.editing = false; poll.loading = false; }
+function pollReset(){ $('#pvRefNote').textContent = ''; clearTimeout(poll.timer); poll.row = null; poll.resp = []; poll.src = ''; poll.at = 0; poll.err = ''; poll.news = []; poll.ed = null; poll.editing = false; poll.loading = false; }
 /* Name in der Tabelle geändert: auch in der Umfrage ändern, damit die Familie ihn beim Ändern ihrer Antwort sieht */
 async function pollRename(p, name){
   var sl = acct.slot, r = await pdb('poll_responses').update({ name: name.slice(0, 120) }).eq('id', p.resp).select('id,updated_at');

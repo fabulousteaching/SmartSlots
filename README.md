@@ -15,7 +15,7 @@
 - die Antworten der Eltern bleiben unverändert; in der Übersicht legt man per Antippen fest, welchen Termin eine Familie bekommt, und SmartSlots verteilt die anderen darum herum (oder sagt, warum es nicht geht)
 - einzelne Termine oder ganze Tage lassen sich nachträglich ausblenden, wenn etwas dazwischenkommt; die Antworten bleiben gespeichert, und einblenden geht jederzeit
 
-Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an. Fachpersonen füllen dieselbe Umfrage aus; danach wählt man ihre Antwort aus und teilt sie den Gesprächen zu. Die Eltern geben unter «Angaben Erziehungsberechtigte» ihren eigenen Vor- und Nachnamen an.
+Bei einer eigenen Umfrage erscheint jede neue Antwort automatisch, und die Verteilung passt sich an; «Antworten aktualisieren» holt sie sofort und sagt, was neu oder geändert ist. Fachpersonen füllen dieselbe Umfrage aus; danach wählt man ihre Antwort aus und teilt sie den Gesprächen zu. Die Eltern geben unter «Angaben Erziehungsberechtigte» ihren eigenen Vor- und Nachnamen an.
 
 **Wochenplan (Stundenplan):** Für wiederkehrende Lektionen, z. B. Logopädie oder andere Förderlektionen. Die Planende legt Wochentage und Lektionen fest und sperrt, was ihr nicht passt. Die Lehrpersonen geben über den Link an, welche Lektionen passen (passt / wenn's sein muss / passt nicht) und wie viele ihre Klasse braucht. SmartSlots erstellt daraus den Plan; Lektionen verschiedener Klassen lassen sich per Drag & Drop zusammenlegen.
 
