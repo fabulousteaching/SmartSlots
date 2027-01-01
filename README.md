@@ -9,11 +9,12 @@
 - anspruchsvolle Gespräche folgen nach Möglichkeit nicht direkt aufeinander
 - Fachpersonen (z. B. SHP, Logopädie, DaZ) lassen sich einzelnen Gesprächen zuteilen: Diese Gespräche liegen dann nur dort, wo Familie, Lehrperson und Fachperson können, und für die Fachperson möglichst an einem Tag und direkt nacheinander
 - sind alle eingeteilt, gibt es für jede Familie eine fertige Nachricht mit Datum, Zeit und Ort (per Sie oder Du), zum Herunterladen oder Kopieren
-- die Verteilung gibt es als Liste oder als Wochenansicht (Tage nebeneinander, Viertelstunden untereinander) und als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender
+- die Verteilung gibt es als Übersicht, Tabelle der Antworten, Liste oder Wochenansicht (Tage nebeneinander, Viertelstunden untereinander) und als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender
 - die Termine einer eigenen Umfrage lassen sich als Liste erfassen (mit Pfeilen im 5-Minuten-Takt, Termin dazwischen einfügen, Tag duplizieren) oder in einer Wochenansicht mit der Maus aufziehen
 - in einer eigenen Umfrage lässt sich festlegen, wie viele Termine mindestens passen müssen, bevor die Eltern ihre Antwort senden können
 - die Eltern haken nur an, was passt («Passt», falls erlaubt «Wenn nötig»); Termine ohne Haken gelten als «passt nicht»
-- Übersicht aller Termine: Familien per Ziehen (oder Antippen) auf einen anderen freien Termin verschieben oder tauschen; die Verteilung bleibt stabil, nur das Nötige ändert sich («Alles neu verteilen» verteilt von Grund auf)
+- Übersicht aller Termine auf einem Screen: Familien per Ziehen (oder Antippen) auf einen anderen freien Termin verschieben oder tauschen, freien Termin antippen zeigt im Pop-up, wer dort könnte, Termine oder Tage lassen sich sperren; die Verteilung bleibt stabil, nur das Nötige ändert sich
+- «Optimal verteilen» verteilt alles Nicht-Festgelegte neu und möglichst gut und zeigt vorher, was es bringt; unter «Feinjustieren»: möglichst wenige Tage oder gleichmässig auf die Tage
 - die Antworten der Eltern bleiben unverändert; in der Übersicht legt man per Antippen fest, welchen Termin eine Familie bekommt, und SmartSlots verteilt die anderen darum herum (oder sagt, warum es nicht geht)
 - einzelne Termine oder ganze Tage lassen sich nachträglich ausblenden, wenn etwas dazwischenkommt; die Antworten bleiben gespeichert, und einblenden geht jederzeit
 
