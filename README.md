@@ -13,6 +13,7 @@
 - die Termine einer eigenen Umfrage lassen sich als Liste erfassen (mit Pfeilen im 5-Minuten-Takt, Termin dazwischen einfügen, Tag duplizieren) oder in einer Wochenansicht mit der Maus aufziehen
 - in einer eigenen Umfrage lässt sich festlegen, wie viele Termine mindestens passen müssen, bevor die Eltern ihre Antwort senden können
 - die Eltern haken nur an, was passt («Passt», falls erlaubt «Wenn nötig»); Termine ohne Haken gelten als «passt nicht»
+- Übersicht aller Termine: Familien per Ziehen (oder Antippen) auf einen anderen freien Termin verschieben oder tauschen; die Verteilung bleibt stabil, nur das Nötige ändert sich («Alles neu verteilen» verteilt von Grund auf)
 - die Antworten der Eltern bleiben unverändert; in der Übersicht legt man per Antippen fest, welchen Termin eine Familie bekommt, und SmartSlots verteilt die anderen darum herum (oder sagt, warum es nicht geht)
 - einzelne Termine oder ganze Tage lassen sich nachträglich ausblenden, wenn etwas dazwischenkommt; die Antworten bleiben gespeichert, und einblenden geht jederzeit
 

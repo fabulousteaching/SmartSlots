@@ -143,6 +143,47 @@ input[type=checkbox]{accent-color:var(--primary)}
 .spacer{flex:1}
 .mode-hint{margin:-4px 0 12px;font-size:.86rem;color:var(--ink-3)}
 .plan{display:grid;gap:12px}
+/* Übersicht: alle Termine, Familien verschieben (ziehen oder antippen und Ziel antippen) */
+.stablenote{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-items:start}
+.bday{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.bday h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;padding:8px 10px;font-size:.86rem;font-weight:650;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.bday h3 span{font-weight:500;color:var(--ink-3);font-size:.76rem;white-space:nowrap}
+.bday ol{list-style:none;margin:0;padding:4px}
+.bs{display:flex;align-items:center;gap:6px;min-height:38px;padding:3px 5px;border-radius:8px}
+.bs + .bs{margin-top:2px}
+.bt{flex:none;width:5.6em;font-size:.74rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.bfree{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:30px;padding:0 6px;border:1px dashed var(--line-2);border-radius:7px;background:transparent;font:inherit;font-size:.78rem;color:var(--ink-3);text-align:left;cursor:pointer}
+.bfree i{font-style:normal;margin-left:auto;font-size:.72rem;color:var(--ink-2);white-space:nowrap}
+.bw{flex:1;min-width:0;display:flex;align-items:center;gap:4px;min-height:30px;padding:2px 8px;border:1px solid var(--good-line);border-radius:7px;background:var(--yes-bg);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;text-align:left;cursor:grab;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.bw .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bw .pi{flex:none;font-size:.72rem}
+.bw.mb{background:var(--maybe-bg);border-color:var(--maybe)}
+.bw.hard .n::after{content:' ●';color:var(--hard);font-size:.7em}
+.bw.bpin{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bw.out{background:var(--warn-bg);border-color:var(--warn-line)}
+.bw.sel{outline:3px solid var(--accent);outline-offset:1px}
+.bw.dragsrc{opacity:.35}
+.bghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;width:200px;box-shadow:var(--shadow);opacity:.96;cursor:grabbing}
+.btray{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--warn-line);border-radius:12px;background:var(--warn-bg);font-size:.86rem}
+.btray .bw{flex:0 1 auto;max-width:240px}
+.bh{flex:none;display:none;font-size:.7rem;font-weight:700;white-space:nowrap}
+.board.picking .bh{display:inline}
+.board.picking .bs{cursor:pointer}
+.board.picking .bs.t-y{background:var(--yes-bg);box-shadow:inset 0 0 0 2px var(--yes)}
+.board.picking .bs.t-y .bh{color:var(--yes)}
+.board.picking .bs.t-m{background:var(--maybe-bg);box-shadow:inset 0 0 0 2px var(--maybe)}
+.board.picking .bs.t-m .bh{color:var(--maybe)}
+.board.picking .bs.t-swap{box-shadow:inset 0 0 0 2px var(--accent)}
+.board.picking .bs.t-swap .bh,.board.picking .bs.t-bump .bh{color:var(--accent)}
+.board.picking .bs.t-bump{box-shadow:inset 0 0 0 2px var(--accent-line)}
+.board.picking .bs.t-no,.board.picking .bs.t-lock{opacity:.4}
+.board.picking .bs.t-cur{box-shadow:inset 0 0 0 2px var(--ink-3)}
+.bs.over{outline:3px solid var(--accent);outline-offset:-1px}
+.movemsg .muted{font-weight:400;color:var(--ink-3);font-size:.9em}
+.movemsg{position:sticky;bottom:12px;z-index:6;box-shadow:var(--shadow)}
+.movemsg .mvc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (max-width:640px){.board{grid-template-columns:1fr}}
 /* Wochenansicht (Verteilung und Erfassen): eine Viertelstunde = 28px */
 .wk{display:grid;gap:8px;min-width:0}
 .wkh{font-size:.98rem;font-weight:650;margin:4px 0 0}
@@ -1129,7 +1170,7 @@ input[type=date],input[type=time]{font:inherit}
   <p class="note" id="summaryNote" hidden></p>
   <div class="missing" id="missing" hidden></div>
   <div class="tools">
-    <div class="seg" id="planView" role="group" aria-label="Ansicht der Verteilung"><button type="button" data-v="list" aria-pressed="true">Liste</button><button type="button" data-v="week" aria-pressed="false">Woche</button></div>
+    <div class="seg" id="planView" role="group" aria-label="Ansicht der Verteilung"><button type="button" data-v="board" aria-pressed="false">Übersicht</button><button type="button" data-v="list" aria-pressed="true">Liste</button><button type="button" data-v="week" aria-pressed="false">Woche</button></div>
     <label class="check"><input type="checkbox" id="showFree"> freie Termine zeigen</label>
     <span class="spacer"></span>
     <button class="btn small" type="button" id="copyBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Liste kopieren</span></button>
@@ -1189,8 +1230,11 @@ input[type=date],input[type=time]{font:inherit}
     <div class="sknown" id="staffKnown" hidden></div>
     <p class="hmsg" id="staffMsg" role="status" aria-live="polite" hidden></p>
   </details>
+  <p class="note stablenote" id="planStable" hidden><span id="planStableTxt"></span> <button type="button" class="linkbtn" id="planReset">Alles neu verteilen</button></p>
+  <p class="hint" id="boardHelp" hidden></p>
   <div class="plan" id="plan"></div>
-  <p class="hint">Mit der Stecknadel hältst du eine Familie an ihrem Termin fest. So bleibt der Termin auch dann, wenn später neue Antworten dazukommen.</p>
+  <div class="amsg movemsg" id="moveMsg" role="status" aria-live="polite" hidden></div>
+  <p class="hint" id="planPinHint">Mit der Stecknadel hältst du eine Familie an ihrem Termin fest. So bleibt der Termin auch dann, wenn später neue Antworten dazukommen.</p>
 </section>
 
 <section class="card" id="stepGrid" aria-labelledby="hGrid" hidden>
@@ -1599,7 +1643,11 @@ function carryOver(old, s){
     }
     var pj = old.pins[op.id] != null ? old.slots.map(function(x){ return x.id; }).indexOf(old.pins[op.id]) : -1;
     if (np && pj >= 0 && map[pj] >= 0) s.pins[np.id] = s.slots[map[pj]].id;
+    /* die bisherige Verteilung bleibt die Grundlage (stabil) */
+    var bj = old.base && old.base[op.id] != null ? old.slots.map(function(x){ return x.id; }).indexOf(old.base[op.id]) : -1;
+    if (np && bj >= 0 && map[bj] >= 0) (s.base = s.base || {})[np.id] = s.slots[map[bj]].id;
   });
+  if (old.base && !s.base) s.base = {};
 }
 /* Fachpersonen (SHP, Logopädie, DaZ …) sind Einträge mit «staff»: Sie bekommen keinen eigenen Termin, aber ihre Antworten
    gelten für jedes Gespräch, bei dem sie dabei sind. Eine Familie nennt in «with» die Fachpersonen (deren pkey), die dabei sind.
@@ -1627,7 +1675,7 @@ var COST = { day: 1e6, adj: 50, gap: 30, rank: 0.01, sday: 60, swait: 8 };
 var solveMemo = { key: '', res: null };
 function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function solve(s){
-  var key = JSON.stringify([s.useMaybe, s.pins, s.slots.map(function(x){ return [x.id, x.on, dayKey(x), x.time]; }), s.people.map(function(p){ return [p.id, p.on, p.ans, p.group || 0, p.hard ? 1 : 0, p.staff ? pkey(p) : 0, p.with || 0]; })]);
+  var key = JSON.stringify([s.useMaybe, s.pins, s.base || null, s.slots.map(function(x){ return [x.id, x.on, dayKey(x), x.time]; }), s.people.map(function(p){ return [p.id, p.on, p.ans, p.group || 0, p.hard ? 1 : 0, p.staff ? pkey(p) : 0, p.with || 0]; })]);
   if (solveMemo.key === key) return solveMemo.res;
   var res = solveNow(s);
   solveMemo = { key: key, res: res };
@@ -1669,6 +1717,14 @@ function solveNow(s){
   for (i = 0; i < P; i++){ slotOf.push(-1); pinned.push(false); }
   for (j = 0; j < T; j++){ load.push(0); hl.push(0); idx[s.slots[j].id] = j; }
   function usable(i, j){ var v = units[i].ans[j]; return s.slots[j].on && (v === Y || (v === M && s.useMaybe)); }
+  /* Stabil: Gibt es schon eine Verteilung (s.base: Familie → Termin), bleibt sie, so weit es geht. Nach einer Änderung
+     (festlegen, verschieben, neue Antwort) wird nur umgeteilt, was muss: zuerst so viele mit Termin wie möglich,
+     dann so wenige Verschiebungen wie möglich. Neue und verdrängte Einheiten werden danach gut eingepasst. */
+  var stable = !!(s.base && typeof s.base === 'object'), prev = units.map(function(u){
+    if (!stable) return -1;
+    for (var m = 0; m < u.members.length; m++){ var id = s.base[s.people[u.members[m]].id]; if (id != null && idx[id] != null) return idx[id]; }
+    return -1;
+  });
   /* festgehalten: der Termin eines Mitglieds, wenn er für die ganze Einheit passt */
   units.forEach(function(u, x){
     for (var m = 0; m < u.members.length; m++){
@@ -1695,12 +1751,12 @@ function solveNow(s){
 
   /* grösste Zuteilung, wenig «wenn nötig», frühe Termine (kürzeste Wege nacheinander) */
   function flow(allowed){
-    var S = 0, Z = 1 + P + T, G = [], BIG = (T + 1) * (P + 1) + 1, own = slotOf.slice(), n = 0;
+    var S = 0, Z = 1 + P + T, G = [], BIG = (T + 1) * (P + 1) + 1, own = slotOf.slice(), n = 0, MOVE = stable ? (BIG + T + 1) * (P + 1) : 0;
     for (var v = 0; v <= Z; v++) G.push([]);
     function edge(a, b, c, w){ G[a].push({ to: b, cap: c, cost: w, rev: G[b].length }); G[b].push({ to: a, cap: 0, cost: -w, rev: G[a].length - 1 }); }
     free.forEach(function(i){
       edge(S, 1 + i, 1, 0);
-      acc[i].forEach(function(j){ if (inside(allowed, j)) edge(1 + i, 1 + P + j, 1, (units[i].ans[j] === M ? BIG : 0) + rank[j]); });
+      acc[i].forEach(function(j){ if (inside(allowed, j)) edge(1 + i, 1 + P + j, 1, (prev[i] >= 0 && j !== prev[i] ? MOVE : 0) + (units[i].ans[j] === M ? BIG : 0) + rank[j]); });
     });
     for (var j = 0; j < T; j++) if (s.slots[j].on && cap > load[j] && inside(allowed, j)) edge(1 + P + j, Z, cap - load[j], 0);
     for (;;){
@@ -1746,8 +1802,11 @@ function solveNow(s){
   function fits(allowed, need){ return fitCount(allowed) >= need; }
 
   var all = flow(null), K = all.n, cands = [{ allowed: null, start: all.own }];
-  /* mit möglichst wenigen Tagen auskommen */
-  if (K && D > 1 && D <= 12){
+  /* stabil: wer an seinem bisherigen Termin bleibt, bleibt dort; eingepasst werden nur Neue und Verdrängte */
+  var softOf = {};
+  if (stable) free.forEach(function(i){ if (all.own[i] >= 0 && all.own[i] === prev[i]) softOf[i] = true; });
+  /* mit möglichst wenigen Tagen auskommen (nur beim ersten Verteilen) */
+  if (!stable && K && D > 1 && D <= 12){
     var must = {};
     slotOf.forEach(function(j){ if (j >= 0 && dayOf[j] >= 0) must[dayOf[j]] = true; });
     var found = [];
@@ -1765,7 +1824,7 @@ function solveNow(s){
       })(0, []);
     }
     found.forEach(function(allowed){ var f = flow(allowed); if (f.n === K) cands.push({ allowed: allowed, start: f.own }); });
-  } else if (K && D > 12){
+  } else if (!stable && K && D > 12){
     var keep = {}, use = days.map(function(q, d){ return { d: d, n: free.reduce(function(a, i){ return a + q.filter(function(j){ return acc[i].indexOf(j) >= 0; }).length; }, 0) }; });
     days.forEach(function(q, d){ keep[d] = true; });
     slotOf.forEach(function(j){ if (j >= 0 && dayOf[j] >= 0) keep[dayOf[j]] = 'pin'; });
@@ -1773,11 +1832,12 @@ function solveNow(s){
     var fk = flow(keep);
     if (fk.n === K) cands.push({ allowed: keep, start: fk.own });
   }
-  var proven = !!K && D > 1 && D <= 12;
+  var proven = !stable && !!K && D > 1 && D <= 12;
 
   function anneal(c, seed){
     var own = c.start.slice(), ld = load.slice(), hd = hl.slice(), occ = s.slots.map(function(){ return []; }), ok = [], opts = [];
-    var mv = free.filter(function(i){ return own[i] >= 0; }), outs = [];
+    var mv = free.filter(function(i){ return own[i] >= 0 && !softOf[i]; }), outs = [];
+    free.forEach(function(i){ if (softOf[i]){ ld[own[i]]++; if (units[i].hard) hd[own[i]]++; } });   // bleiben, wo sie sind
     mv.forEach(function(i){ ld[own[i]]++; if (units[i].hard) hd[own[i]]++; occ[own[i]].push(i); });
     for (var i = 0; i < P; i++){
       ok.push({});
@@ -2021,6 +2081,7 @@ function renderAll(){
   if (!on) return;
   if (find){ last = null; renderFind(); return; }
   last = solve(state);
+  keepPlan(last);
   $('#useMaybe').checked = !!state.useMaybe;
   $('#showFree').checked = !!state.showFree;
   renderSummary(last); renderMissing(last); renderPlan(last); renderMeta(); renderGrid(last);
@@ -3619,9 +3680,14 @@ function dayRows(d){
   return out;
 }
 function renderPlan(r){
-  var s = state, h = '', wk = s.planView === 'week';
-  [].forEach.call(document.querySelectorAll('#planView button'), function(b){ b.setAttribute('aria-pressed', String((b.dataset.v === 'week') === wk)); });
-  if (wk) h = renderWeek(r);
+  var s = state, h = '', wk = s.planView === 'week', bo = s.planView === 'board';
+  [].forEach.call(document.querySelectorAll('#planView button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.v === (s.planView || 'list'))); });
+  $('#boardHelp').hidden = !bo;
+  $('#boardHelp').textContent = 'Eine ' + W1() + ' auf einen anderen Termin ziehen (oder antippen und dann den neuen Termin antippen). Grün: kann und ist frei, ⇄: tauschen. Nur diese ' + W1() + ' wird verschoben und festgelegt (📌); alle anderen bleiben, wie sie sind. Freie Termine antippen zeigt, wer dort könnte.';
+  $('#planStable').hidden = !s.base;
+  $('#planStableTxt').textContent = 'Die Verteilung bleibt stabil: Festlegen, Verschieben und neue Antworten ändern nur, was nötig ist.';
+  if (bo) h = renderBoard(r);
+  else if (wk) h = renderWeek(r);
   else {
     r.days.forEach(function(d, k){
       if (!d.used) return;
@@ -3634,9 +3700,144 @@ function renderPlan(r){
     });
   }
   $('#plan').innerHTML = h || '<p class="empty">Noch keine Termine verteilt.</p>';
+  if (bo && mvSel != null) boardMark(mvUnit());
   icsUI(r);
   renderHard(r);
   renderStaff(r);
+}
+
+/* ---------- Stabil: die aktuelle Verteilung merken ----------
+   Sobald von Hand festgelegt oder verschoben wird, gilt die aktuelle Verteilung als Grundlage (state.base: Familie → Termin).
+   Danach ändert der Löser nur, was nötig ist. «Alles neu verteilen» verteilt wieder von Grund auf (Festgelegtes bleibt). */
+function planMap(r){
+  var s = state, b = {};
+  s.people.forEach(function(p, i){ if (!p.staff && p.on && r.slotOf[i] >= 0) b[p.id] = s.slots[r.slotOf[i]].id; });
+  return b;
+}
+function planFreeze(){ if (state && !state.base && last) state.base = planMap(last); }
+function keepPlan(r){ if (!state || !state.base || !r) return; var b = planMap(r); if (JSON.stringify(b) !== JSON.stringify(state.base)) state.base = b; }
+function setPin(u, id){ u.members.forEach(function(i){ var p = state.people[i]; if (id == null) delete state.pins[p.id]; else state.pins[p.id] = id; }); }
+/* was eine Änderung bewirkt hat: wer sonst verschoben wurde, wer keinen Termin mehr hat, welche Tage dazukommen */
+function planEffect(r0, r1, skip){
+  var s = state, moved = [], lost = [], seen = {}, d0 = {}, d1 = {};
+  s.people.forEach(function(p, i){
+    if (p.staff || !p.on || skip[i] || !r0) return;
+    var a = r0.slotOf[i], b = r1.slotOf[i];
+    if (a === b) return;
+    var x = r1.unitOf[i], nm = x >= 0 ? unitName(r1, x) : p.name;
+    if (seen[nm]) return;
+    seen[nm] = true;
+    if (b < 0) lost.push(nm); else moved.push(nm + (a < 0 ? ' bekommt ' : ' → ') + slotLabel(s.slots[b]));
+  });
+  if (r0) r0.slotOf.forEach(function(j){ if (j >= 0) d0[dayKey(s.slots[j])] = s.slots[j].day; });
+  r1.slotOf.forEach(function(j){ if (j >= 0) d1[dayKey(s.slots[j])] = s.slots[j].day; });
+  return { moved: moved, lost: lost, extra: Object.keys(d1).filter(function(k){ return r0 && !(k in d0); }).map(function(k){ return d1[k] || k; }) };
+}
+function effectText(e){
+  return (e.moved.length ? 'Dafür verschoben: ' + e.moved.join('; ') + '. ' : '') + (e.lost.length ? 'Ohne Termin: ' + e.lost.join(', ') + '. ' : '') +
+    (e.extra.length ? 'Neu gebraucht: ' + e.extra.join(', ') + '. ' : '') + (!e.moved.length && !e.lost.length ? 'Alle anderen bleiben, wie sie sind. ' : '');
+}
+var planUndo = null;
+function undoBtn(){ return '<button type="button" class="btn small" data-act="undo">Rückgängig</button>'; }
+function moveMsg(n){ note($('#moveMsg'), n); }
+function doUndo(){
+  if (!planUndo || !state) return;
+  state.pins = planUndo.pins; if (planUndo.base) state.base = planUndo.base; else delete state.base;
+  planUndo = null; mvSel = null;
+  changed();
+  moveMsg(txt('ok', '↶ Rückgängig gemacht.'));
+}
+
+/* ---------- Übersicht: alle Tage nebeneinander, jeder Termin mit der zugeteilten Familie ---------- */
+var mvSel = null, bd = null, bdNoClick = false;   // gewählte Familie (Person-ID), laufendes Ziehen
+function mvUnit(){ if (mvSel == null || !last) return -1; for (var i = 0; i < state.people.length; i++) if (state.people[i].id === mvSel) return last.unitOf[i]; return -1; }
+function bChip(r, x, j){
+  var u = r.units[x], pin = r.uPinned[x], mb = j >= 0 && u.ans[j] === M, nm = unitName(r, x);
+  return '<button type="button" class="bw' + (pin ? ' bpin' : '') + (mb ? ' mb' : '') + (u.hard ? ' hard' : '') + (j < 0 ? ' out' : '') + '" data-u="' + x + '" aria-label="' +
+    esc(nm + (j >= 0 ? ', ' + slotLabel(state.slots[j]) : ', ohne Termin') + (mb ? ', wenn nötig' : '') + (pin ? ', fest' : '') + '. Antippen zum Verschieben') + '"><span class="n">' + esc(nm) + '</span>' + (pin ? '<span class="pi" aria-hidden="true">📌</span>' : '') + '</button>';
+}
+function canAt(r, x, j){ var v = r.units[x].ans[j]; return state.slots[j].on && (v === Y || (v === M && state.useMaybe)); }
+function renderBoard(r){
+  var s = state, h = '', outs = [];
+  r.units.forEach(function(u, x){ if (r.uSlot[x] < 0) outs.push(x); });
+  if (outs.length) h += '<div class="btray" data-s="-1"><b>Ohne Termin:</b>' + outs.map(function(x){ return bChip(r, x, -1); }).join('') + '</div>';
+  h += '<div class="board">';
+  r.days.forEach(function(d){
+    h += '<section class="bday"><h3>' + esc(dayLabel(d)) + '<span>' + (d.talks ? plural(d.talks, W1(), WN()) : 'frei') + '</span></h3><ol>';
+    d.slots.forEach(function(j){
+      var us = r.holdersU[j], can = us.length ? 0 : r.units.filter(function(u, x){ return canAt(r, x, j); }).length;
+      h += '<li class="bs" data-s="' + j + '"><span class="bt">' + esc(s.slots[j].time || s.slots[j].day) + '</span>' +
+        (us.length ? us.map(function(x){ return bChip(r, x, j); }).join('') : '<button type="button" class="bfree" data-free="' + j + '" aria-label="' + esc(slotLabel(s.slots[j]) + ': frei' + (can ? ', ' + can + ' könnten' : '')) + '">frei' + (can ? '<i>' + can + ' könnte' + (can === 1 ? '' : 'n') + '</i>' : '') + '</button>') +
+        '<span class="bh" aria-hidden="true"></span></li>';
+    });
+    h += '</ol></section>';
+  });
+  return h + '</div>';
+}
+/* wohin eine Einheit könnte: y/m frei, swap tauschen, bump verdrängt eine andere, lock fest vergeben, no kann nicht, cur bisher */
+function targetKind(r, x, j){
+  var a = r.uSlot[x];
+  if (j === a) return 'cur';
+  if (!canAt(r, x, j)) return 'no';
+  var g = r.holdersU[j][0];
+  if (g == null) return r.units[x].ans[j] === Y ? 'y' : 'm';
+  if (r.uPinned[g]) return 'lock';
+  return a >= 0 && canAt(r, g, a) ? 'swap' : 'bump';
+}
+var T_HINT = { y: 'frei', m: 'wenn nötig', swap: '⇄ tauschen', bump: 'besetzt', lock: '📌', no: '', cur: 'bisher' };
+function boardMark(x){
+  var bo = document.querySelector('#plan .board');
+  if (!bo || x < 0) return;
+  bo.classList.add('picking');
+  [].forEach.call(bo.querySelectorAll('.bs'), function(li){
+    var k = targetKind(last, x, +li.dataset.s);
+    li.className = 'bs t-' + k;
+    li.querySelector('.bh').textContent = T_HINT[k];
+  });
+  [].forEach.call(document.querySelectorAll('#plan .bw'), function(c){ c.classList.toggle('sel', +c.dataset.u === x); });
+}
+function boardUnmark(){
+  var bo = document.querySelector('#plan .board');
+  if (bo){ bo.classList.remove('picking'); [].forEach.call(bo.querySelectorAll('.bs'), function(li){ li.className = 'bs'; li.querySelector('.bh').textContent = ''; }); }
+  [].forEach.call(document.querySelectorAll('#plan .bw.sel, #plan .bw.dragsrc'), function(c){ c.classList.remove('sel', 'dragsrc'); });
+  [].forEach.call(document.querySelectorAll('#plan .bs.over'), function(c){ c.classList.remove('over'); });
+}
+function boardPick(x){
+  var r = last, u = r.units[x], nm = unitName(r, x);
+  mvSel = state.people[u.members[0]].id;
+  boardMark(x);
+  var n = r.days.reduce(function(a, d){ return a + d.slots.filter(function(j){ var k = targetKind(r, x, j); return k === 'y' || k === 'm' || k === 'swap'; }).length; }, 0);
+  moveMsg({ kind: '', html: '<p><b>' + esc(nm) + '</b> verschieben: den neuen Termin antippen. ' + (n ? 'Grün umrandet: kann und ist frei, ⇄: tauschen.' : 'Es gibt keinen freien Termin, an dem ' + (u.members.length > 1 ? 'sie können' : 'das geht') + '.') + '</p><div class="mvc">' +
+    (r.uPinned[x] ? '<button type="button" class="btn small" data-act="bunpin" data-u="' + x + '">Festlegung lösen</button>' : '') + '<button type="button" class="btn small" data-act="bcancel">Abbrechen</button></div>' });
+}
+function boardCancel(){ mvSel = null; boardUnmark(); moveMsg(null); }
+function boardDrop(x, j){
+  var r = last, s = state, u = r.units[x], a = r.uSlot[x], k = targetKind(r, x, j), nm = unitName(r, x), X = s.slots[j], g = r.holdersU[j][0];
+  mvSel = null; boardUnmark();
+  if (k === 'cur') return moveMsg(txt('', nm + ' hat diesen Termin schon.'));
+  if (k === 'no') return moveMsg(txt('err', u.ans[j] === M && !s.useMaybe ? nm + ' kann ' + slotLabel(X) + ' nur «wenn nötig», und «Wenn nötig»-Antworten sind ausgeschaltet.' : !X.on ? 'Dieser Termin ist weggelassen.' : nm + ' kann ' + slotLabel(X) + ' nicht' + (r.units[x].sAns && r.units[x].sAns[j] === N ? ' (die Fachperson kann dann nicht).' : ' (nicht angekreuzt).')));
+  if (k === 'lock') return moveMsg(txt('err', 'Diesen Termin hat ' + unitName(r, g) + ' fest (📌). Zuerst dort die Festlegung lösen.'));
+  planUndo = { pins: Object.assign({}, s.pins), base: s.base ? Object.assign({}, s.base) : null };
+  planFreeze();
+  setPin(u, X.id);
+  if (k === 'swap') setPin(r.units[g], s.slots[a].id);
+  changed();
+  var skip = {};
+  u.members.forEach(function(i){ skip[i] = true; });
+  if (k === 'swap') r.units[g].members.forEach(function(i){ skip[i] = true; });
+  var e = planEffect(r, last, skip);
+  var head = k === 'swap' ? '✓ ' + esc(nm) + ' und ' + esc(unitName(r, g)) + ' getauscht: ' + esc(nm) + ' neu ' + esc(slotLabel(X)) + ', ' + esc(unitName(r, g)) + ' neu ' + esc(slotLabel(s.slots[a])) + '. Beide sind fest (📌). '
+    : '✓ ' + esc(nm) + ' neu: ' + esc(slotLabel(X)) + ' (fest 📌). ';
+  moveMsg({ kind: e.lost.length ? 'warn' : 'ok', html: '<p>' + head + esc(effectText(e)) + '</p><div class="mvc">' + undoBtn() + '</div>' });
+}
+/* freien Termin antippen: wer könnte hier? */
+function boardFree(j){
+  var r = last, s = state, list = [];
+  r.units.forEach(function(u, x){ if (canAt(r, x, j) && !r.uPinned[x]) list.push(x); });
+  var pinnedCan = r.units.filter(function(u, x){ return canAt(r, x, j) && r.uPinned[x]; }).length;
+  moveMsg({ kind: '', html: '<p><b>' + esc(slotLabel(s.slots[j])) + '</b> ist frei. ' + (list.length ? 'Könnten hierhin (antippen verschiebt):' : 'Niemand ' + (pinnedCan ? 'ohne Festlegung ' : '') + 'kann zu dieser Zeit.') + '</p><div class="mvc">' +
+    list.map(function(x){ var a = r.uSlot[x]; return '<button type="button" class="btn small" data-act="bto" data-u="' + x + '" data-s="' + j + '">' + esc(unitName(r, x)) + (r.units[x].ans[j] === M ? ' (wenn nötig)' : '') + ' <span class="muted">' + (a >= 0 ? 'bisher ' + esc(s.slots[a].time || s.slots[a].day) : 'ohne Termin') + '</span></button>'; }).join('') +
+    '<button type="button" class="btn small quiet" data-act="bcancel">Schliessen</button></div>' });
 }
 
 /* ---------- Wochenansicht: die Tage nebeneinander, die Zeit in Viertelstunden ----------
@@ -3974,6 +4175,7 @@ function gridPin(i, j){
   if (p.staff) return note(msg, txt('', 'Fachpersonen kommen mit ihren Gesprächen; einen festen Termin legst du bei der Familie fest.'));
   if (!p.on) return note(msg, txt('', nm + ' ist nicht eingeplant. Einschalten geht oben bei «' + (isWk() ? 'Lektionen' : 'Gespräche') + ' einteilen».'));
   var ux = last ? last.unitOf[i] : -1, mem = ux >= 0 ? last.units[ux].members : [i];
+  planFreeze();
   if (s.pins[p.id] === x.id){
     mem.forEach(function(k){ delete s.pins[s.people[k].id]; });
     changed('#grid .c[data-p="' + i + '"][data-s="' + j + '"]');
@@ -3991,21 +4193,19 @@ function gridPin(i, j){
       || (ux >= 0 && r.units[ux].sAns && r.units[ux].sAns[j] === N ? 'Die Fachperson kann zu dieser Zeit nicht.' : mem.length > 1 ? 'Er passt nicht für die ganze Gruppe.' : 'Er passt nicht.');
     return note(msg, { kind: 'err', html: '<p>' + hn + ' kann ' + esc(slotLabel(x)) + ' nicht fest bekommen. ' + why + undo + '</p>' });
   }
-  /* geht auf? Mit und ohne Festlegung vergleichen */
-  var pins0 = Object.assign({}, s.pins); mem.forEach(function(k){ delete pins0[s.people[k].id]; });
-  var r0 = solveNow(Object.assign({}, s, { pins: pins0 }));
-  function missing(rr){ var o = {}; s.people.forEach(function(q, k){ if (q.on && !q.staff && rr.slotOf[k] < 0) o[k] = true; }); return o; }
-  function days(rr){ var o = {}; rr.slotOf.forEach(function(jj){ if (jj >= 0) o[dayKey(s.slots[jj])] = s.slots[jj].day || ''; }); return o; }
-  var m0 = missing(r0), m1 = missing(r), lost = Object.keys(m1).filter(function(k){ return !m0[k]; }).map(function(k){ return esc(s.people[k].name); });
-  var d0 = days(r0), d1 = days(r), extra = Object.keys(d1).filter(function(k){ return !(k in d0); }).map(function(k){ return esc(d1[k] || k); });
-  if (lost.length || extra.length) return note(msg, { kind: 'warn', html: '<p>' + hn + ' bekommt ' + esc(slotLabel(x)) + ' fest. ' +
-    (lost.length ? 'Dafür findet SmartSlots für ' + lost.join(', ') + ' keinen Termin mehr. ' : '') + (extra.length ? 'Es braucht dafür ' + (extra.length === 1 ? 'einen zusätzlichen Tag: ' : 'zusätzliche Tage: ') + extra.join(', ') + '. ' : '') + undo + '</p>' });
-  note(msg, txt('ok', '✓ ' + nm + ' bekommt ' + slotLabel(x) + ' fest. Die anderen sind darum herum verteilt, es geht auf.'));
+  /* was hat sich dadurch sonst geändert? (vorher und nachher vergleichen) */
+  var sk = {}; mem.forEach(function(k){ sk[k] = true; });
+  var ef = planEffect(before, r, sk);
+  if (ef.lost.length || ef.extra.length || ef.moved.length) return note(msg, { kind: ef.lost.length || ef.extra.length ? 'warn' : 'ok', html: '<p>' + (ef.lost.length || ef.extra.length ? '' : '✓ ') + hn + ' bekommt ' + esc(slotLabel(x)) + ' fest. ' +
+    (ef.lost.length ? 'Dafür findet SmartSlots für ' + esc(ef.lost.join(', ')) + ' keinen Termin mehr. ' : '') + (ef.extra.length ? 'Es braucht dafür ' + (ef.extra.length === 1 ? 'einen zusätzlichen Tag: ' : 'zusätzliche Tage: ') + esc(ef.extra.join(', ')) + '. ' : '') +
+    (ef.moved.length ? 'Verschoben: ' + esc(ef.moved.join('; ')) + '. ' : '') + undo + '</p>' });
+  note(msg, txt('ok', '✓ ' + nm + ' bekommt ' + slotLabel(x) + ' fest. Alle anderen bleiben, wie sie sind.'));
 }
 function changed(focusSel, keepGrid){
   save();
   if (keepGrid && state){
     last = solve(state);
+    keepPlan(last);
     renderSummary(last); renderMissing(last); renderPlan(last); renderMeta(); renderMsgBtn();
     [].forEach.call(document.querySelectorAll('#grid .c'), function(b){ b.classList.toggle('pick', last.slotOf[+b.dataset.p] === +b.dataset.s); });
   } else renderAll();
@@ -5761,7 +5961,7 @@ function applyPoll(){
   return true;
 }
 /* nicht mitten in eine Eingabe oder ein Ziehen hinein neu zeichnen */
-function pollBusyUI(){ var a = document.activeElement; return !!drag || !!(a && a.matches && a.matches('#grid input, #stepPlan input')); }
+function pollBusyUI(){ var a = document.activeElement; return !!drag || !!(bd && bd.on) || mvSel != null || !!(a && a.matches && a.matches('#grid input, #stepPlan input')); }
 /* eine Abfrage, die nicht zurückkommt (z. B. iPhone im Hintergrund), darf das Aktualisieren nicht blockieren */
 var POLL_WAIT = 15000;
 function noHang(p, ms){ return Promise.race([p, new Promise(function(res){ setTimeout(function(){ res({ data: null, error: { message: 'Der Server antwortet nicht. Bitte nochmals versuchen.' } }); }, ms); })]); }
@@ -6056,9 +6256,10 @@ $('#showFree').addEventListener('change', function(){ state.showFree = this.chec
 $('#planView').addEventListener('click', function(e){
   var b = e.target.closest('button[data-v]');
   if (!b || !state) return;
-  var v = b.dataset.v === 'week' ? 'week' : 'list';
+  var v = b.dataset.v === 'week' || b.dataset.v === 'board' ? b.dataset.v : 'list';
   if ((state.planView || 'list') === v) return;
-  if (v === 'week') state.planView = v; else delete state.planView;
+  if (v !== 'list') state.planView = v; else delete state.planView;
+  mvSel = null;
   changed();
 });
 $('#icsBtn').addEventListener('click', function(){
@@ -6218,13 +6419,105 @@ $('#summaryNote').addEventListener('click', function(e){
   state.slots.forEach(function(x){ if (dayKey(x) === b.dataset.key) x.on = true; });
   changed();
 });
+/* Übersicht: antippen wählt, Ziel antippen verschiebt; freie Termine zeigen, wer dort könnte */
+$('#plan').addEventListener('click', function(e){
+  if (!state || !last || state.planView !== 'board') return;
+  if (bdNoClick){ bdNoClick = false; return; }
+  var c = e.target.closest('.bw'), li = e.target.closest('.bs'), fr = e.target.closest('.bfree'), cur = mvUnit();
+  if (c && cur >= 0 && +c.dataset.u === cur) return boardCancel();
+  if (cur >= 0 && li) return boardDrop(cur, +li.dataset.s);
+  if (c) return boardPick(+c.dataset.u);
+  if (fr) return boardFree(+fr.dataset.free);
+});
+$('#moveMsg').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-act]');
+  if (!b || !state || !last) return;
+  var a = b.dataset.act;
+  if (a === 'undo') return doUndo();
+  if (a === 'bcancel') return boardCancel();
+  if (a === 'bto') return boardDrop(+b.dataset.u, +b.dataset.s);
+  if (a === 'bunpin'){
+    var x = +b.dataset.u, u = last.units[x], r0 = last;
+    planUndo = { pins: Object.assign({}, state.pins), base: state.base ? Object.assign({}, state.base) : null };
+    planFreeze(); setPin(u, null); mvSel = null;
+    changed();
+    var sk = {}; u.members.forEach(function(i){ sk[i] = true; });
+    moveMsg({ kind: 'ok', html: '<p>✓ Festlegung für ' + esc(unitName(r0, x)) + ' gelöst. Der Termin bleibt, bis eine Änderung ihn braucht. ' + esc(effectText(planEffect(r0, last, sk))) + '</p><div class="mvc">' + undoBtn() + '</div>' });
+  }
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && (mvSel != null || (bd && bd.on))){ if (bd) bdEnd(null); boardCancel(); } });
+/* Ziehen (Maus sofort, Finger nach kurzem Halten, damit man weiterhin scrollen kann) */
+function bdStart(){
+  bd.on = true;
+  var g = bd.el.cloneNode(true); g.classList.add('bghost'); g.classList.remove('sel'); g.removeAttribute('aria-label');
+  document.body.appendChild(g); bd.ghost = g;
+  bd.el.classList.add('dragsrc');
+  boardMark(bd.x);
+  bdMove(bd.lx, bd.ly);
+  if (navigator.vibrate) try { navigator.vibrate(8); } catch (e){}
+}
+function bdMove(x, y){
+  bd.lx = x; bd.ly = y;
+  if (!bd.on) return;
+  bd.ghost.style.transform = 'translate(' + (x + 10) + 'px,' + (y + 10) + 'px)';
+  var el = document.elementFromPoint(x, y), li = el && el.closest('#plan .bs');
+  if (li !== bd.over){ if (bd.over) bd.over.classList.remove('over'); bd.over = li; if (li) li.classList.add('over'); }
+  if (y < 70) window.scrollBy(0, -14); else if (y > window.innerHeight - 70) window.scrollBy(0, 14);
+}
+function bdEnd(drop){
+  var d = bd; bd = null;
+  clearTimeout(d.t);
+  if (d.ghost) d.ghost.remove();
+  if (!d.on) return;
+  bdNoClick = true; setTimeout(function(){ bdNoClick = false; }, d.mouse ? 0 : 350);   // den Klick nach dem Loslassen nicht als Antippen zählen
+  mvSel = null; boardUnmark();
+  if (drop && d.over) boardDrop(d.x, +d.over.dataset.s); else moveMsg(null);
+}
+$('#plan').addEventListener('pointerdown', function(e){
+  var c = e.target.closest('.bw');
+  if (!c || !state || state.planView !== 'board' || e.button > 0 || bd) return;
+  bd = { x: +c.dataset.u, el: c, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, id: e.pointerId, on: false, mouse: e.pointerType === 'mouse' };
+  if (!bd.mouse) bd.t = setTimeout(function(){ if (bd && !bd.on) bdStart(); }, 300);
+});
+document.addEventListener('pointermove', function(e){
+  if (!bd || e.pointerId !== bd.id) return;
+  var far = Math.abs(e.clientX - bd.sx) + Math.abs(e.clientY - bd.sy) > 8;
+  if (!bd.on){
+    if (!far){ bd.lx = e.clientX; bd.ly = e.clientY; return; }
+    if (!bd.mouse){ clearTimeout(bd.t); bd = null; return; }   // Finger bewegt sich: scrollen
+    bd.lx = e.clientX; bd.ly = e.clientY; bdStart();
+  }
+  e.preventDefault();
+  bdMove(e.clientX, e.clientY);
+}, { passive: false });
+document.addEventListener('touchmove', function(e){ if (bd && bd.on){ e.preventDefault(); var t = e.touches[0]; if (t) bdMove(t.clientX, t.clientY); } }, { passive: false });
+document.addEventListener('touchend', function(){ if (bd && bd.on) bdEnd(true); });
+document.addEventListener('touchcancel', function(){ if (bd && bd.on) bdEnd(false); });
+document.addEventListener('pointerup', function(e){ if (bd && e.pointerId === bd.id) bdEnd(true); });
+document.addEventListener('pointercancel', function(e){ if (bd && e.pointerId === bd.id && !bd.on) bdEnd(false); });
+document.addEventListener('contextmenu', function(e){ if (bd || e.target.closest && e.target.closest('#plan .bw')) e.preventDefault(); });
+$('#planReset').addEventListener('click', function(){
+  if (!state || !state.base) return;
+  var np = Object.keys(state.pins).length;
+  if (!confirm('Alle Termine von Grund auf neu verteilen?' + (np ? ' Festgelegte Termine (📌) bleiben.' : '') + ' Dabei können sich viele Termine ändern.')) return;
+  var r0 = last;
+  planUndo = { pins: Object.assign({}, state.pins), base: Object.assign({}, state.base) };
+  delete state.base; mvSel = null;
+  changed();
+  var e = planEffect(r0, last, {});
+  moveMsg({ kind: 'ok', html: '<p>✓ Neu verteilt. ' + (e.moved.length ? plural(e.moved.length, 'Termin hat', 'Termine haben') + ' sich geändert.' : 'Es hat sich nichts geändert.') + '</p><div class="mvc">' + undoBtn() + '</div>' });
+});
 $('#plan').addEventListener('click', function(e){
   var b = e.target.closest('button[data-act="pin"]');
   if (!b) return;
-  var x = +b.dataset.u, u = last.units[x], on = last.uPinned[x], j = last.uSlot[x];
+  var x = +b.dataset.u, u = last.units[x], on = last.uPinned[x], j = last.uSlot[x], r0 = last;
+  planFreeze();
   u.members.forEach(function(i){ var p = state.people[i]; if (on) delete state.pins[p.id]; else if (j >= 0) state.pins[p.id] = state.slots[j].id; });
   var first = state.people[u.members[0]].id;
   changed();
+  var sk = {}; u.members.forEach(function(i){ sk[i] = true; });
+  var ef = planEffect(r0, last, sk);
+  if (ef.moved.length || ef.lost.length) moveMsg(txt('warn', effectText(ef)));
   var nb = null;
   [].forEach.call(document.querySelectorAll('#plan button[data-act="pin"]'), function(btn){ if (!nb && last.units[+btn.dataset.u] && state.people[last.units[+btn.dataset.u].members[0]].id === first) nb = btn; });
   if (nb) nb.focus({ preventScroll: true });
