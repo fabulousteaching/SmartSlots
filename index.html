@@ -186,6 +186,11 @@ input[type=checkbox]{accent-color:var(--primary)}
 /* Verteilung: Statuszeile, Feinjustieren, Export-Menü */
 .planbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .pstate2{flex:1 1 260px;margin:0;font-size:.86rem;color:var(--ink-2)}
+.hist{display:flex;align-items:center;gap:4px}
+.ibtn{width:36px;padding:0}
+.ibtn:disabled{opacity:.4;cursor:default}
+.psaved{min-width:6.5em;margin:0 4px 0 4px;font-size:.78rem;color:var(--ink-3);white-space:nowrap}
+.psaved.ok{color:var(--good)} .psaved.err{color:var(--warn)}
 #planOpt:disabled svg{display:none}
 #planOpt:disabled{opacity:1;background:var(--good-bg);border-color:var(--good-line);color:var(--good);cursor:default}
 .tune{margin:10px 0 0;padding:12px 14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
@@ -196,6 +201,7 @@ input[type=checkbox]{accent-color:var(--primary)}
 .menu{position:relative}
 .menupop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
 .menupop .btn{justify-content:flex-start;border-color:transparent;width:100%}
+.mhead{margin:2px 8px 4px;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--ink-3);text-transform:uppercase}
 .i.chev{width:14px;height:14px;margin-left:-3px}
 #viewHelp{margin:0 0 10px}
 /* Pop-up an der angetippten Stelle */
@@ -450,7 +456,13 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .legend i{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:28px;height:22px;padding:0 5px;border-radius:7px;font-style:normal;font-size:.78rem;font-weight:700}
 .legend i.y{background:var(--yes-bg);color:var(--yes)}
 .legend i.m{background:var(--maybe-bg);color:var(--maybe)}
-.legend i.n{color:var(--line-2)}
+.legend i.n{color:var(--ink-3);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2)}
+.blegend{margin:-2px 0 10px;font-size:.78rem;gap:4px 14px}
+.blegend i{height:20px;min-width:34px;font-weight:600;font-size:.72rem}
+.blegend .bl-w{background:var(--yes-bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--good-line)}
+.blegend .bl-p{box-shadow:inset 0 0 0 2px var(--accent)}
+.blegend .bl-f{color:var(--ink-3);font-weight:400;border:1px dashed var(--line-2)}
+.blegend .bl-x{border:1px dashed var(--line-2);background:repeating-linear-gradient(135deg,var(--surface-2) 0 4px,var(--surface) 4px 8px)}
 .legend i.p{background:var(--yes-bg);color:var(--yes);box-shadow:inset 0 0 0 2px var(--accent)}
 .gridwrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:14px;background:var(--surface);-webkit-overflow-scrolling:touch}
 .grid{border-collapse:separate;border-spacing:0;font-size:.86rem}
@@ -477,7 +489,7 @@ body.dragging,body.dragging *{cursor:grabbing !important;user-select:none}
 .grid .c:hover{background:var(--surface-2)}
 .grid .c.y{background:var(--yes-bg);color:var(--yes);font-weight:700}
 .grid .c.m{background:var(--maybe-bg);color:var(--maybe);font-weight:600}
-.grid .c.n{color:var(--line-2)}
+.grid .c.n{color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line)}
 .grid .c.pick{box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
 .grid .c.pick::after{content:'★';font-size:.72em;color:var(--accent)}
 .grid .c{position:relative}
@@ -923,7 +935,7 @@ input[type=date],input[type=time]{font:inherit}
 @media (prefers-reduced-motion: reduce){ .spin,.prow.pnew,.bw.fl,.bw.mv{animation:none} }
 @media print{
   body{background:#fff;color:#000;font-size:11pt}
-  .lead,#stepLoad,#gridView,.planbar,.tune,.bpop,#viewHelp,.tools,.mode-hint,.hardbox,.foot,.pin,.missing .tip,#stepPlan > .hint,.num,.acct,.slotbar,.guestbar,.savetoast,.msgbox{display:none !important}
+  .lead,#stepLoad,.planbar,.tune,.bpop,#viewHelp,.tools,#gridView .add,#dupes,#gridMsg,#pinWarn,.grid .del,.bpk,.bfree i,.mode-hint,.hardbox,.foot,button.pin,.missing .tip,#stepPlan > .hint,.num,.acct,.slotbar,.guestbar,.savetoast,.msgbox{display:none !important}
   .top{padding:0 0 6px}
   .card{border:0;box-shadow:none;padding:0;margin:8px 0;background:none}
   .kpi,.missing,.dayc{background:none !important;border:1px solid #bbb}
@@ -933,8 +945,20 @@ input[type=date],input[type=time]{font:inherit}
   .wk{break-inside:avoid}
   .wkscroll{overflow:visible;border:1px solid #bbb;border-radius:6px}
   .wkg{min-width:0;grid-template-columns:3em repeat(var(--n),minmax(0,1fr))}
-  .wkc0,.wkhd,.wktm{position:static}
+  .wkc0,.wkhd{position:static}
+  .wktm{position:relative;left:auto}
   .wb,.wl::before,.wkhd,.wkc0{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .board{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+  .bw .n{white-space:normal;overflow:visible;text-overflow:clip}
+  .bday{break-inside:avoid;border-color:#bbb}
+  .bw,.bblk,.bday header,.legend i,.grid .c,.grid .dayh{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bw.sel,.bs.over,.bs.t-y,.bs.t-m,.bs.t-swap{outline:0 !important}
+  .board.picking .bs{opacity:1 !important}
+  .gridwrap{overflow:visible;max-height:none}
+  .grid{font-size:8.5pt}
+  .grid .nm{border:0;background:none;padding:0;font:inherit;font-weight:600;width:auto}
+  .grid th,.grid td{position:static !important}
+  .grid .c{min-width:0;height:22px}
 }
 </style>
 </head>
@@ -1212,6 +1236,11 @@ input[type=date],input[type=time]{font:inherit}
   <div class="missing" id="missing" hidden></div>
   <div class="planbar">
     <p class="pstate2" id="planState"></p>
+    <div class="hist" role="group" aria-label="Änderungen">
+      <button type="button" class="btn small ibtn" id="histUndo" disabled aria-label="Rückgängig" title="Rückgängig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" class="btn small ibtn" id="histRedo" disabled aria-label="Wiederholen" title="Wiederholen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <span class="psaved" id="planSaved" role="status"></span>
+    </div>
     <button type="button" class="btn small" id="tuneBtn" aria-expanded="false" aria-controls="tune"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Feinjustieren</span></button>
     <button type="button" class="btn small primary" id="planOpt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Optimal verteilen</span></button>
   </div>
@@ -1258,10 +1287,11 @@ input[type=date],input[type=time]{font:inherit}
     <span class="spacer"></span>
     <div class="menu"><button type="button" class="btn small" id="expBtn" aria-expanded="false" aria-controls="expMenu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>Export</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
       <div class="menupop" id="expMenu" hidden>
-        <button class="btn small" type="button" id="copyBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Liste kopieren</span></button>
+        <p class="mhead" id="expHead">Übersicht exportieren</p>
+        <button class="btn small" type="button" id="copyBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Als Text kopieren</span></button>
         <button class="btn small" type="button" id="csvBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>Für Excel</span></button>
         <button class="btn small" type="button" id="icsBtn" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><span>Kalender</span></button>
-        <button class="btn small" type="button" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg><span>Drucken</span></button>
+        <button class="btn small" type="button" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg><span>Drucken / PDF</span></button>
       </div></div>
     <button class="btn small" type="button" id="msgBtn" disabled title="Verfügbar, sobald alle einen Termin haben"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Nachrichten</span></button>
   </div>
@@ -1286,12 +1316,15 @@ input[type=date],input[type=time]{font:inherit}
     </div>
   </section>
   <p class="hint" id="viewHelp"></p>
+  <div class="legend blegend" id="boardLegend" aria-hidden="true" hidden>
+    <span><i class="bl-w">Name</i> eingeteilt</span><span><i class="bl-w bl-p">📌</i> festgelegt</span><span><i class="bl-f">frei</i> frei</span><span><i class="bl-x"></i> gesperrt</span>
+  </div>
   <div class="plan" id="plan"></div>
   <div id="gridView" hidden>
     <div class="meta" id="meta"></div>
   <p class="warnline" id="dupes" hidden></p>
   <div class="legend" aria-hidden="true">
-    <span><i class="y">✓</i> Ja</span><span><i class="m">(✓)</i> Wenn nötig</span><span><i class="n">·</i> Nein</span><span><i class="p">✓★</i> zugeteilt</span><span><i class="p pn">✓📌</i> fest</span>
+    <span><i class="y">✓</i> Ja</span><span><i class="m">(✓)</i> Wenn nötig</span><span><i class="n">·</i> Nein (passt nicht)</span><span><i class="p">✓★</i> zugeteilt</span><span><i class="p pn">✓📌</i> fest</span>
   </div>
   <div class="amsg" id="gridMsg" role="status" aria-live="polite" hidden></div>
   <p class="warnline" id="pinWarn" hidden></p>
@@ -1641,9 +1674,11 @@ function setData(d, info){
   /* Bei einer eigenen Umfrage (keep) bleibt immer alles, was von Hand gemacht wurde */
   if (old && (info.keep || samePoll(old, s))){ carryOver(old, s); normalizeDays(s.slots); tidyGroups(s); }
   if (info.pollId){ s.pollId = info.pollId; s.sig = info.sig; }
-  if (!(old && (info.keep || samePoll(old, s)))) gridEdit = null;
+  var same = old && (info.keep || samePoll(old, s));
+  if (!same){ gridEdit = null; hist.past = []; hist.future = []; hist.cur = null; }
   state = s;
-  changed();
+  histLoad = true;
+  try { changed(); } finally { histLoad = false; }
 }
 /* Wird später eine neue Datei derselben Umfrage eingelesen (mindestens die Hälfte der Termine gleich), bleibt, was von Hand
    gemacht wurde: ausgeschaltete Termine und Familien, ergänzte Einträge, Namen, Stecknadeln */
@@ -2156,6 +2191,7 @@ function renderAll(){
     : '<li><b>Auf ein anderes Gespräch ziehen:</b> Die beiden bekommen einen gemeinsamen Termin, z. B. Eltern, die getrennt geantwortet haben. Mit × wird die Gruppe wieder gelöst.</li><li><b>Antippen:</b> wechselt zwischen einfach und anspruchsvoll. Anspruchsvolle Gespräche plant SmartSlots nach Möglichkeit nicht direkt nacheinander.</li>';
   $('#newPerson').placeholder = isWk() ? 'Lektion hinzufügen (z. B. Klasse ohne Antwort)' : 'Familie hinzufügen (z. B. Antwort per Telefon)';
   $('#addPerson button').textContent = '+ ' + W1();
+  if (!inChanged) histSync();
 }
 /* ---------- Terminfindung (ein gemeinsames Datum) ---------- */
 function optDay(x){ var iso = /^\d{4}-\d{2}-\d{2}$/.test(x.dayKey || '') ? x.dayKey : ''; return iso ? dayText(iso) : clean(x.day) || 'Termine'; }
@@ -3741,6 +3777,8 @@ function renderPlan(r){
   $('#showFreeLab').hidden = v !== 'list' && v !== 'week';
   var help = VIEW_HELP[v](), vh = $('#viewHelp');
   vh.hidden = !help; vh.textContent = help;
+  $('#boardLegend').hidden = !bo;
+  $('#expHead').textContent = VIEW_NAME[v] + ' exportieren';
   $('#plan').hidden = gr; $('#gridView').hidden = !gr;
   if (gr){ icsUI(r); renderHard(r); renderStaff(r); renderOpt(); popFollow(); return; }
   if (bo) h = renderBoard(r);
@@ -3766,6 +3804,7 @@ function renderPlan(r){
 }
 /* Ansicht der Verteilung: Übersicht (Standard), Tabelle der Antworten, Liste, Woche */
 var printList = false;
+var VIEW_NAME = { board: 'Übersicht', grid: 'Tabelle', list: 'Liste', week: 'Woche' };
 function viewOf(){ var v = state && state.planView; return v === 'grid' || v === 'list' || v === 'week' ? v : 'board'; }
 var VIEW_HELP = {
   board: function(){ return 'Eine ' + W1() + ' ziehen oder antippen, um sie zu verschieben: Nur sie wird verschoben und festgelegt (📌). Einen freien Termin antippen zeigt, wer dort könnte. Eine Uhrzeit antippen: Termin sperren.'; },
@@ -3805,25 +3844,93 @@ function effectText(e){
   return (e.moved.length ? 'Dafür verschoben: ' + e.moved.join('; ') + '. ' : '') + (e.lost.length ? 'Ohne Termin: ' + e.lost.join(', ') + '. ' : '') +
     (e.extra.length ? 'Neu gebraucht: ' + e.extra.join(', ') + '. ' : '') + (!e.moved.length && !e.lost.length ? 'Alle anderen bleiben, wie sie sind. ' : '');
 }
-var planUndo = null;   // { sn: Stand vorher, at: wo die Meldung erscheint }
-function snap(){ return { pins: Object.assign({}, state.pins), base: state.base ? Object.assign({}, state.base) : null, spread: !!state.spread, off: state.slots.filter(function(x){ return !x.on; }).map(function(x){ return x.id; }) }; }
-function restoreSnap(sn){
-  state.pins = sn.pins;
-  if (sn.base) state.base = sn.base; else delete state.base;
-  if (sn.spread) state.spread = true; else delete state.spread;
-  state.slots.forEach(function(x){ x.on = sn.off.indexOf(x.id) < 0; });
+/* ---------- Verlauf: Rückgängig und Wiederholen über mehrere Schritte ----------
+   Gemerkt werden nur die Entscheidungen zur Verteilung (Festlegungen, Grundlage, gesperrte Termine, Einstellungen,
+   Gruppen, Schwierigkeitsgrad, Fachpersonen, ein-/ausgeschaltete Familien), mit Namen und Termin statt interner Nummern.
+   So bleiben neue Antworten der Eltern beim Zurückgehen erhalten. */
+var hist = { key: null, past: [], future: [], cur: null }, inChanged = false, undoAt = null, histLoad = false;
+function histKey(){ return (acct.slot && acct.slot.id) || (state && (state.pollId || state.source)) || ''; }
+/* eindeutiger Schlüssel je Person (gleiche Namen bekommen #2, #3 …) */
+function histKeys(s){ var n = {}; return s.people.map(function(p){ var k = pkey(p); n[k] = (n[k] || 0) + 1; return n[k] > 1 ? k + '#' + n[k] : k; }); }
+function snapHist(){
+  var s = state, sk = {}, ks = histKeys(s), h = { um: !!s.useMaybe, sp: !!s.spread, off: [], pins: {}, base: s.base ? {} : null, hard: [], grp: {}, wth: {}, pon: [], stf: {} };
+  s.slots.forEach(function(x){ sk[x.id] = okey(x); if (!x.on) h.off.push(okey(x)); });
+  s.people.forEach(function(p, i){
+    var k = ks[i];
+    if (p.staff) h.stf[k] = p.role || '';
+    if (s.pins[p.id] != null && sk[s.pins[p.id]]) h.pins[k] = sk[s.pins[p.id]];
+    if (h.base && s.base[p.id] != null && sk[s.base[p.id]]) h.base[k] = sk[s.base[p.id]];
+    if (p.hard) h.hard.push(k);
+    if (p.group) h.grp[k] = p.group;
+    if (p.with && p.with.length) h.wth[k] = p.with.slice();
+    if (!p.on) h.pon.push(k);
+  });
+  return h;
 }
-function undoFrom(at){ planUndo = { sn: snap(), at: at }; }
-function undoBtn(){ return '<button type="button" class="btn small" data-act="undo">Rückgängig</button>'; }
-function doUndo(){
-  if (!planUndo || !state) return;
-  var at = planUndo.at, r0 = last;
-  restoreSnap(planUndo.sn);
-  planUndo = null; mvSel = null;
-  changed();
+function applyHist(h){
+  var s = state, at = {};
+  s.slots.forEach(function(x){ at[okey(x)] = x; x.on = h.off.indexOf(okey(x)) < 0; });
+  s.useMaybe = h.um;
+  if (h.sp) s.spread = true; else delete s.spread;
+  s.pins = {};
+  if (h.base) s.base = {}; else delete s.base;
+  var ks = histKeys(s);
+  s.people.forEach(function(p, i){
+    var k = ks[i];
+    if (h.stf[k] != null){ p.staff = true; if (h.stf[k]) p.role = h.stf[k]; else delete p.role; }
+    else if (!p.manual){ delete p.staff; delete p.role; }
+    if (h.pins[k] && at[h.pins[k]]) s.pins[p.id] = at[h.pins[k]].id;
+    if (h.base && h.base[k] && at[h.base[k]]) s.base[p.id] = at[h.base[k]].id;
+    if (h.hard.indexOf(k) >= 0) p.hard = true; else delete p.hard;
+    if (h.grp[k]) p.group = h.grp[k]; else delete p.group;
+    if (h.wth[k]) p.with = h.wth[k].slice(); else delete p.with;
+    p.on = h.pon.indexOf(k) < 0;
+  });
+  tidyGroups(s);
+}
+function histReady(){
+  if (!state || isFind() || isPlan()) return false;
+  var k = histKey();
+  if (k !== hist.key) hist = { key: k, past: [], future: [], cur: null };
+  return true;
+}
+/* nach einer Änderung: den vorherigen Stand merken */
+function histRecord(){
+  if (histLoad) return histSync();   // neue Antworten oder neu eingelesen: kein eigener Schritt
+  if (!histReady()) return;
+  var now = snapHist();
+  if (hist.cur && JSON.stringify(now) !== JSON.stringify(hist.cur)){
+    hist.past.push(hist.cur);
+    if (hist.past.length > 60) hist.past.shift();
+    hist.future = [];
+  }
+  hist.cur = now; histUI();
+}
+/* ohne neuen Schritt: nach neuen Antworten, Laden, automatischem Festhalten */
+function histSync(){ if (histReady()){ hist.cur = snapHist(); histUI(); } }
+function histUI(){
+  var u = $('#histUndo'), r = $('#histRedo');
+  u.disabled = !hist.past.length; r.disabled = !hist.future.length;
+  u.title = hist.past.length ? 'Rückgängig (' + plural(hist.past.length, 'Schritt', 'Schritte') + ' möglich) · Ctrl+Z' : 'Rückgängig: noch nichts geändert';
+  r.title = hist.future.length ? 'Wiederholen (' + plural(hist.future.length, 'Schritt', 'Schritte') + ') · Ctrl+Shift+Z' : 'Wiederholen';
+}
+function histGo(back, at){
+  if (!histReady() || !(back ? hist.past : hist.future).length) return;
+  var r0 = last;
+  (back ? hist.future : hist.past).push(hist.cur);
+  hist.cur = (back ? hist.past : hist.future).pop();
+  applyHist(hist.cur);
+  mvSel = null; popClose();
+  inChanged = true; save(); renderAll(); inChanged = false;
+  hist.cur = snapHist(); histUI();
+  var e = planEffect(r0, last, {});
   markMoved(r0);
-  pop(at, txt('ok', '↶ Rückgängig gemacht.'));
+  pop(at || (back ? '#histUndo' : '#histRedo'), { kind: 'ok', html: '<p>' + (back ? '↶ Rückgängig gemacht.' : '↷ Wiederhergestellt.') + (e.moved.length ? ' ' + esc(e.moved.join('; ')) + '.' : '') + (e.lost.length ? ' Ohne Termin: ' + esc(e.lost.join(', ')) + '.' : '') + '</p>' +
+    '<div class="mvc">' + (hist.past.length ? '<button type="button" class="btn small" data-act="undo">↶ Noch einen Schritt zurück</button>' : '') + (hist.future.length ? '<button type="button" class="btn small" data-act="redo">↷ Wiederholen</button>' : '') + '</div>' });
 }
+function undoFrom(at){ undoAt = at; }
+function undoBtn(){ return '<button type="button" class="btn small" data-act="undo">Rückgängig</button>'; }
+function doUndo(){ var at = undoAt; undoAt = null; histGo(true, at && document.querySelector(at) ? at : null); }
 /* nach einer Änderung kurz zeigen, wer sich bewegt hat (main: die absichtlich verschobenen Einheiten) */
 function markMoved(r0, main){
   if (!r0 || !last) return;
@@ -3838,7 +3945,7 @@ function markMoved(r0, main){
   });
 }
 /* Plan geteilt (kopiert, exportiert, Nachrichten): ab jetzt stabil halten */
-function planShared(){ if (state && last && !isFind() && !state.base){ planFreeze(); save(); renderOpt(); } }
+function planShared(){ if (state && last && !isFind() && !state.base){ planFreeze(); save(); renderOpt(); if (hist.cur) hist.cur = snapHist(); } }
 
 /* ---------- Optimal verteilen: von Grund auf, nur Festgelegtes (📌) bleibt ---------- */
 function planStats(r){
@@ -3888,7 +3995,7 @@ function planOptimize(at, prep){
   if (prep) prep();
   delete state.base; mvSel = null;
   changed();
-  if (had){ planFreeze(); save(); renderOpt(); }
+  if (had){ planFreeze(); save(); renderOpt(); if (hist.cur) hist.cur = snapHist(); }
   var e = planEffect(r0, last, {});
   markMoved(r0);
   return { e: e, np: np };
@@ -4464,6 +4571,7 @@ function gridPin(i, j){
   note(msg, txt('ok', '✓ ' + nm + ' bekommt ' + slotLabel(x) + ' fest. Alle anderen bleiben, wie sie sind.'));
 }
 function changed(focusSel, keepGrid){
+  inChanged = true;
   save();
   if (keepGrid && state){
     last = solve(state);
@@ -4471,6 +4579,8 @@ function changed(focusSel, keepGrid){
     renderSummary(last); renderMissing(last); renderPlan(last); renderMeta(); renderMsgBtn();
     [].forEach.call(document.querySelectorAll('#grid .c'), function(b){ b.classList.toggle('pick', last.slotOf[+b.dataset.p] === +b.dataset.s); });
   } else renderAll();
+  inChanged = false;
+  histRecord();
   if (focusSel){ var el = document.querySelector(focusSel); if (el) try { el.focus({ preventScroll: true }); } catch (e){ el.focus(); } }
 }
 
@@ -4491,6 +4601,62 @@ function planText(){
   }
   if (r.missing.length){ out.push(''); out.push('Ohne Termin: ' + r.missing.map(function(m){ return unitName(r, m.u); }).join(', ')); }
   return out.join('\n');
+}
+/* ---------- Export der gerade offenen Ansicht ---------- */
+function unitsAt(r){ var o = {}; r.units.forEach(function(u, x){ var j = r.uSlot[x]; if (j >= 0) (o[j] = o[j] || []).push(x); }); return o; }
+/* Übersicht und Woche: Zeilen = Uhrzeiten, Spalten = Tage (wie auf dem Bildschirm) */
+function matrixRows(all){
+  var s = state, r = last, at = unitsAt(r), groups = dayGroups(s, slotOrder(s)), times = [];
+  if (!all) groups = groups.filter(function(g){ return g.idx.some(function(j){ return at[j]; }); });
+  groups.forEach(function(g){ g.idx.forEach(function(j){ if (times.indexOf(s.slots[j].time) < 0) times.push(s.slots[j].time); }); });
+  times.sort(function(a, b){ return String(a).localeCompare(String(b)); });
+  var rows = [['Zeit'].concat(groups.map(function(g){ return g.day || 'Termine'; }))];
+  times.forEach(function(t){
+    rows.push([t].concat(groups.map(function(g){
+      var j = g.idx.filter(function(k){ return s.slots[k].time === t; })[0];
+      if (j == null) return '';
+      if (at[j]) return at[j].map(function(x){ return unitName(r, x) + (all && r.uPinned[x] ? ' (fest)' : ''); }).join(', ');
+      return all ? (s.slots[j].on ? 'frei' : 'gesperrt') : '';
+    })));
+  });
+  if (r.missing.length) rows.push([], ['Ohne Termin', r.missing.map(function(m){ return unitName(r, m.u); }).join(', ')]);
+  return rows;
+}
+/* Tabelle: alle Antworten, dazu der zugeteilte Termin */
+function gridExportRows(){
+  var s = state, r = last, order = slotOrder(s), A = {}; A[Y] = 'Ja'; A[M] = 'Wenn nötig'; A[N] = 'Nein';
+  var rows = [[W1()].concat(order.map(function(j){ var x = s.slots[j]; return slotLabel(x) + (x.on ? '' : ' (gesperrt)'); }), ['Termin', 'Fest'])];
+  gridRows(s).forEach(function(row){
+    if (row.i == null) return;
+    var p = s.people[row.i], j = r.slotOf[row.i];
+    rows.push([p.name + (p.staff ? ' (' + (p.role || 'Fachperson') + ')' : '') + (p.on ? '' : ' (weggelassen)')]
+      .concat(order.map(function(k){ return A[p.ans[k]] || ''; }), [j >= 0 ? slotLabel(s.slots[j]) : p.staff || !p.on ? '' : 'kein Termin', s.pins[p.id] != null ? 'ja' : '']));
+  });
+  return rows;
+}
+function boardText(){
+  var s = state, r = last, at = unitsAt(r), out = [acct.slot ? acct.slot.name : 'Elterngespräche'];
+  dayGroups(s, slotOrder(s)).forEach(function(g){
+    out.push('', g.day || 'Termine');
+    g.idx.forEach(function(j){
+      var x = s.slots[j];
+      out.push('  ' + x.time + '  ' + (at[j] ? at[j].map(function(u){ return unitName(r, u) + (r.uPinned[u] ? ' 📌' : ''); }).join(', ') : x.on ? 'frei' : 'gesperrt'));
+    });
+  });
+  if (r.missing.length){ out.push(''); out.push('Ohne Termin: ' + r.missing.map(function(m){ return unitName(r, m.u); }).join(', ')); }
+  return out.join('\n');
+}
+function viewText(){
+  var v = viewOf();
+  if (v === 'board') return boardText();
+  if (v === 'grid') return gridExportRows().map(function(row){ return row.join('\t'); }).join('\n');   // Tabulatoren: lässt sich als Tabelle einfügen
+  return planText();
+}
+function viewCSV(){
+  var v = viewOf();
+  if (v === 'list') return planCSV();
+  var rows = v === 'grid' ? gridExportRows() : matrixRows(v === 'board');
+  return '\ufeff' + rows.map(function(row){ return row.map(csvCell).join(';'); }).join('\r\n') + '\r\n';
 }
 function csvCell(v){ v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function planCSV(){
@@ -5320,7 +5486,8 @@ function dbText(e){
 }
 function saveUI(){
   var el = $('#saveState'), toast = $('#saveToast'), p = acct.problem, h = '';
-  if (!acct.slot){ el.innerHTML = ''; toast.hidden = true; return; }
+  var ps = $('#planSaved');
+  if (!acct.slot){ el.innerHTML = ''; toast.hidden = true; ps.textContent = ''; return; }
   if (p === 'conflict') h = '<b>Nicht gespeichert:</b> In einem anderen Fenster wurde inzwischen gespeichert.</span><button type="button" class="btn small" data-act="theirs">Diesen Stand laden</button><button type="button" class="btn small" data-act="mine">Meinen Stand behalten</button>';
   else if (p === 'gone') h = '<b>Dieser SmartSlot wurde gelöscht.</b></span><button type="button" class="btn small" data-act="resave">Neu speichern</button>';
   else if (p === 'error') h = '<b>Nicht gespeichert.</b> ' + esc(acct.errText) + '</span><button type="button" class="btn small" data-act="retry">Erneut versuchen</button>';
@@ -5337,6 +5504,8 @@ function saveUI(){
     el.className = 'saved ok';
     el.textContent = '✓ Gespeichert';
   }
+  ps.className = 'psaved' + (p ? ' err' : acct.dirty || acct.saving ? '' : ' ok');
+  ps.textContent = p ? '⚠ nicht gespeichert' : acct.dirty || acct.saving ? 'speichert …' : '✓ gespeichert';
 }
 $('#saveToast').addEventListener('click', async function(e){
   var b = e.target.closest('button[data-act]'), sl = acct.slot;
@@ -6705,6 +6874,7 @@ $('#bPop').addEventListener('click', function(e){
   var a = b.dataset.act;
   if (a === 'pclose') return popClose();
   if (a === 'undo') return doUndo();
+  if (a === 'redo') return histGo(false);
   if (a === 'bcancel') return boardCancel();
   if (a === 'bto') return boardDrop(+b.dataset.u, +b.dataset.s);
   if (a === 'bunpin' || a === 'bpin') return boardPin(+b.dataset.u, a === 'bpin');
@@ -6791,6 +6961,16 @@ $('#dayMode').addEventListener('click', function(e){
   var per = last.days.map(function(d){ return d.talks; });
   pop('#dayMode', { kind: 'ok', html: '<p>✓ ' + (even ? 'Gleichmässig verteilt: ' + per.join(' / ') + ' je Tag.' : 'Auf möglichst wenige Tage verteilt: ' + plural(last.nDays, 'Tag', 'Tage') + '.') + (o.np ? ' Festgelegte Termine (📌) sind geblieben.' : '') + '</p><div class="mvc">' + undoBtn() + '</div>' });
 });
+$('#histUndo').addEventListener('click', function(){ histGo(true); });
+$('#histRedo').addEventListener('click', function(){ histGo(false); });
+/* Ctrl+Z / Cmd+Z (nicht in Eingabefeldern, dort bleibt das normale Rückgängig beim Tippen) */
+document.addEventListener('keydown', function(e){
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || !state || $('#stepPlan').hidden) return;
+  var a = document.activeElement, k = e.key.toLowerCase();
+  if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+  if (k === 'z' && !e.shiftKey){ if (hist.past.length){ e.preventDefault(); histGo(true); } }
+  else if ((k === 'z' && e.shiftKey) || k === 'y'){ if (hist.future.length){ e.preventDefault(); histGo(false); } }
+});
 $('#tuneBtn').addEventListener('click', function(){
   var t = $('#tune'); t.hidden = !t.hidden;
   this.setAttribute('aria-expanded', String(!t.hidden));
@@ -6803,8 +6983,17 @@ $('#expBtn').addEventListener('click', function(){
 });
 $('#expMenu').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.id !== 'copyBtn') setTimeout(closeMenus, 0); });
 /* Drucken: Übersicht und Tabelle als Liste drucken */
-window.addEventListener('beforeprint', function(){ if (state && last && !isFind() && (viewOf() === 'board' || viewOf() === 'grid')){ printList = true; renderPlan(last); } });
-window.addEventListener('afterprint', function(){ if (printList){ printList = false; if (state && last) renderPlan(last); } });
+/* gedruckt wird die offene Ansicht; breite Ansichten (Tabelle, viele Tage) quer */
+window.addEventListener('beforeprint', function(){
+  var old = $('#pageSize'); if (old) old.remove();
+  if (!state || !last || isFind()) return;
+  var v = viewOf(), nd = dayGroups(state, slotOrder(state)).length;
+  document.body.dataset.pv = v;
+  if (v === 'grid' ? state.slots.length > 8 : (v === 'board' || v === 'week') && nd > 3){
+    var st = document.createElement('style'); st.id = 'pageSize'; st.textContent = '@page{size:A4 landscape;margin:12mm}'; document.head.appendChild(st);
+  }
+});
+window.addEventListener('afterprint', function(){ var old = $('#pageSize'); if (old) old.remove(); delete document.body.dataset.pv; });
 $('#plan').addEventListener('click', function(e){
   var b = e.target.closest('button[data-act="pin"]');
   if (!b) return;
@@ -6851,11 +7040,11 @@ $('#addSlot').addEventListener('submit', function(e){
   changed('#newSlot');
 });
 
-$('#copyBtn').addEventListener('click', function(){ planShared(); var b = this; copyText(planText()).then(function(){ flash(b, '✓ Kopiert'); }, function(){ flash(b, 'Ging nicht'); }); });
+$('#copyBtn').addEventListener('click', function(){ planShared(); var b = this; copyText(viewText()).then(function(){ flash(b, '✓ Kopiert'); }, function(){ flash(b, 'Ging nicht'); }); });
 $('#csvBtn').addEventListener('click', function(){
   planShared();
-  var url = URL.createObjectURL(new Blob([planCSV()], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
-  a.href = url; a.download = (acct.slot ? acct.slot.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'smartslot' : 'smartslot') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  var url = URL.createObjectURL(new Blob([viewCSV()], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
+  a.href = url; a.download = (acct.slot ? acct.slot.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'smartslot' : 'smartslot') + ' – ' + VIEW_NAME[viewOf()] + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
 });
 $('#printBtn').addEventListener('click', function(){ planShared(); window.print(); });
