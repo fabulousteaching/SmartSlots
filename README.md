@@ -9,6 +9,7 @@
 - anspruchsvolle Gespräche folgen nach Möglichkeit nicht direkt aufeinander
 - Fachpersonen (z. B. SHP, Logopädie, DaZ) lassen sich einzelnen Gesprächen zuteilen: Diese Gespräche liegen dann nur dort, wo Familie, Lehrperson und Fachperson können, und für die Fachperson möglichst an einem Tag und direkt nacheinander
 - sind alle eingeteilt, gibt es für jede Familie eine fertige Nachricht mit Datum, Zeit und Ort (per Sie oder Du), zum Herunterladen oder Kopieren
+- für jede Fachperson eine eigene Übersicht nur mit ihren Gesprächen: als PDF, als Kalenderdatei (.ics) oder als Text
 - Rückgängig und Wiederholen über mehrere Schritte (Pfeile oben oder Ctrl+Z); alles wird automatisch gespeichert
 - die Verteilung gibt es als Übersicht, Tabelle der Antworten, Liste oder Wochenansicht; «Export» kopiert, exportiert (Excel) oder druckt jeweils die offene Ansicht (Tage nebeneinander, Viertelstunden untereinander) und als Kalenderdatei (.ics) für Outlook, Google oder Apple Kalender
 - die Termine einer eigenen Umfrage lassen sich als Liste erfassen (mit Pfeilen im 5-Minuten-Takt, Termin dazwischen einfügen, Tag duplizieren) oder in einer Wochenansicht mit der Maus aufziehen

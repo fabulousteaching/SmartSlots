@@ -199,8 +199,17 @@ input[type=checkbox]{accent-color:var(--primary)}
 .tlab{font-weight:600;font-size:.9rem}
 .tune .hardbox{margin:0 0 12px}
 .menu{position:relative}
-.menupop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.menupop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;gap:2px;min-width:200px;max-width:calc(100vw - 24px);width:max-content;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
 .menupop .btn{justify-content:flex-start;border-color:transparent;width:100%}
+.mstaff{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 8px;border-top:1px solid var(--line)}
+.msn{flex:1 1 140px;display:flex;flex-direction:column;min-width:0;font-size:.84rem;line-height:1.25}
+.msn small{font-size:.74rem;color:var(--ink-3)}
+.sxb{display:inline-flex;flex-wrap:wrap;gap:4px}
+.sxb .btn{min-height:28px;padding:.15em .6em;font-size:.76rem;width:auto}
+.menupop .sxb .btn{border-color:var(--line)}
+#expStaff{margin-top:4px}
+.sxrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.8rem;color:var(--ink-2)}
+#staffPrint{display:none}
 .mhead{margin:2px 8px 4px;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--ink-3);text-transform:uppercase}
 .i.chev{width:14px;height:14px;margin-left:-3px}
 #viewHelp{margin:0 0 10px}
@@ -948,6 +957,20 @@ input[type=date],input[type=time]{font:inherit}
   .wkc0,.wkhd{position:static}
   .wktm{position:relative;left:auto}
   .wb,.wl::before,.wkhd,.wkc0{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.pstaff > :not(#staffPrint){display:none !important}
+  body.pstaff #staffPrint{display:block;font-size:11pt;color:#000}
+  #staffPrint .spk{margin:0;font-size:9.5pt;color:#555}
+  #staffPrint h1{margin:2px 0 4px;font-size:17pt}
+  #staffPrint .spm{margin:0 0 14px;font-size:10pt;color:#333}
+  #staffPrint section{break-inside:avoid;margin:0 0 14px}
+  #staffPrint h2{margin:0 0 4px;font-size:12pt;border-bottom:1.5px solid #000;padding-bottom:2px}
+  #staffPrint table{width:100%;border-collapse:collapse}
+  #staffPrint th{text-align:left;font-size:8.5pt;color:#555;font-weight:600;padding:3px 6px 3px 0}
+  #staffPrint td{padding:5px 6px 5px 0;border-bottom:1px solid #ccc;vertical-align:top}
+  #staffPrint .spt{width:8.5em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #staffPrint .sph{font-size:9pt;color:#555}
+  #staffPrint .spo{margin:10px 0;font-size:10pt}
+  #staffPrint .spf{margin-top:24px;font-size:8pt;color:#777}
   .board{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
   .bw .n{white-space:normal;overflow:visible;text-overflow:clip}
   .bday{break-inside:avoid;border-color:#bbb}
@@ -1291,7 +1314,8 @@ input[type=date],input[type=time]{font:inherit}
         <button class="btn small" type="button" id="copyBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Als Text kopieren</span></button>
         <button class="btn small" type="button" id="csvBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span>Für Excel</span></button>
         <button class="btn small" type="button" id="icsBtn" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><span>Kalender</span></button>
-        <button class="btn small" type="button" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg><span>Drucken / PDF</span></button>
+        <button class="btn small" type="button" id="printBtn" data-last="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg><span>Drucken / PDF</span></button>
+        <div id="expStaff" hidden></div>
       </div></div>
     <button class="btn small" type="button" id="msgBtn" disabled title="Verfügbar, sobald alle einen Termin haben"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Nachrichten</span></button>
   </div>
@@ -3779,6 +3803,7 @@ function renderPlan(r){
   vh.hidden = !help; vh.textContent = help;
   $('#boardLegend').hidden = !bo;
   $('#expHead').textContent = VIEW_NAME[v] + ' exportieren';
+  renderExpStaff(r);
   $('#plan').hidden = gr; $('#gridView').hidden = !gr;
   if (gr){ icsUI(r); renderHard(r); renderStaff(r); renderOpt(); popFollow(); return; }
   if (bo) h = renderBoard(r);
@@ -4370,13 +4395,13 @@ function icsFold(line){
 }
 function icsHash(t){ var h = 5381; for (var k = 0; k < t.length; k++) h = (h * 33 ^ t.charCodeAt(k)) >>> 0; return h.toString(36); }
 function icsTime(iso, min){ return iso.replace(/-/g, '') + 'T' + hhmm(min).replace(':', '') + '00'; }
-function icsData(){
+function icsData(f){   // f: nur die Gespräche dieser Fachperson (Index in r.staff)
   var s = state, r = last, sp = slotSpans(s), place = msgPlace(msgOpts()), title = acct.slot ? acct.slot.name : clean(s.title) || 'Gespräch';
   var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), seq = Math.floor(Date.now() / 6e4), base = acct.slot ? acct.slot.id : icsHash(title);
   var ev = [], skip = 0;
   r.units.forEach(function(u, x){
     var j = r.uSlot[x];
-    if (j < 0) return;
+    if (j < 0 || (f != null && u.staff.indexOf(f) < 0)) return;
     var sl = s.slots[j], iso = realDate(sl), o = sp[j];
     if (!iso){ skip++; return; }
     var who = u.members.map(function(i){ return nameParts(s.people[i].name).full; }).join(', ');
@@ -4387,12 +4412,13 @@ function icsData(){
     L.push('SUMMARY:' + icsEsc(title + ': ' + who));
     if (place) L.push('LOCATION:' + icsEsc(place));
     var desc = [];
-    if (u.staff.length) desc.push('Mit dabei: ' + unitStaff(r, x, true));
+    var others = f == null ? u.staff : u.staff.filter(function(g){ return g !== f; });
+    if (others.length) desc.push('Mit dabei: ' + andList(others.map(function(g){ var q = s.people[r.staff[g].i]; return nameParts(q.name).full + (q.role ? ' (' + q.role + ')' : ''); })));
     desc.push('Verteilt mit SmartSlots');
     L.push('DESCRIPTION:' + icsEsc(desc.join('\n')), 'TRANSP:OPAQUE', 'END:VEVENT');
     ev.push(L);
   });
-  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SmartSlots//smartslots.ch//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(title)];
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SmartSlots//smartslots.ch//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(title + (f != null ? ' – ' + staffName(s.people[r.staff[f].i]) : ''))];
   ev.forEach(function(L){ lines = lines.concat(L); });
   lines.push('END:VCALENDAR');
   return { n: ev.length, skip: skip, text: lines.map(icsFold).join('\r\n') + '\r\n' };
@@ -6523,7 +6549,7 @@ function renderStaff(r){
     if (mine.length) dates = '<div class="sdates"><b>' + plural(mine.length, 'Gespräch', 'Gespräche') + '</b>' + (placed ? ' an ' + plural(info.nDays, 'Tag', 'Tagen') : '') + '<ul>' + mine.map(function(x){
       var j = r.uSlot[x];
       return j >= 0 ? '<li>' + esc(slotLabel(s.slots[j])) + ': ' + esc(unitName(r, x)) + '</li>' : '<li class="no">' + esc(unitName(r, x)) + ': noch kein Termin</li>';
-    }).join('') + '</ul>' + (placed ? '<button type="button" class="btn small" data-act="sdcopy" data-i="' + i + '"><span>Termine kopieren</span></button>' : '') + '</div>';
+    }).join('') + '</ul>' + (placed ? '<div class="sxrow"><span>Für ' + esc(nameParts(p.name).first) + ':</span>' + staffBtns(i) + '</div>' : '') + '</div>';
     return '<div class="scard" data-i="' + i + '">' + head + link + '<div class="swith" role="group" aria-label="Gespräche mit ' + esc(p.name) + '"><span class="swl">Dabei bei:</span>' + chips + '</div>' + dates + '</div>';
   }).join('');
   var nS = s.people.filter(function(p){ return p.staff; }).length, nT = r.units.filter(function(u){ return u.staff.length; }).length;
@@ -6582,6 +6608,74 @@ function staffRemove(i){
   staffMsg('«' + p.name + '» ist entfernt.');
 }
 /* die Termine einer Fachperson als Text, zum Weiterschicken */
+/* ---------- Für Fachpersonen: eigene Übersicht als PDF, Kalender oder Text ---------- */
+function staffUnits(i){
+  var r = last, s = state, f = r.staffAt[pkey(s.people[i])], rank = {};
+  slotOrder(s).forEach(function(j, k){ rank[j] = k; });
+  var all = f != null ? r.staff[f].units : [];
+  return { f: f, placed: all.filter(function(x){ return r.uSlot[x] >= 0; }).sort(function(a, b){ return rank[r.uSlot[a]] - rank[r.uSlot[b]]; }), open: all.filter(function(x){ return r.uSlot[x] < 0; }) };
+}
+function staffBtns(i){
+  var su = staffUnits(i), n = su.placed.length, nd = su.placed.filter(function(x){ return realDate(state.slots[last.uSlot[x]]); }).length, q = esc(staffName(state.people[i]));
+  if (!n) return '';
+  return '<span class="sxb">' +
+    '<button type="button" class="btn small" data-act="spdf" data-i="' + i + '" title="Übersicht für ' + q + ' drucken oder als PDF sichern">PDF</button>' +
+    '<button type="button" class="btn small" data-act="sics" data-i="' + i + '"' + (nd ? ' title="Termine von ' + q + ' als Kalenderdatei (.ics)"' : ' disabled title="Die Termine haben kein Datum"') + '>Kalender</button>' +
+    '<button type="button" class="btn small" data-act="scopy" data-i="' + i + '" title="Termine von ' + q + ' als Text kopieren, z. B. für eine E-Mail">Kopieren</button></span>';
+}
+function renderExpStaff(r){
+  var s = state, rows = s.people.map(function(p, i){
+    if (!p.staff || !p.on) return '';
+    var su = staffUnits(i), n = su.placed.length, nd = {};
+    su.placed.forEach(function(x){ nd[dayKey(s.slots[r.uSlot[x]])] = true; });
+    return '<div class="mstaff"><span class="msn"><b>' + esc(staffName(p)) + '</b><small>' + (n ? plural(n, 'Gespräch', 'Gespräche') + ' an ' + plural(Object.keys(nd).length, 'Tag', 'Tagen') : 'noch keine Gespräche') + '</small></span>' + staffBtns(i) + '</div>';
+  }).join('');
+  var el = $('#expStaff');
+  el.hidden = !rows;
+  el.innerHTML = rows ? '<p class="mhead">Für Fachpersonen</p>' + rows : '';
+}
+var staffPrintAt = 0;
+function staffPrint(i){
+  var s = state, r = last, p = s.people[i], su = staffUnits(i), place = msgPlace(msgOpts()), title = acct.slot ? acct.slot.name : clean(s.title) || 'Gespräche';
+  var days = [], cur = null;
+  su.placed.forEach(function(x){
+    var sl = s.slots[r.uSlot[x]], k = dayKey(sl);
+    if (!cur || cur.k !== k){ cur = { k: k, day: longDay(sl) || sl.day, rows: [] }; days.push(cur); }
+    var u = r.units[x], others = u.staff.filter(function(g){ return g !== su.f; }).map(function(g){ var q = s.people[r.staff[g].i]; return nameParts(q.name).full + (q.role ? ' (' + q.role + ')' : ''); });
+    var hint = [];
+    if (u.members.length > 1) hint.push('gemeinsam');
+    if (u.hard) hint.push('anspruchsvoll');
+    cur.rows.push('<tr><td class="spt">' + esc(sl.time) + '</td><td><b>' + esc(unitName(r, x)) + '</b>' + (hint.length ? ' <span class="sph">' + esc(hint.join(', ')) + '</span>' : '') + '</td><td>' + esc(others.join(', ')) + '</td></tr>');
+  });
+  var withO = su.placed.some(function(x){ return r.units[x].staff.length > 1; });
+  var h = '<p class="spk">' + esc(title) + '</p><h1>Termine für ' + esc(nameParts(p.name).full + (p.role ? ' (' + p.role + ')' : '')) + '</h1>' +
+    '<p class="spm">' + esc(plural(su.placed.length, 'Gespräch', 'Gespräche') + ' an ' + plural(days.length, 'Tag', 'Tagen')) + (place ? ' · Ort: ' + esc(place) : '') + ' · Stand: ' + esc(new Date().toLocaleDateString('de-CH')) + '</p>' +
+    days.map(function(d){
+      return '<section><h2>' + esc(d.day) + '</h2><table><thead><tr><th>Zeit</th><th>' + esc(W1()) + '</th><th>' + (withO ? 'Ebenfalls dabei' : '') + '</th></tr></thead><tbody>' + d.rows.join('') + '</tbody></table></section>';
+    }).join('') +
+    (su.open.length ? '<p class="spo">Noch ohne Termin: ' + esc(su.open.map(function(x){ return unitName(r, x); }).join(', ')) + '</p>' : '') +
+    '<p class="spf">Erstellt mit SmartSlots · smartslots.ch</p>';
+  $('#staffPrint').innerHTML = h;
+  document.body.classList.add('pstaff');
+  staffPrintAt = Date.now();
+  var t0 = document.title;
+  document.title = fileBase() + ' – ' + staffName(p);   // wird beim Sichern als PDF als Dateiname vorgeschlagen
+  window.print();
+  setTimeout(function(){ document.title = t0; }, 1000);
+}
+function staffExport(act, i, b){
+  if (!state || !last || !state.people[i]) return;
+  planShared();
+  var p = state.people[i];
+  if (act === 'scopy') return copyText(staffDatesText(i)).then(function(){ flash(b, '✓ Kopiert'); }, function(){ flash(b, 'Ging nicht'); });
+  if (act === 'sics'){
+    var d = icsData(staffUnits(i).f);
+    if (!d.n) return flash(b, 'Kein Datum');
+    downloadText(fileBase() + ' – ' + staffName(p).replace(/[\\/:*?"<>|]+/g, ' ') + '.ics', d.text, 'text/calendar;charset=utf-8');
+    return flash(b, '✓ Geladen');
+  }
+  if (act === 'spdf'){ closeMenus(); staffPrint(i); }
+}
 function staffDatesText(i){
   var r = last, s = state, p = s.people[i], f = r.staffAt[pkey(p)], rank = {};
   slotOrder(s).forEach(function(j, k){ rank[j] = k; });
@@ -6646,7 +6740,7 @@ $('#staffList').addEventListener('click', function(e){
     staffMsg('');
     changed('#staffList .schip[data-i="' + i + '"][data-u="' + x + '"]');
   } else if (act === 'sdel') staffRemove(i);
-  else if (act === 'sdcopy') copyText(staffDatesText(i)).then(function(){ flash(b, '✓ Kopiert'); }, function(){ flash(b, 'Ging nicht'); });
+  else if (act === 'spdf' || act === 'sics' || act === 'scopy') staffExport(act, i, b);
 });
 $('#staffList').addEventListener('change', function(e){
   var t = e.target, act = t.dataset.act, p = state.people[+t.dataset.i];
@@ -6981,11 +7075,17 @@ $('#expBtn').addEventListener('click', function(){
   var m = $('#expMenu'), open = m.hidden;
   closeMenus(); m.hidden = !open; this.setAttribute('aria-expanded', String(open));
 });
-$('#expMenu').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && b.id !== 'copyBtn') setTimeout(closeMenus, 0); });
+$('#expMenu').addEventListener('click', function(e){
+  var b = e.target.closest('button');
+  if (!b) return;
+  if (b.closest('#expStaff')){ staffExport(b.dataset.act, +b.dataset.i, b); if (b.dataset.act === 'sics') setTimeout(closeMenus, 600); return; }
+  if (b.id !== 'copyBtn') setTimeout(closeMenus, 0);
+});
 /* Drucken: Übersicht und Tabelle als Liste drucken */
 /* gedruckt wird die offene Ansicht; breite Ansichten (Tabelle, viele Tage) quer */
 window.addEventListener('beforeprint', function(){
   var old = $('#pageSize'); if (old) old.remove();
+  if (document.body.classList.contains('pstaff')){ if (Date.now() - staffPrintAt < 3000) return; document.body.classList.remove('pstaff'); }
   if (!state || !last || isFind()) return;
   var v = viewOf(), nd = dayGroups(state, slotOrder(state)).length;
   document.body.dataset.pv = v;
@@ -6993,7 +7093,7 @@ window.addEventListener('beforeprint', function(){
     var st = document.createElement('style'); st.id = 'pageSize'; st.textContent = '@page{size:A4 landscape;margin:12mm}'; document.head.appendChild(st);
   }
 });
-window.addEventListener('afterprint', function(){ var old = $('#pageSize'); if (old) old.remove(); delete document.body.dataset.pv; });
+window.addEventListener('afterprint', function(){ var old = $('#pageSize'); if (old) old.remove(); delete document.body.dataset.pv; document.body.classList.remove('pstaff'); });
 $('#plan').addEventListener('click', function(e){
   var b = e.target.closest('button[data-act="pin"]');
   if (!b) return;
@@ -7079,5 +7179,6 @@ testHook();
 initAccount();
 })();
 </script>
+<div id="staffPrint" aria-hidden="true"></div>
 </body>
 </html>
